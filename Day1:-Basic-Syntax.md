@@ -22,6 +22,24 @@ fn main() {              // Program entry point
 }
 ```
 #### Scalar Types
-```
+<img src="https://github.com/pollyolly/RUST-NOTES/blob/main/images/scalar-types.png" height="250"/>
 
+```rust
+fn main() {
+    println!(r#"<a href="link.html">link</a>"#); //an $str using Raw string disable escapes (r"\n" == "\\n") 
+                                                 //and to add double quotes (r#""#)
+    println!("<a href=\"link.html\">link</a>");  //with escapes
+}
+Output:
+<a href="link.html">link</a>
+<a href="link.html">link</a>
+```
+```rust
+fn main() {
+    println!("{:?}", b"abchijk");                 //byte string allow to create &[u8] directly 
+    println!("{:?}", &[2, 3, 2__3, 3_5]);         //all underscore are removed 
+}
+Output:
+[97, 98, 99, 104, 105, 106, 107]
+[2, 3, 23, 35]
 ```
