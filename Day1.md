@@ -4,7 +4,7 @@ fn main(){
     println!("Hello !");
 }
 ```
-
+### Basic Syntax
 ```rust
 fn main() {              // Program entry point
     //let x: i32 = 6;    //Immutable 
