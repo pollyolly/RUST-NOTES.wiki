@@ -1,10 +1,10 @@
-### Sample Program
+#### Sample Program
 ```rust
 fn main(){
     println!("Hello !");
 }
 ```
-### Basic Syntax
+#### Basic Syntax
 ```rust
 fn main() {              // Program entry point
     //let x: i32 = 6;    //Immutable 
@@ -20,4 +20,8 @@ fn main() {              // Program entry point
     }
     println!();
 }
+```
+#### Scalar Types
+```
+
 ```
