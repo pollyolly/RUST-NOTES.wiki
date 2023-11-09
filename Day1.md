@@ -7,6 +7,7 @@ fn main(){
 
 ```rust
 fn main() {              // Program entry point
+    //let x: i32 = 6;    //Immutable 
     let mut x: i32 = 6;  // Mutable variable (mut -> can be use the variable multiple times) 
     print!("{x}");       // Macro for printing, like printf
     while x != 1 {       // No parenthesis around expression
