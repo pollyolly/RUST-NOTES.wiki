@@ -207,6 +207,43 @@ s2: Hello World
 s3: World
 ```
 ### Functions
-```
+```rust
+fn main() {
+    print_fizzbuzz_to(10);
+}
 
+fn is_divisible(n: u32, divisor: u32) -> bool { //n: u32 ->parameters followed by a type
+                                                //bool -> expecting a boolean result
+    if divisor == 0 {
+        return false;
+    }
+    n % divisor == 0                           //if no semicolon (;) this is equivalent to return
+                                               //this is the last expression return bool
+}
+
+fn fizzbuzz(n: u32) -> String {                 //expecting String result
+    let fizz = if is_divisible(n, 3) { "fizz" } else { "" };
+    let buzz = if is_divisible(n, 5) { "buzz" } else { "" };
+    if fizz.is_empty() && buzz.is_empty() {
+        return format!("{n}");
+    }
+    format!("{fizz}{buzz}")                    //without semicolon(;) return format!() String
+}
+
+fn print_fizzbuzz_to(n: u32) {
+    for i in 1..=n {                          //=n -> this will the highest iteration value from 1 to =n (20)
+        println!("{}", fizzbuzz(i));
+    }
+}
+Output:
+1
+2
+fizz
+4
+buzz
+fizz
+7
+8
+fizz
+buzz
 ```
