@@ -49,10 +49,12 @@ Output:
 Array Assignment
 ```rust
 fn main() {
-    let mut a: [i8; 7] = [42; 7];
+    let mut a: [i8; 7] = [42; 7];      //[i8; 7] ->type and number of occurrence 
+                                       //[42; 7] ->value and number of occurrence
     a[3] = 0;
-    println!("Pretty Print: {a:#?}");
-    println!("Normal: {a:?}");
+    println!("Pretty Print: {a:#?}"); //# -> pretty print output
+    println!("Normal: {a:?}");        //: -> output debug
+    println!("Normal: {:?}",a);
 }
 Output:
 Pretty Print: [
@@ -65,9 +67,10 @@ Pretty Print: [
     42,
 ]
 Normal: [42, 42, 42, 0, 42, 42, 42]
+Normal: [42, 42, 42, 0, 42, 42, 42]
 ```
 Tuple Assignment and access
-```
+```rust
 fn main() {
     let t: (i8, bool) = (7, true);
     println!("t.0: {}", t.0);
