@@ -248,3 +248,26 @@ fizz
 fizz
 buzz
 ```
+#### Rustdoc
+```rust
+fn main() {
+/// Determine whether the first argument is divisible by the second argument.
+///
+/// If the second argument is zero, the result is false.
+///
+/// # Example
+/// ```
+/// assert!(is_divisible_by(42, 2));
+/// ```
+fn is_divisible_by(num1: u32, num2: u32) -> bool {
+    if num1 == 0 {
+        return false;  // Corner case, early return
+    }
+    num1 % num2 == 0     // The last expression in a block is the return value
+}
+let num1: u32 = 41;
+let num2: u32 = 2;
+let result: bool = is_divisible_by(num1, num2);
+println!("It is divisible by {num2} ? {:?}", result);
+}
+```
