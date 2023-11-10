@@ -152,6 +152,13 @@ fn main() {
     let together = format!("{owned_string}{another_owned_string}");
     println!("{}", together);
 }
+
+fn main() {
+    let owned_string: String = "hello ";                             //We cannot concatenate String and String
+    let another_owned_string: String = "world";
+    let together = format!("{owned_string}{another_owned_string}"); //This will produce an error
+    println!("{}", together);
+}
 ```
 ```rust
 fn main() {
