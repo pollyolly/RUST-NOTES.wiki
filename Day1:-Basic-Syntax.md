@@ -5,6 +5,10 @@ fn main(){
 }
 ```
 ### Basic Syntax
+```
+Mutable - can be access and change after stored in memory
+Immutable - cannot be change after stored in memory but can be access
+```
 ```rust
 fn main() {              // Program entry point
     //let x: i32 = 6;    //Immutable 
