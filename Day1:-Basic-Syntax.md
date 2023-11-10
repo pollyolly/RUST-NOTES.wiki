@@ -55,6 +55,7 @@ fn main() {
     println!("Pretty Print: {a:#?}"); //# -> pretty print output
     println!("Normal: {a:?}");        //: -> output debug
     println!("Normal: {:?}",a);
+    //println!("Normal: {}",a);       //{} -> display formatting will not work
 }
 Output:
 Pretty Print: [
