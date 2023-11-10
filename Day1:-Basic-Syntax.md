@@ -8,7 +8,7 @@ fn main(){
 ```
 Mutable   - can be access and change after stored in memory
 Immutable - cannot be change after stored in memory but can be access
-          - by default rust variables are Immutable
+          - by default rust variables are Immutable  (w/o mut)
 ```
 ```rust
 fn main() {              // Program entry point
