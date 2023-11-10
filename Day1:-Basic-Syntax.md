@@ -81,3 +81,15 @@ Output:
 t.0: 7
 t.1: true
 ```
+#### Dangling References
+```
+fn main() {
+    let ref_x: &i32;
+    {
+        let x: i32 = 10;
+        ref_x = &x;           //x does not live longer
+                              //rust do not allow re-assignment
+    }
+    println!("ref_x: {ref_x}");
+}
+```
