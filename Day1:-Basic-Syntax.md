@@ -288,17 +288,17 @@ impl Rectangle {
     }
     //Added new() and square()
     fn new(width: u32, height: u32) -> Rectangle { //Static method
-                                                   //Rust do not have custom constructor
-                                                   //Rust can use static method as constructor
-        Rectangle { width, height }                //This is the actual constructor
+                                                   //Rust do not have custom Constructor
+                                                   //Rust can use static method as Constructor
+        Rectangle { width, height }                //This is the actual Constructor return
     }
     fn square(width: u32) -> u32{ 
         width
     }
 }
 fn main() {
-    // let mut rect = Rectangle { width: 10, height: 5 }; //Actual Constructor
-    let mut rect = Rectangle::new(10, 5);                 //Static method used as Constructor
+    // let mut rect = Rectangle { width: 10, height: 5 }; //the actual Constructor
+    let mut rect = Rectangle::new(10, 5);                 //Static method new as Constructor
     println!("old area: {}", rect.area());
     rect.inc_width(5);
     println!("new area: {}", rect.area());
