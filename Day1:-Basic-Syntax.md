@@ -127,7 +127,9 @@ fn main() {
     let owned_string: String = "World ".to_owned();
     let borrowed_string: &str = "War 3";
     
-    let new_owned_string = owned_string + borrowed_string;
+    //let new_owned_string = owned_string + borrowed_string; //owned String at the right of mutable &str
+    //let new_owned_string = borrowed_string + owned_string; //Will produce error &str cannot be concatenate with owned String
+    let new_owned_string = format!("{borrowed_string}{owned_string}"); //but we can use format!()   
 
     println!("{new_owned_string}");
 }
