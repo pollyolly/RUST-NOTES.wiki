@@ -87,7 +87,17 @@ Output:
 t.0: 7
 t.1: true
 ```
-### Dangling References
+### References
+```
+fn main() {
+    let mut x: i32 = 10;          //Mutable reference
+    let ref_x: &mut i32 = &mut x; //Reference to mutable value (&mut x)
+                                  //type (&mut i32) = value (&mut x)
+    *ref_x = 20;                  //De-reference 
+    println!("x: {x}");
+}
+```
+#### Dangling References
 ```rust
 fn main() {
     let ref_x: &i32;
