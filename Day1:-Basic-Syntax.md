@@ -206,3 +206,7 @@ s2: Hello
 s2: Hello World
 s3: World
 ```
+### Functions
+```
+
+```
