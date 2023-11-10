@@ -7,6 +7,7 @@ fn main(){
 ### Basic Syntax
 ```
 Mutable   - can be access and change after stored in memory
+          - "mut" qualifier
 Immutable - cannot be change after stored in memory but can be access
           - by default rust variables are Immutable  (w/o mut)
 ```
