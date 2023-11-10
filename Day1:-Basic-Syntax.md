@@ -104,7 +104,7 @@ fn main() {
     let x = 5;
     let y = &x;                   //&i32
 
-    assert_eq!(5, x);
+    assert_eq!(5, x);             //5 type is i32
     assert_eq!(5, *y);            //De-reference (*) y variable to follow the reference to the value (x)
                                   //Comparing a number to a reference of a number is not allowed
                                   //They have different types, Five (5) is a integer type (i32) by default
