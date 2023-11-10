@@ -82,13 +82,13 @@ t.0: 7
 t.1: true
 ```
 #### Dangling References
-```
+```rust
 fn main() {
     let ref_x: &i32;
     {
         let x: i32 = 10;
         ref_x = &x;           //x does not live longer
-                              //rust do not allow re-assignment
+                              //rust do not allow re-assignment variable
     }
     println!("ref_x: {ref_x}");
 }
