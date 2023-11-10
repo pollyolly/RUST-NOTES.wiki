@@ -116,6 +116,61 @@ b: [30, 40]
 c: [10, 20, 30, 40]
 d: [10, 20, 30, 40]
 ```
+#### String Concatenate
+```rust
+fn main() {
+    let owned_string: String = "World ".to_owned();
+    let borrowed_string: &str = "War 3";
+    
+    let new_owned_string = owned_string + borrowed_string;
+
+    println!("{new_owned_string}");
+}
+```
+format!()
+```rust
+fn main() {
+    let borrowed_string: &str = "hello ";
+    let another_borrowed_string: &str = "world";
+    
+    let together = format!("{borrowed_string}{another_borrowed_string}");
+    println!("{}", together);
+}
+```
+```rust
+fn main() {
+    let owned_string: String = "hello ".to_owned();
+    let another_owned_string: String = "world".to_owned();
+    
+    let together = format!("{owned_string}{another_owned_string}");
+    println!("{}", together);
+}
+```
+```rust
+fn main() {
+    let owned_string: String = "hello ".to_owned();
+    let borrowed_string: &str = "world";
+    
+    let together = owned_string.clone() + borrowed_string;
+    println!("{together}");
+}
+```
+concat
+```rust
+fn main() {
+    println!("{}", concat!("a", "b"))
+}
+```
+join()
+```rust
+fn main() {
+    let a = "Hello";
+    let b = "world";
+    let result = [a, b].join("\n");
+
+    print!("{}", result);
+}
+```
 #### String vs str
 ```rust
 fn main() {
