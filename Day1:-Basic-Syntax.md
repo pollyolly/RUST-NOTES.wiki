@@ -73,7 +73,7 @@ Normal: [42, 42, 42, 0, 42, 42, 42]
 Tuple Assignment and access
 ```rust
 fn main() {
-    let t: (i8, bool) = (7, true);
+    let t: (i8, bool) = (7, true);    //type (i8, bool) //value (7, true)
     println!("t.0: {}", t.0);
     println!("t.1: {}", t.1);
 }
