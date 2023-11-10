@@ -46,6 +46,7 @@ Output:
 #### Compound Types
 <img src="https://github.com/pollyolly/RUST-NOTES/blob/main/images/compound-types.png" height="100" />
 
+Array Assignment
 ```rust
 fn main() {
     let mut a: [i8; 7] = [42; 7];
@@ -64,4 +65,15 @@ Pretty Print: [
     42,
 ]
 Normal: [42, 42, 42, 0, 42, 42, 42]
+```
+Tuple Assignment and access
+```
+fn main() {
+    let t: (i8, bool) = (7, true);
+    println!("t.0: {}", t.0);
+    println!("t.1: {}", t.1);
+}
+Output:
+t.0: 7
+t.1: true
 ```
