@@ -93,3 +93,21 @@ fn main() {
     println!("ref_x: {ref_x}");
 }
 ```
+### Slices
+```rust
+fn main() {
+    let mut a: [i32; 6] = [10, 20, 30, 40, 50, 60];
+    println!("a: {a:?}");
+    let b: &[i32] = &a[2..4]; //start to position 2
+    println!("b: {b:?}");
+    let c: &[i32] = &a[..4];  //given start to 0
+    println!("c: {c:?}");
+    let d: &[i32] = &a[0..4]; //start to 0
+    println!("d: {d:?}");
+}
+Output:
+a: [10, 20, 30, 40, 50, 60]
+b: [30, 40]
+c: [10, 20, 30, 40]
+d: [10, 20, 30, 40]
+```
