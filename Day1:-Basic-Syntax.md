@@ -111,3 +111,23 @@ b: [30, 40]
 c: [10, 20, 30, 40]
 d: [10, 20, 30, 40]
 ```
+#### String vs str
+```rust
+fn main() {
+    let s1: &str = "World";
+    println!("s1: {s1}");
+
+    let mut s2: String = String::from("Hello ");
+    println!("s2: {s2}");
+    s2.push_str(s1);
+    println!("s2: {s2}");
+    
+    let s3: &str = &s2[6..];
+    println!("s3: {s3}");
+}
+Output:
+s1: World
+s2: Hello 
+s2: Hello World
+s3: World
+```
