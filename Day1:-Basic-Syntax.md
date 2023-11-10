@@ -1,10 +1,10 @@
-#### Sample Program
+### Sample Program
 ```rust
 fn main(){
     println!("Hello !");
 }
 ```
-#### Basic Syntax
+### Basic Syntax
 ```rust
 fn main() {              // Program entry point
     //let x: i32 = 6;    //Immutable 
@@ -21,7 +21,7 @@ fn main() {              // Program entry point
     println!();
 }
 ```
-#### Scalar Types
+### Scalar Types
 <img src="https://github.com/pollyolly/RUST-NOTES/blob/main/images/scalar-types.png" height="250"/>
 
 ```rust
@@ -43,10 +43,10 @@ Output:
 [97, 98, 99, 104, 105, 106, 107]
 [2, 3, 23, 35]
 ```
-#### Compound Types
+### Compound Types
 <img src="https://github.com/pollyolly/RUST-NOTES/blob/main/images/compound-types.png" height="100" />
 
-Array Assignment
+#### Array Assignment
 ```rust
 fn main() {
     let mut a: [i8; 7] = [42; 7];      //[i8; 7] ->type and number of occurrence 
@@ -70,7 +70,7 @@ Pretty Print: [
 Normal: [42, 42, 42, 0, 42, 42, 42]
 Normal: [42, 42, 42, 0, 42, 42, 42]
 ```
-Tuple Assignment and access
+#### Tuple Assignment and access
 ```rust
 fn main() {
     let t: (i8, bool) = (7, true);    //type (i8, bool) //value (7, true)
@@ -81,7 +81,7 @@ Output:
 t.0: 7
 t.1: true
 ```
-#### Dangling References
+### Dangling References
 ```rust
 fn main() {
     let ref_x: &i32;
