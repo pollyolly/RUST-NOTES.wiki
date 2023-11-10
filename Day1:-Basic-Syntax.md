@@ -272,7 +272,7 @@ println!("It is divisible by {num2} ? {:?}", result);
 }
 ```
 #### Methods
-```
+```rust
 struct Rectangle {
     width: u32,
     height: u32,
