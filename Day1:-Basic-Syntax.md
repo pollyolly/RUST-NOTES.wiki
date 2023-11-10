@@ -88,7 +88,7 @@ t.0: 7
 t.1: true
 ```
 ### References
-```
+```rust
 fn main() {
     let mut x: i32 = 10;          //Mutable reference
     let ref_x: &mut i32 = &mut x; //Reference to mutable value (&mut x)
