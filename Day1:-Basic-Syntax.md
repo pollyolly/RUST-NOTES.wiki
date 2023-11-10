@@ -231,7 +231,8 @@ fn fizzbuzz(n: u32) -> String {                 //expecting String result
 }
 
 fn print_fizzbuzz_to(n: u32) {
-    for i in 1..=n {                          //=n -> this will the highest iteration value from 1 to =n (20)
+    for i in 1..=n {                          //=n -> this will the highest iteration value from 1 to =n (10)
+                                              //1..10
         println!("{}", fizzbuzz(i));
     }
 }
