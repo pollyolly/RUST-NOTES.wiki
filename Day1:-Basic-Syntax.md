@@ -218,7 +218,7 @@ fn is_divisible(n: u32, divisor: u32) -> bool { //n: u32 ->parameters followed b
         return false;
     }
     n % divisor == 0                           //if no semicolon (;) this is equivalent to return
-                                               //this is the last expression return bool
+                                               //last expression is the return boolean
 }
 
 fn fizzbuzz(n: u32) -> String {                 //expecting String result
