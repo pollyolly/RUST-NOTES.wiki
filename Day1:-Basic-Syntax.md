@@ -6,8 +6,9 @@ fn main(){
 ```
 ### Basic Syntax
 ```
-Mutable - can be access and change after stored in memory
+Mutable   - can be access and change after stored in memory
 Immutable - cannot be change after stored in memory but can be access
+          - by default rust variables are Immutable
 ```
 ```rust
 fn main() {              // Program entry point
