@@ -335,9 +335,8 @@ fn main() {
 ### Function Overloading
 Overloading is not supported
 ```rust
-fn pick_one<T>(a: T, b: T) -> T {       //function parameters can be generics    
-    if std::process::id() % 2 == 0 {
-    a } else { b }
+fn pick_one<T>(a: T, b: T) -> T {       //however, function parameters can be generics
+    if std::process::id() % 2 == 0 { a } else { b }
 }
 
 fn main() {
