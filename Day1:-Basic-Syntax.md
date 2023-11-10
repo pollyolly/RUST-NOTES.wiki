@@ -287,10 +287,12 @@ impl Rectangle {
         self.width += delta;
     }
     //Added new() and square()
-    fn new(width: u32, height: u32) -> Rectangle { //Static method
+    fn new(width: u32, height: u32) -> Rectangle { //called as Static method
                                                    //Rust do not have custom Constructor
-                                                   //Rust can use static method as Constructor
-        Rectangle { width, height }                //This is the actual Constructor return
+                                                   //Rust use static method to initialize struct
+        Rectangle { width, height }                //This is the struct Rectangle
+                                                   //This is the actual Constructor return
+                                                   
     }
     fn square(width: u32) -> u32{ 
         width
