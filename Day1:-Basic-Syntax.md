@@ -43,3 +43,25 @@ Output:
 [97, 98, 99, 104, 105, 106, 107]
 [2, 3, 23, 35]
 ```
+#### Compound Types
+<img src="https://github.com/pollyolly/RUST-NOTES/blob/main/images/compound-types.png" height="100" />
+
+```rust
+fn main() {
+    let mut a: [i8; 7] = [42; 7];
+    a[3] = 0;
+    println!("Pretty Print: {a:#?}");
+    println!("Normal: {a:?}");
+}
+Output:
+Pretty Print: [
+    42,
+    42,
+    42,
+    0,
+    42,
+    42,
+    42,
+]
+Normal: [42, 42, 42, 0, 42, 42, 42]
+```
