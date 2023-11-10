@@ -332,3 +332,19 @@ fn main() {
     println!("Square {}", Rectangle::square(6));          //Access static method
 }
 ```
+### Function Overloading
+Overloading is not supported
+```rust
+fn pick_one<T>(a: T, b: T) -> T {       //function parameters can be generics    
+    if std::process::id() % 2 == 0 {
+    a } else { b }
+}
+
+fn main() {
+    println!("coin toss: {}", pick_one("heads", "tails"));
+    println!("cash prize: {}", pick_one(500, 1000));
+}
+Output:
+coin toss: tails
+cash prize: 1000
+```
