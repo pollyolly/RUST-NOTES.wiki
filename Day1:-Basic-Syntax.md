@@ -297,11 +297,11 @@ impl Rectangle {
     }
 }
 fn main() {
-    // let mut rect = Rectangle { width: 10, height: 5 }; //Actual constructor
-    let mut rect = Rectangle::new(10, 5);
+    // let mut rect = Rectangle { width: 10, height: 5 }; //Actual Constructor
+    let mut rect = Rectangle::new(10, 5);                 //Static method used as Constructor
     println!("old area: {}", rect.area());
     rect.inc_width(5);
     println!("new area: {}", rect.area());
-    println!("Square {}", Rectangle::square(6))
+    println!("Square {}", Rectangle::square(6));          //Access static method
 }
 ```
