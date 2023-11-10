@@ -16,7 +16,7 @@ fn main() {              // Program entry point
         } else {
             x = 3 * x + 1;
         }
-        print!(" -> {x}"); // print! -> will give compilation error if format is not correct)
+        print!(" -> {x}"); // print! -> will give compilation error if format is not correct
     }
     println!();
 }
