@@ -117,6 +117,10 @@ c: [10, 20, 30, 40]
 d: [10, 20, 30, 40]
 ```
 #### String Concatenate
+```
+&str   - mutable
+String - immutable
+```
 ```rust
 fn main() {
     let owned_string: String = "World ".to_owned();
@@ -155,7 +159,7 @@ fn main() {
     println!("{together}");
 }
 ```
-concat
+concat()
 ```rust
 fn main() {
     println!("{}", concat!("a", "b"))
