@@ -185,3 +185,15 @@ Output:
 u32: 10
 u32: 20
 ```
+```rust
+//Storing in a container without explicitly container type
+fn main() {
+    let mut v = Vec::new();
+    v.push((10, false));
+    v.push((20, true));
+    println!("v: {v:?}");
+    let vv = v.iter().collect::<std::collections::HashSet<_>>(); //storing in a collection
+                                                                 //using underscore(_) as placeholder
+    println!("vv: {vv:?}");
+}
+```
