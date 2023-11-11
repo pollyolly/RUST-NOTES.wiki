@@ -88,6 +88,13 @@ t.0: 7
 t.1: true
 ```
 ### References
+```
+&mut i32 + i32
+i32 + &mut i32
+&mut i32 + &mut i32
+&mut i32 + &i32
+&i32 + &mut i32
+```
 ```rust
 fn main() {
     let mut x: i32 = 10;          //Mutable reference
@@ -102,7 +109,7 @@ x: 20
 
 fn main() {
     let x = 5;
-    let y = &x;                   //&i32
+    let y = &x;                   //Set y reference (&) to x
 
     assert_eq!(5, x);             //5 type is i32
     assert_eq!(5, *y);            //De-reference (*) y variable to follow the reference to the value (x)
