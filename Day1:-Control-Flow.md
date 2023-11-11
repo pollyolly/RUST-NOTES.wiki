@@ -227,3 +227,4 @@ fn main() {
     println!("{BANNER}");
 }
 ```
+<img src="https://github.com/pollyolly/RUST-NOTES/blob/main/images/const-static.png" height="150" />
