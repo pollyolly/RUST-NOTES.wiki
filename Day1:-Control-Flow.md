@@ -394,3 +394,24 @@ fn main() {
 Output:
 Unknown program name!
 ```
+### Pattern Matching
+match keyword match against one or more pattern from top to bottom and first match win.
+```vim
+|      as an or
+..     can expand as much as it needs to be
+1..=5  represents an inclusive range
+_      is a wild card (match any type)
+```
+```rust
+fn main() {
+    let input = 'x';
+    match input {
+        'q'                   => println!("Quitting"),
+        'a' | 's' | 'w' | 'd' => println!("Moving around"),
+        '0'..='9'             => println!("Number input"),
+        _                     => println!("Something else"),
+    }
+}
+Output:
+Something else
+```
