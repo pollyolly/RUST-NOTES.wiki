@@ -71,7 +71,7 @@ fn main() {
 }
 ```
 #### For Loops
-```
+```rust
 fn main() {
     let v = vec![10, 20, 30];       //Other implementation: let mut v =
 
