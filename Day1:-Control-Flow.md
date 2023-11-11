@@ -324,3 +324,35 @@ fn main() {
     println!("D: {}", Bar::D as u32);
 }
 ```
+### Novel Control Flow
+```
+- if let expressions
+- while let expressions
+- match expressions
+```
+if let, execute code if matches the pattern
+```rust 
+fn main() {
+    let arg = std::env::args().next();
+    if let Some(value) = arg {
+        println!("Program name: {value}");
+    } else {
+        println!("Missing name?");
+    }
+}
+```
+let-else, allow to do de-structuring, if fails execute block to abort control flow (panic/return/break/continue)
+```rust
+fn main() {
+    println!("{:?}", second_word_to_upper("foo bar"));
+}
+fn second_word_to_upper(s: &str) -> Option<String> {
+    let mut it = s.split(' ');
+    let (Some(_), Some(item)) = (it.next(), it.next()) else {
+        return None;
+    };
+    Some(item.to_uppercase())
+}
+Output:
+Some("BAR")
+```
