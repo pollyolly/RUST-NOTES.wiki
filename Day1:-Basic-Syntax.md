@@ -90,10 +90,10 @@ t.1: true
 ### References
 ```rust
 fn main() {
-    let mut x: i32 = 10;          //Mutable variable and type (mut i32)
+    let mut x: i32 = 10;          //Mutable variable (x) and its type (mut i32)
     let ref_x: &mut i32 = &mut x; //Reference(&) to mutable variable x (&mut x)
-                                  //Type (&mut i32) = mutable variable (&mut x)
-    *ref_x = 20;                  //De-reference (*) ref_x variable, now we have (&mut x) 
+                                  //Type (&mut i32) = reference mutable variable x (&mut x)
+    *ref_x = 20;                  //De-reference (*) ref_x variable type (&mut i32), now we have the reference mutable x (&mut x) 
                                   //De-reference follow the reference variable and type pointing to 
     println!("x: {x}");
 }
