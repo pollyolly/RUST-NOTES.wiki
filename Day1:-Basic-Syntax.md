@@ -90,11 +90,11 @@ t.1: true
 ### References
 ```rust
 fn main() {
-    let mut x: i32 = 10;          //Mutable reference
-    let ref_x: &mut i32 = &mut x; //Reference to mutable value (&mut x)
-                                  //type (&mut i32) = value (&mut x)
+    let mut x: i32 = 10;          //Mutable variable and type (mut i32)
+    let ref_x: &mut i32 = &mut x; //Reference(&) to mutable variable x (&mut x)
+                                  //Type (&mut i32) = mutable variable (&mut x)
     *ref_x = 20;                  //De-reference (*) ref_x variable, now we have (&mut x) 
-                                  //De-reference follow the reference value pointing to 
+                                  //De-reference follow the reference variable and type pointing to 
     println!("x: {x}");
 }
 Output:
@@ -102,14 +102,13 @@ x: 20
 
 fn main() {
     let x = 5;
-    let y = &x;                   //Set y reference (&) to x
+    let y = &x;                   //Set y reference (&) to x //Borrowing x 
 
-    assert_eq!(5, x);             //5 type is i32
-    assert_eq!(5, *y);            //De-reference (*) y variable to follow the reference to the value (x)
-                                  //Comparing a number to a reference of a number is not allowed
-                                  //They have different types, Five (5) is a integer type (i32) by default
-                                  //(y) type is a reference to the value of x
-                                  //Use (*) de-reference to get the (x) type i32
+    assert_eq!(5, x);             //5 is i32 type and x have i32 value of 5
+    assert_eq!(5, *y);            //De-reference (*) immutable variable (y) to follow the reference(&) variable(x) (&x)
+                                  //Comparing (assert_eq!()) an integer i32 type to a de-reference variable (y) that
+                                  //referencing(&) immutable variable (x)
+                                  //Use (*) de-reference to get the reference type and value of variable (x)
 }
 ```
 #### Dangling References
