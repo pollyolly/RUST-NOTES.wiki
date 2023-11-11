@@ -163,4 +163,6 @@ fn main() {
     // x = 20;
     // println!("x: {x}");
 }
+Output:
+x: 10
 ```
