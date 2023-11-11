@@ -39,7 +39,7 @@ double: 14
 fn main() {
     let mut x = 9;
     if x % 2 == 0 {
-        x = x / 2;              //
+        x = x / 2;              //will return to x
     } else {
         x = 3 * x + 1           //no semicolon (;) the last expression return to (x=)
     }
@@ -63,9 +63,9 @@ x: 5
 fn main() {
     let mut x = 10;
     let y: i32 = if x % 2 == 0 {    //expression using if condition (y = if x % 2 == 0) x will accept 
-        x / 2              //the value of last expressions (x / 2)
+        x / 2                       //the value of last expressions (x / 2)
     } else {
-        3 * x + 1          //this will also return to y 
+        3 * x + 1                   //this will also return to y 
     };
     println!("y: {}", y);
 }
