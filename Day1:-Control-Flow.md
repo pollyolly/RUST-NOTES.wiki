@@ -309,13 +309,13 @@ fn main() {
 //inline cannot implement traits
 ```
 #### Enum Sizes
-Internally rust using hidden discriminants to track varians
+Internally rust using hidden discriminants to track variants
 ```rust
 #[repr(u32)]
 enum Bar {
     A,  // 0      //0 (discriminant) varian A
-    B = 10000,    //10000 (discriminant) variant B
-    D,  // 10001  //10001 (discriminant) varian D
+    B = 10000,    //10000 (discriminant) variants B
+    D,  // 10001  //10001 (discriminant) variants D
 }
 
 fn main() {
