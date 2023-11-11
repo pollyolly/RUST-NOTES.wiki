@@ -5,7 +5,7 @@ fn main() {
         let y = 10;
         println!("y: {y}");
         let z = {                //z code block
-            let w = {
+            let w = {            //w code block inside z code block
                 3 + 4           //without (;) last expression will be automatically considered a return
             };
             println!("w: {w}");
