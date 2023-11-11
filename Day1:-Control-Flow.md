@@ -110,8 +110,7 @@ y: 4
 Result x: 2
 ```
 #### Break and Continue
-```
-rust
+```rust
 //break    -exit the loop early
 //continue -continue to next iteration
 fn main() {
