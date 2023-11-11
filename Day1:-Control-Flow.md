@@ -358,3 +358,18 @@ fn second_word_to_upper(s: &str) -> Option<String> {
 Output:
 Some("BAR")
 ```
+#### while-let
+```rust
+fn main() {
+    let v = vec![10, 20, 30];
+    let mut iter = v.into_iter();
+
+    while let Some(x) = iter.next() {
+        println!("x: {x}");
+    }
+}
+Output:
+x: 10
+x: 20
+x: 30
+```
