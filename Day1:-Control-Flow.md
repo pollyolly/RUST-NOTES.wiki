@@ -1,12 +1,12 @@
 #### Blocks
 ```rust
 fn main() {
-    let x = {
+    let x = {                    //x code block 
         let y = 10;
         println!("y: {y}");
-        let z = {
+        let z = {                //z code block
             let w = {
-                3 + 4
+                3 + 4           //without (;) last expression will be automatically considered a return
             };
             println!("w: {w}");
             y * w
@@ -18,8 +18,8 @@ fn main() {
 }
 ```
 ```rust
-fn double(x: i32) -> i32 {
-    x + x
+fn double(x: i32) -> i32 {     //expecting i32 integer
+    x + x                      //last expression without (;) automatically a return
 }
 
 fn main() {
