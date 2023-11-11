@@ -194,6 +194,7 @@ fn main() {
     println!("v: {v:?}");
     let vv = v.iter().collect::<std::collections::HashSet<_>>(); //storing in a collection
                                                                  //using underscore(_) as placeholder
+                                                                 //collect rely on FormIterator(v.iter()) which HashSet<_> implement
     println!("vv: {vv:?}");
 }
 ```
