@@ -154,3 +154,13 @@ fn main() {
     println!("x: {x}");
 }
 ```
+### Variables
+```rust
+fn main() {
+    let x: i32 = 10;      //type safety by static typing (x: i32)
+                          //variables are immutable by default
+    println!("x: {x}");
+    // x = 20;
+    // println!("x: {x}");
+}
+```
