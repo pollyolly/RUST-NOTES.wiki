@@ -109,3 +109,29 @@ y: 3
 y: 4
 Result x: 2
 ```
+#### Break and Continue
+```
+//break    -exit the loop early
+//continue -continue to next iteration
+fn main() {
+    let v = vec![10, 20, 30];
+    let mut iter = v.into_iter();
+    'outer: while let Some(x) = iter.next() {  //while loop will break here 
+        println!("x: {x}");
+        let mut i = 0;
+        while i < x {
+            println!("x: {x}, i: {i}");
+            i += 1;
+            if i == 3 {
+                break 'outer;                  //Can only be used in `while`, `for`, `loop` or `{` after a label
+                                               //break with label. i.e (break 'mylabel)
+            }
+        }
+    }
+}
+Output:
+x: 10
+x: 10, i: 0
+x: 10, i: 1
+x: 10, i: 2
+```
