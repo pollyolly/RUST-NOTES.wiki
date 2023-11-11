@@ -62,7 +62,7 @@ Output:
 x: 5
 fn main() {
     let mut x = 10;
-    y = if x % 2 == 0 {    //expression using if condition (y = if x % 2 == 0) x will accept 
+    let y: i32 = if x % 2 == 0 {    //expression using if condition (y = if x % 2 == 0) x will accept 
         x / 2              //the value of last expressions (x / 2)
     } else {
         3 * x + 1          //this will also return to y 
