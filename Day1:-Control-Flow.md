@@ -16,6 +16,11 @@ fn main() {
     };
     println!("x: {x}");
 }
+Output:
+y: 10
+w: 7
+z: 70
+x: 60
 ```
 ```rust
 fn double(x: i32) -> i32 {     //expecting i32 integer
