@@ -330,7 +330,7 @@ fn main() {
 - while let expressions
 - match expressions
 ```
-#### if let
+#### if let Expression
 execute code if matches the pattern
 ```rust 
 fn main() {
@@ -342,7 +342,7 @@ fn main() {
     }
 }
 ```
-#### let-else
+#### let-else Expression
 allow to do de-structuring, if fails execute block to abort control flow (panic/return/break/continue)
 ```rust
 fn main() {
@@ -358,7 +358,7 @@ fn second_word_to_upper(s: &str) -> Option<String> {
 Output:
 Some("BAR")
 ```
-#### while-let
+#### while-let Expression
 ```rust
 fn main() {
     let v = vec![10, 20, 30, 5];
@@ -375,4 +375,22 @@ x: 10
 x: 20
 x: 30
 x: 5
+```
+#### match Expression
+use to match a value against one or more patterns. Its like a series of if-let expression.
+```rust
+fn main() {
+    match std::env::args().next().as_deref() {      //std::env::args().next() return Option<String>
+                                                    //use .as_deref() converting Option<String> to Option<&str>
+                                                    //we can now use match{...} against &str inside Option
+        Some("cat") => println!("Will do cat things"),    //Some(&str) this is the Option<&str>
+        Some("ls")  => println!("Will ls some files"),
+        Some("mv")  => println!("Let's move some files"),
+        Some("rm")  => println!("Uh, dangerous!"),
+        None        => println!("Hmm, no program name?"),
+        _           => println!("Unknown program name!"),   //last expression return type is ()
+    }
+}
+Output:
+Unknown program name!
 ```
