@@ -100,4 +100,11 @@ fn main() {
     }
     println!("Result x: {x}");
 }
+Output:
+y: 0
+y: 1
+y: 2
+y: 3
+y: 4
+Result x: 2
 ```
