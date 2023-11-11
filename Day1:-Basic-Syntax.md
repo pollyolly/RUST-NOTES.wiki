@@ -88,19 +88,12 @@ t.0: 7
 t.1: true
 ```
 ### References
-```
-&mut i32 + i32
-i32 + &mut i32
-&mut i32 + &mut i32
-&mut i32 + &i32
-&i32 + &mut i32
-```
 ```rust
 fn main() {
     let mut x: i32 = 10;          //Mutable reference
     let ref_x: &mut i32 = &mut x; //Reference to mutable value (&mut x)
                                   //type (&mut i32) = value (&mut x)
-    *ref_x = 20;                  //De-reference (*) ref_x variable, now we have x = 20
+    *ref_x = 20;                  //De-reference (*) ref_x variable, now we have (&mut x) 
                                   //De-reference follow the reference value pointing to 
     println!("x: {x}");
 }
