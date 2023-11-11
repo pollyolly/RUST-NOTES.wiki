@@ -86,17 +86,18 @@ fn main() {
 ```
 #### While Loop
 ```rust
+//Works similar to other languages
 fn main() {
     let mut x = 10;
     let mut y: i32 = 0;
     while y != 5 {
-        x = if x % 2 == 0 {
-            x / 2
+        x = if x % 2 == 0 {    //after if expression will return result to x
+            x / 2              //no semicolon (;) automatically return to x
         } else {
-            3 * x + 1
+            3 * x + 1          //no semicolorn (;) automatically return to x 
         };
         println!("y: {y}");
-        y+=1;
+        y+=1;                  //increment by 1 //we cannot use y++
     }
     println!("Result x: {x}");
 }
