@@ -111,6 +111,7 @@ Result x: 2
 ```
 #### Break and Continue
 ```
+rust
 //break    -exit the loop early
 //continue -continue to next iteration
 fn main() {
