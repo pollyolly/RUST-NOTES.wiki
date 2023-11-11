@@ -204,11 +204,13 @@ Constant and static for global variables that cannot be move and reallocate duri
 constant
 ```rust
 const DIGEST_SIZE: usize = 3;
-const ZERO: Option<u8> = Some(42);
+const ZERO: Option<u8> = Some(42);                             //Some() null safety, if its Null return None
 
 fn compute_digest(text: &str) -> [u8; DIGEST_SIZE] {
-    let mut digest = [ZERO.unwrap_or(0); DIGEST_SIZE];
-    for (idx, &b) in text.as_bytes().iter().enumerate() {
+    let mut digest = [ZERO.unwrap_or(0); DIGEST_SIZE];        //unwrap_or(0) fallback value is 0, before unwrap_or is called   
+    for (idx, &b) in text.as_bytes().iter().enumerate() {     //Convert string .as_bytes() array of 
+                                                              //bytes i.e Hello [72, 101, 108, 108, 111] 
+                                                              //.enumerate() generate an iteration numbers/ids
         digest[idx % DIGEST_SIZE] = digest[idx % DIGEST_SIZE].wrapping_add(b);
     }
     digest
