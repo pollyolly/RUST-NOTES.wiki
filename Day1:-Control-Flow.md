@@ -158,7 +158,7 @@ fn main() {
 ```rust
 fn main() {
     let x: i32 = 10;      //type safety by static typing (x: i32)
-                          //variables are immutable by default
+                          //variables are immutable by default (without mut)
     println!("x: {x}");
     // x = 20;
     // println!("x: {x}");
@@ -177,7 +177,6 @@ fn takes_i8(y: i8) {
 fn main() {
     let x = 10;
     let y = 20;
-
     takes_u32(x);
     takes_i8(y);
     // takes_u32(y);
