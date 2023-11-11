@@ -84,3 +84,20 @@ fn main() {
     }
 }
 ```
+#### While Loop
+```rust
+fn main() {
+    let mut x = 10;
+    let mut y: i32 = 0;
+    while y != 5 {
+        x = if x % 2 == 0 {
+            x / 2
+        } else {
+            3 * x + 1
+        };
+        println!("y: {y}");
+        y+=1;
+    }
+    println!("Result x: {x}");
+}
+```
