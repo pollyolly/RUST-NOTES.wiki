@@ -70,3 +70,17 @@ fn main() {
     println!("y: {}", y);
 }
 ```
+#### For Loops
+```
+fn main() {
+    let v = vec![10, 20, 30];       //Other implementation: let mut v =
+
+    for x in v {                    //Other implementation: for x in v.iter_mut()
+        println!("x: {x}");
+    }
+    for i in (0..10).step_by(2) {  //.step_by(2) iteration that skip other element (i.e by 2)
+                                   //(0..10) iteration from 0 to 10
+        println!("i: {i}");
+    }
+}
+```
