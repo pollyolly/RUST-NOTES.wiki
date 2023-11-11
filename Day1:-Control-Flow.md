@@ -135,3 +135,22 @@ x: 10, i: 0
 x: 10, i: 1
 x: 10, i: 2
 ```
+#### Loop Keyword
+```rust
+fn main() {
+    let mut x = 10;
+     //'outer: loop {
+     loop {                   //loop keyword. provide value less infinite loop
+        x = if x % 2 == 0 {
+            x / 2
+        } else {
+            3 * x + 1
+        };
+        if x == 1 {
+            //break 'outer;
+            break;            //break the loop
+        }
+    }
+    println!("x: {x}");
+}
+```
