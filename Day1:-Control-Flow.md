@@ -330,7 +330,8 @@ fn main() {
 - while let expressions
 - match expressions
 ```
-if let, execute code if matches the pattern
+#### if let
+execute code if matches the pattern
 ```rust 
 fn main() {
     let arg = std::env::args().next();
@@ -341,7 +342,8 @@ fn main() {
     }
 }
 ```
-let-else, allow to do de-structuring, if fails execute block to abort control flow (panic/return/break/continue)
+#### let-else
+allow to do de-structuring, if fails execute block to abort control flow (panic/return/break/continue)
 ```rust
 fn main() {
     println!("{:?}", second_word_to_upper("foo bar"));
