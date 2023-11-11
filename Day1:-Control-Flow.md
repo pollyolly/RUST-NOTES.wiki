@@ -308,3 +308,19 @@ fn main() {
 //pub struct Actions { ... } used in WebEvent::Click(Actions)
 //inline cannot implement traits
 ```
+#### Enum Sizes
+Internally rust using hidden discriminants to track varians
+```rust
+#[repr(u32)]
+enum Bar {
+    A,  // 0      //0 (discriminant) varian A
+    B = 10000,    //10000 (discriminant) variant B
+    D,  // 10001  //10001 (discriminant) varian D
+}
+
+fn main() {
+    println!("A: {}", Bar::A as u32);
+    println!("B: {}", Bar::B as u32);
+    println!("D: {}", Bar::D as u32);
+}
+```
