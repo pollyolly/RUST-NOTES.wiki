@@ -361,10 +361,12 @@ Some("BAR")
 #### while-let
 ```rust
 fn main() {
-    let v = vec![10, 20, 30];
-    let mut iter = v.into_iter();
+    let v = vec![10, 20, 30, 5];
+    let mut iter = v.into_iter();      //return an iteration
 
-    while let Some(x) = iter.next() {
+    while let Some(x) = iter.next() {  //iter.next() this iteration call .next() function and return Option<i32> 
+                                       //for Some(x) type until its done and return None
+                                       //This can be replace using loop {...}
         println!("x: {x}");
     }
 }
@@ -372,4 +374,5 @@ Output:
 x: 10
 x: 20
 x: 30
+x: 5
 ```
