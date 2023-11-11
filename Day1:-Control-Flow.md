@@ -396,7 +396,7 @@ Unknown program name!
 ```
 ### Pattern Matching
 match keyword match against one or more pattern from top to bottom and first match win.
-```vim
+```
 |      as an or
 ..     can expand as much as it needs to be
 1..=5  represents an inclusive range
