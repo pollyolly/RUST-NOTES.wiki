@@ -31,4 +31,33 @@ fn double(x: i32) -> i32 {     //expecting i32 integer
 fn main() {
     println!("double: {}", double(7));
 }
+Output:
+double: 14
+```
+#### If expression
+```rust
+fn main() {
+    let mut x = 9;
+    if x % 2 == 0 {
+        x = x / 2;
+    } else {
+        x = 3 * x + 1
+    }
+    println!("x: {}", x)
+}
+Output:
+x: 28
+```
+```rust
+fn main() {
+    let mut x = 10;
+    x = if x % 2 == 0 {
+        x / 2
+    } else {
+        3 * x + 1
+    };
+    println!("x: {}", x);
+}
+Output: 
+x: 5
 ```
