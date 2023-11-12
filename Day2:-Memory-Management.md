@@ -52,3 +52,15 @@ fn main() {
     println!("y: {}", p.1);     //p.1 is out of scope
 }
 ```
+#### Move Semantic
+an assignment transfer ownership between variables.
+```rust
+fn main() {
+    let s1: String = String::from("Hello!"); //s1 own the String value
+    let s2: String = s1;                     //s1 transfer ownership to s2. (s1 do not own the value now)
+    //let s2: String = s1.clone();           //explicit variable (s1) using .clone() to duplicate it
+    println!("s2: {s2}");
+    // println!("s1: {s1}");                 //will get error because s1 value was borrowed and moved to s2
+                                             //we can fix this using .clone() 
+}
+```
