@@ -464,10 +464,10 @@ fn test_value() {
 #[test]
 fn test_sum() {
     assert_eq!(
-        eval(Expression::Op {                          //enum Expression { Op {...} }
-            op: Operation::Add,
-            left: Box::new(Expression::Value(10)),
-            right: Box::new(Expression::Value(20)),    //enum Expression { Value(i64) }
+        eval(Expression::Op {                          //Expression { Op {...} }
+            op: Operation::Add,                        //Operation { Add }
+            left: Box::new(Expression::Value(10)),     //Box<Expression>
+            right: Box::new(Expression::Value(20)),    //Expression { Value(i64) }
         }),
         Ok(30)
     );
