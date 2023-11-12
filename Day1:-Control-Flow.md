@@ -464,10 +464,10 @@ fn test_value() {
 #[test]
 fn test_sum() {
     assert_eq!(
-        eval(Expression::Op {
+        eval(Expression::Op {                          //enum Expression { Op {...} }
             op: Operation::Add,
             left: Box::new(Expression::Value(10)),
-            right: Box::new(Expression::Value(20)),
+            right: Box::new(Expression::Value(20)),    //enum Expression { Value(i64) }
         }),
         Ok(30)
     );
@@ -491,8 +491,8 @@ fn test_recursion() {
     };
     assert_eq!(
         eval(Expression::Op {
-            op: Operation::Add,
-            left: Box::new(term1),
+            op: Operation::Add,          //enum Operation { Add }
+            left: Box::new(term1),       //Box<Expression>
             right: Box::new(term2),
         }),
         Ok(85)
