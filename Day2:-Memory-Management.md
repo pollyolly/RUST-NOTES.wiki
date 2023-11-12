@@ -90,7 +90,7 @@ fn main() {
                                       //also, the heap allocated memory for variable (name) will be freed/release after
                                       //the say_hello() function execution.
 
-    // say_hello(name);               //
+    // say_hello(name);               //second say_hello() function call will not work
 }
 
 ```
