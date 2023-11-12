@@ -67,3 +67,14 @@ Output:
 s2: Hello!
 s1: Hello!
 ```
+#### Move Strings in Rust
+```
+* The heap data from s1 is reused for s2.
+* When s1 goes out of scope, nothing happens (it has been moved from).
+```
+```rust
+fn main() {
+    let s1: String = String::from("Rust");
+    let s2: String = s1;
+}
+```
