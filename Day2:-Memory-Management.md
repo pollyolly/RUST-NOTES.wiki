@@ -20,3 +20,4 @@ fn main() {
     let s1 = String::from("Hello");
 }
 ```
+<img src="https://github.com/pollyolly/RUST-NOTES/blob/main/images/stack-heap.png" height="150" />
