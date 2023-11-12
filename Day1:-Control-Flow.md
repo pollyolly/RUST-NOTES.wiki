@@ -463,7 +463,7 @@ fn test_value() {
 
 #[test]
 fn test_sum() {
-    assert_eq!(
+    assert_eq!(                                        //using eval()
         eval(Expression::Op {                          //Expression { Op {...} }
             op: Operation::Add,                        //Operation { Add }
             left: Box::new(Expression::Value(10)),     //Box<Expression>
@@ -475,10 +475,10 @@ fn test_sum() {
 
 #[test]
 fn test_recursion() {
-    let term1 = Expression::Op {
-        op: Operation::Mul,
-        left: Box::new(Expression::Value(10)),
-        right: Box::new(Expression::Value(9)),
+    let term1 = Expression::Op {                       //Expression { Op {...} }
+        op: Operation::Mul,                            //Operation { Mul }
+        left: Box::new(Expression::Value(10)),         //Box<Expression>
+        right: Box::new(Expression::Value(9)),         ////Expression { Value(i64) }
     };
     let term2 = Expression::Op {
         op: Operation::Mul,
