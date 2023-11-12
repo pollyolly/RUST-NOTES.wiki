@@ -63,4 +63,7 @@ fn main() {
     // println!("s1: {s1}");                 //will get error because s1 value was borrowed and moved to s2
                                              //we can fix this using .clone() 
 }
+Output:
+s2: Hello!
+s1: Hello!
 ```
