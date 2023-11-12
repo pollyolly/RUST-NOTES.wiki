@@ -478,7 +478,7 @@ fn test_recursion() {
     let term1 = Expression::Op {                       //Expression { Op {...} }
         op: Operation::Mul,                            //Operation { Mul }
         left: Box::new(Expression::Value(10)),         //Box<Expression>
-        right: Box::new(Expression::Value(9)),         ////Expression { Value(i64) }
+        right: Box::new(Expression::Value(9)),         //Expression { Value(i64) }
     };
     let term2 = Expression::Op {
         op: Operation::Mul,
