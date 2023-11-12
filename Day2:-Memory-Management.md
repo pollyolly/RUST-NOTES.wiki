@@ -125,3 +125,36 @@ Output:
 Hello Alice
 Hello Alice
 ```
+#### Copying and Cloning
+```rust
+fn main() {
+    let x = 42;          //There are types (i.e i32) that implement Copy traits
+    let y = x;           //x and y both have ownership of the data
+    println!("x: {x}");
+    println!("y: {y}");
+
+    /* 
+     let s: String = "test";
+     let t: String = s;      //This will not work, String dont implment Copy trait
+   */
+}
+Output:
+x: 42
+y: 42
+```
+```rust
+#[derive(Copy, Clone, Debug)].  //derive generate code at compile time
+struct Point(i32, i32);         //String type will not work. String is not a Copy trait
+                                
+fn main() {
+    let p1 = Point(3, 4);
+    let p2 = p1;               //We can use .clone() and reference(&)
+                               //We can remove derive Copy if we use .clone() and reference(&)
+                               //Copying will not work on types implementing Drop traits
+    println!("p1: {p1:?}");
+    println!("p2: {p2:?}");
+}
+Output:
+p1: Point(3, 4)
+p2: Point(3, 4)
+```
