@@ -492,8 +492,8 @@ fn test_recursion() {
     assert_eq!(
         eval(Expression::Op {
             op: Operation::Add,          //enum Operation { Add }
-            left: Box::new(term1),       //Box<Expression>
-            right: Box::new(term2),
+            left: Box::new(term1),       //expecting Box<Expression>
+            right: Box::new(term2),      //expecting Box<Expression>
         }),
         Ok(85)
     );
