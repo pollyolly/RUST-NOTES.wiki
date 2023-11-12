@@ -21,7 +21,9 @@ fn main() {
 }
 ```
 <img src="https://github.com/pollyolly/RUST-NOTES/blob/main/images/stack-heap.png" height="150" />
+
 Inspecting Memory layout using Rust unsafe() function
+
 ```rust
 fn main() {
     let mut s1 = String::from("Hello");
