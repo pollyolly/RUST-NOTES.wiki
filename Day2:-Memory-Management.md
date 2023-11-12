@@ -78,3 +78,4 @@ fn main() {
     let s2: String = s1;
 }
 ```
+<img src="https://github.com/pollyolly/RUST-NOTES/blob/main/images/string-movement.png" height="350"/>
