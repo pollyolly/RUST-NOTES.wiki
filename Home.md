@@ -6,3 +6,4 @@ Welcome to the RUST-NOTES wiki!
 * Scope
 * Movement of function calls
 * Movement of values
+* Traits (Copy, Cloning etc.)
