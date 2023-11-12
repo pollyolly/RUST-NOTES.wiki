@@ -116,8 +116,10 @@ fn say_hello(name: String) {
 }
 fn main() {
     let name = String::from("Alice");
-    say_hello(name.clone());          //we can use .clone() to keep the name in memory
+    say_hello(name.clone());          //we can also use .clone() to replicate the name
+                                      //this will only work in the first call of the say_hello()
     say_hello(name);
+    //say_hello(name.clone());        //.clone() will not work in 2nd say_hello() function
 }
 Output:
 Hello Alice
