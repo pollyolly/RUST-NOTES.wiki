@@ -77,3 +77,49 @@ fn main() {
 }
 ```
 <img src="https://github.com/pollyolly/RUST-NOTES/blob/main/images/string-movement.png" height="350"/>
+
+#### Moves in Function calls
+```rust
+fn say_hello(name: String) {         //this parameter (name: String) will take the ownership
+    println!("Hello {name}")
+}
+fn main() {
+    let name = String::from("Alice");
+    say_hello(name);                  //After first call of say_hello() function, 
+                                      //main() function ownership of variable (name) was transferred 
+                                      //also, the heap allocated memory for variable (name) will be freed/release after
+                                      //the say_hello() function execution.
+
+    // say_hello(name);               //
+}
+
+```
+```rust
+//using reference string (&str)
+fn say_hello(name: &str) {             //accept reference string (&str)
+    println!("Hello {name}")
+}
+fn main() {
+    let name = String::from("Alice");
+    say_hello(&name);                  //we can use reference string (&str) to retain ownership in main()
+                                       //to keep the name value in the memory
+    say_hello(&name);
+}
+Output:
+Hello Alice
+Hello Alice
+```
+```rust
+//using .clone()
+fn say_hello(name: String) {
+    println!("Hello {name}")
+}
+fn main() {
+    let name = String::from("Alice");
+    say_hello(name.clone());          //we can use .clone() to keep the name in memory
+    say_hello(name);
+}
+Output:
+Hello Alice
+Hello Alice
+```
