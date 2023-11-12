@@ -348,12 +348,12 @@ allow to do de-structuring, if fails execute block to abort control flow (panic/
 fn main() {
     println!("{:?}", second_word_to_upper("foo bar"));
 }
-fn second_word_to_upper(s: &str) -> Option<String> {
+fn second_word_to_upper(s: &str) -> Option<String> { //expect Option<String> type
     let mut it = s.split(' ');
     let (Some(_), Some(item)) = (it.next(), it.next()) else {
-        return None;
+        return None;                  //return Option<String> type
     };
-    Some(item.to_uppercase())
+    Some(item.to_uppercase())         //Option<String> type
 }
 Output:
 Some("BAR")
