@@ -46,7 +46,7 @@ struct Point(i32, i32);
 
 fn main() {
     {                           //{...} inside of scope 
-        let p = Point(3, 4);    //Variable own the value
+        let p = Point(3, 4);    //Variable own the value inside of scope
         println!("x: {}", p.0);
     }
     println!("y: {}", p.1);     //p.1 is out of scope
