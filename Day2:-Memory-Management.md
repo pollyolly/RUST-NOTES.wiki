@@ -306,3 +306,57 @@ Peter is 27 years old
 Peter is 28 years old
 Jackie is 28 years old
 ```
+##### Field Shorthand Syntax
+```rust
+#[derive(Debug)]
+struct Person {
+    name: String,
+    age: u8,
+}
+impl Person {
+    fn new(name: String, age: u8) -> Person {
+        Person { name, age }
+    }
+}
+fn main() {
+    let peter = Person::new(String::from("Peter"), 27);
+    println!("{peter:?}");
+}
+Output:
+Person { name: "Peter", age: 27 }
+```
+```rust
+#[derive(Debug)]
+struct Person {
+    name: String,
+    age: u8,
+}
+impl Default for Person {              //Using Default trait for the struct.
+    fn default() -> Person {
+        Person {
+            name: "Bot".to_string(),
+            age: 0,
+        }
+    }
+}
+fn main() {
+    let tmp = Person {
+        ..Person::default().         //Expecting Person{} in default()
+    };
+    let peter = Person {
+        name: "Peter".to_string(),
+        age: 21
+    };
+    //Bot
+    println!("Name: {}", tmp.name);
+    println!("Age: {}", tmp.age);
+    //Peter
+    println!("Name: {}", peter.name);
+    println!("Age: {}", peter.age);
+}
+Output:
+Name: Bot
+Age: 0
+Name: Peter
+Age: 21
+```
