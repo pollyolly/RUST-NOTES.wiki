@@ -51,3 +51,28 @@ s1: len = 5, capacity = 8
 s2: len = 6, capacity = 6
 s3: len = 8, number of chars = 2
 ```
+#### Vec
+Vec, resizable heap-allocated buffer
+```rust
+fn main() {
+    let mut v1 = Vec::new();                                           //Vec, type allocation along with String and Hashmap
+    v1.push(42);
+    println!("v1: len = {}, capacity = {}", v1.len(), v1.capacity());
+
+    let mut v2 = Vec::with_capacity(v1.len() + 1);
+    v2.extend(v1.iter());
+    v2.push(9999);
+    println!("v2: len = {}, capacity = {}", v2.len(), v2.capacity());
+
+    // Canonical macro to initialize a vector with elements.
+    let mut v3 = vec![0, 0, 1, 2, 3, 4];
+
+    // Retain only the even elements.
+    v3.retain(|x| x % 2 == 0);
+    println!("{v3:?}");
+
+    // Remove consecutive duplicates.
+    v3.dedup();
+    println!("{v3:?}");
+}
+```
