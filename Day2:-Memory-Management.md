@@ -360,3 +360,23 @@ Age: 0
 Name: Peter
 Age: 21
 ```
+#### Methods
+```rust
+#[derive(Debug)]
+struct Person {
+    name: String,
+    age: u8,
+}
+impl Person {                  //Rust allow associate new functions(say_hello()) using impl
+    fn say_hello(&self) {      //self, alias for the type impl block is in, Person {...}.
+        println!("Hello, my name is {}", self.name);
+    }
+}
+fn main() {
+    let peter = Person {
+        name: String::from("Peter"),
+        age: 27,
+    };
+    peter.say_hello();
+}
+```
