@@ -214,3 +214,17 @@ pub fn main() {
     println!("{p1:?} + {p2:?} = {p3:?}");
 }
 ```
+##### Shared and Unique Borrows
+```rust
+fn main() {
+    let mut a: i32 = 10;
+    let b: &i32 = &a;               //&a borrowed here as immutable (b)
+    {
+        let c: &mut i32 = &mut a;   //&mut a, also borrowed here as mutable
+        *c = 20;
+    }
+    println!("a: {a}");
+    // println!("b: {b}");          //We were unable to print (b) 
+                                    //(a) was borrowed at the sametime as immutable and mutable
+}
+```
