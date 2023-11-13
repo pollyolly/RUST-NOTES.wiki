@@ -262,6 +262,7 @@ p3: Point(10, 10)
 ```rust
 #[derive(Debug)]
 struct Highlight<'doc>(&'doc str);                                           //must be annotate with Lifetime ('doc)
+
 fn erase(text: String) {
     println!("Bye {text}!");
 }
@@ -269,7 +270,7 @@ fn main() {
     let text = String::from("The quick brown fox jumps over the lazy dog.");
     let fox = Highlight(&text[4..19]);                                       //data type stored borrowed data (&text[4..19])
     let dog = Highlight(&text[35..43]);
-    // erase(text);
+    // erase(text);                      //This will get error, text is already borrowed above
     println!("{fox:?}");
     println!("{dog:?}");
 }
