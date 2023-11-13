@@ -39,4 +39,8 @@ fn main() {
     println!("s3: len = {}, number of chars = {}", s3.len(),
              s3.chars().count());
 }
+Output:
+s1: len = 5, capacity = 8
+s2: len = 6, capacity = 6
+s3: len = 8, number of chars = 2
 ```
