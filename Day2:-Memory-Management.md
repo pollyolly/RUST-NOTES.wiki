@@ -380,3 +380,9 @@ fn main() {
     peter.say_hello();
 }
 ```
+##### Method Receiver
+```
+* &self, indicate method borrowed object immutably.
+* &self, borrow from shared and immutable reference. Can be used again.
+
+```
