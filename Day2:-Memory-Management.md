@@ -228,3 +228,12 @@ fn main() {
                                     //(a) was borrowed at the sametime as immutable and mutable
 }
 ```
+#### Lifetime
+Barrowed value has a lifetime
+```
+* The lifetime can be implicit: add(p1: &Point, p2: &Point) -> Point.
+* Lifetimes can also be explicit: &'a Point, &'document str.
+* Read &'a Point as “a borrowed Point which is valid for at least the lifetime a”.
+
+https://doc.rust-lang.org/nomicon/lifetime-elision.html
+```
