@@ -197,7 +197,7 @@ fn main() {
 //https://doc.rust-lang.org/std/marker/trait.Copy.html
 ```
 #### Borrowing
-```
+```rust
 #[derive(Debug)]
 struct Point(i32, i32);
 
