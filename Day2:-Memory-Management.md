@@ -145,10 +145,12 @@ y: 42
 ```rust
 #[derive(Copy, Clone, Debug)].  //derive generate code at compile time
 struct Point(i32, i32);         //String type will not work. String is not a Copy trait
+                                //i32 works it has Copy trait
                                 
 fn main() {
     let p1 = Point(3, 4);
-    let p2 = p1;               //We can use .clone() and reference(&)
+    let p2 = p1;               //We can use .clone() and reference(&). 
+                               //i.e reference (&p1) Clone/Replicate (p1.clone())
                                //We can remove derive Copy if we use .clone() and reference(&)
                                //Copying will not work on types implementing Drop traits
     println!("p1: {p1:?}");
@@ -157,4 +159,40 @@ fn main() {
 Output:
 p1: Point(3, 4)
 p2: Point(3, 4)
+```
+#### Types that implement Copy
+immutable always implement Copy, mutable reference not implement Copy, raw pointers implement Copy
+```rust
+fn is_copy<T: Copy>() {}
+fn main() {
+    is_copy::<bool>();
+    is_copy::<char>();
+    is_copy::<i8>();
+    is_copy::<i16>();
+    is_copy::<i32>();
+    is_copy::<i64>();
+    is_copy::<u8>();
+    is_copy::<u16>();
+    is_copy::<u32>();
+    is_copy::<u64>();
+    is_copy::<isize>();
+    is_copy::<usize>();
+    is_copy::<f32>();
+    is_copy::<f64>();
+    is_copy::<fn()>();
+    // is_copy::<String>();                //error, does not implement Copy trait
+    is_copy::<&String>();
+    is_copy::<*const String>();
+    is_copy::<*mut String>();
+    // is_copy::<&mut i32>();              //error, mutable reference 
+    is_copy::<[i32; 1]>();
+    is_copy::<(i32, i32)>();
+    // is_copy::<[Vec<i32>; 1]>();         //error, depends on contained Types if implement Copy trait
+    // is_copy::<(Vec<i32>, Vec<i32>)>();  //error
+    is_copy::<&str>();
+    is_copy::<&[i32]>();
+    // is_copy::<str>();                   //error
+    // is_copy::<[i32]>();                 //error
+}
+//https://doc.rust-lang.org/std/marker/trait.Copy.html
 ```
