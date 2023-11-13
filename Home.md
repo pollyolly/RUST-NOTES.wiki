@@ -2,7 +2,7 @@ Welcome to the RUST-NOTES wiki!
 
 * Ownership
 * Types
-* Reference 
+* Reference / Borrowing
 * Scope
 * Movement of function calls
 * Movement of values
