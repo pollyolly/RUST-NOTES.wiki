@@ -26,18 +26,25 @@ arr: Ok([10, 20, 30])
 String, standard heap-allocated growable UTF8 string builder
 ```rust
 fn main() {
-    let mut s1 = String::new();
+    let mut s1 = String::new();                                          //return new empty string
     s1.push_str("Hello");
-    println!("s1: len = {}, capacity = {}", s1.len(), s1.capacity());
+    println!("s1: len = {}, capacity = {}", s1.len(), s1.capacity());    //.capacity()
 
-    let mut s2 = String::with_capacity(s1.len() + 1);
+    let mut s2 = String::with_capacity(s1.len() + 1);                    //String::with_capacity(), use this if you know how much data to 
+                                                                         //push in a String
     s2.push_str(&s1);
     s2.push('!');
-    println!("s2: len = {}, capacity = {}", s2.len(), s2.capacity());
+    println!("s2: len = {}, capacity = {}", s2.len(), s2.capacity());    //.len() return size of string in bytes (not lenght of chars)
 
     let s3 = String::from("🇨🇭");
     println!("s3: len = {}, number of chars = {}", s3.len(),
-             s3.chars().count());
+             s3.chars().count());                                        //String::chars(), return iterator actual characters
+                                                                  /* Indexing a String:
+                                                                     - To character s3.chars().nth(i).unwrap() where (i) is in-bound, 
+                                                                        out-of-bounds
+                                                                     - To as substring s3[0..4], where that slice is on character 
+                                                                       boundaries or not.
+                                                                   */
 }
 Output:
 s1: len = 5, capacity = 8
