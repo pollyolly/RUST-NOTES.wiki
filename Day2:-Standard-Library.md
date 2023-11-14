@@ -118,3 +118,11 @@ fn main() {
       .entry("The Hunger Games".to_string())
       .or_insert(374);
 ```
+#### Box
+Box, is an owned pointer to data on the heap.
+```rust
+fn main() {
+    let five = Box::new(5);
+    println!("five: {}", *five);
+}
+```
