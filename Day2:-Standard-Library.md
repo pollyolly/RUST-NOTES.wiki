@@ -242,3 +242,29 @@ fn main() {
     bar::do_something();
 }
 ```
+#### Visibility
+```rust
+mod outer {
+    fn private() {                    //private function 
+        println!("outer::private");
+    }
+    pub fn public() {                 //public function with (pub)
+        println!("outer::public");
+    }
+    mod inner {
+        fn private() {
+            println!("outer::inner::private");
+        }
+
+        pub fn public() {
+            println!("outer::inner::public");
+            super::private();
+        }
+    }
+}
+fn main() {
+    outer::public();
+}
+Output:
+outer::public
+```
