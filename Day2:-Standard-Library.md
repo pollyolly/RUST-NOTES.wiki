@@ -282,3 +282,7 @@ Paths are resolved as follows:
 * bar::foo refers to foo in the bar crate.
 A module can bring symbols from another module into scope with use. You will typically see something like this at the top of each module:
 ```
+```rust
+use std::collections::HashSet;
+use std::mem::transmute;
+```
