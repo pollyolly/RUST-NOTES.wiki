@@ -166,3 +166,7 @@ Output:
 Cons(1, Cons(2, Nil))
 ```
 <img src="https://github.com/pollyolly/RUST-NOTES/blob/main/images/niche-optimization.png" height="150"/>
+
+### RC
+```
+```
