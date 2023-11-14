@@ -169,4 +169,23 @@ Cons(1, Cons(2, Nil))
 
 ### RC
 ```
+use std::rc::Rc;
+
+fn main() {
+    let mut a = Rc::new(10);
+    let mut b = Rc::clone(&a);
+
+    println!("a: {a}");
+    println!("b: {b}");
+}
+Output:
+a: 10
+b: 10
+```
+```
+* Rc, counts ensure contained value is valid.
+* Rc::clone, is cheap, create pointer in same location.
+* make_mut, clone inner value and return mutable reference.
+* Rc::strong_count, check reference count.
+* Rc::downgrade, gives weak reference-counted.
 ```
