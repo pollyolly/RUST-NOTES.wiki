@@ -286,3 +286,31 @@ A module can bring symbols from another module into scope with use. You will typ
 use std::collections::HashSet;
 use std::mem::transmute;
 ```
+#### Filesystem Hierarchy
+```rust
+mod garden; //omitting module will tell rust to look to another file.
+```
+```
+This tells rust that the garden module content is found at src/garden.rs. 
+Similarly, a garden::vegetables module can be found at src/garden/vegetables.rs.
+```
+```
+The crate root is in:
+
+* src/lib.rs (for a library crate)
+* src/main.rs (for a binary crate)
+```
+```rust
+//Deeper nesting can use folders, even main module is a file.
+src/
+├── main.rs
+├── top_module.rs
+└── top_module/
+    └── sub_module.rs
+```
+```rust
+//The place rust will look for modules can be changed with a compiler directive:
+#[path = "some/path.rs"]
+mod some_module;
+//This is useful, for example, if you would like to place tests for a module in a file named some_module_test.rs
+```
