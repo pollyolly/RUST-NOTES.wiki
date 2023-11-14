@@ -223,3 +223,22 @@ fn main() {
     println!("graph sum: {}", root.borrow().sum());
 }
 ```
+### Modules
+impl, create namespace functions to a type. similarly, mod makes namespace for types and functions.
+```rust
+//Modules define organization, scope, and are the focus of this section.
+mod foo {
+    pub fn do_something() {
+        println!("In the foo module");
+    }
+}
+mod bar {
+    pub fn do_something() {
+        println!("In the bar module");
+    }
+}
+fn main() {
+    foo::do_something();
+    bar::do_something();
+}
+```
