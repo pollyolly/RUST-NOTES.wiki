@@ -6,7 +6,7 @@
 * Box, an owned pointer for heap-allocated data.
 * Rc, a shared reference-counted for heap-allocated data.
 ```
-#### Option and Result
+### Option and Result
 ```rust
 fn main() {
     let numbers = vec![10, 20, 30];
@@ -22,7 +22,7 @@ Output:
 first: Some(10)
 arr: Ok([10, 20, 30])
 ```
-#### String
+### String
 String, standard heap-allocated growable UTF8 string builder
 ```rust
 fn main() {
@@ -51,7 +51,7 @@ s1: len = 5, capacity = 8
 s2: len = 6, capacity = 6
 s3: len = 8, number of chars = 2
 ```
-#### Vec
+### Vec
 Vec, resizable heap-allocated buffer
 ```rust
 fn main() {
@@ -76,7 +76,7 @@ fn main() {
     println!("{v3:?}");
 }
 ```
-#### HashMap
+### HashMap
 Standard hash map with protection against HashDoS attacks:
 ```rust
 use std::collections::HashMap;
@@ -118,7 +118,7 @@ fn main() {
       .entry("The Hunger Games".to_string())
       .or_insert(374);
 ```
-#### Box
+### Box
 Box, is an owned pointer to data on the heap.
 ```rust
 fn main() {
@@ -133,7 +133,7 @@ fn main() {
 ```
 <img src="https://github.com/pollyolly/RUST-NOTES/blob/main/images/box-new.png" height="150" />
 
-##### Box Recursive Data Structure
+#### Box Recursive Data Structure
 ```rust
 #[derive(Debug)]
 enum List<T> {
@@ -150,7 +150,7 @@ Cons(1, Cons(2, Nil))
 ```
 <img src="https://github.com/pollyolly/RUST-NOTES/blob/main/images/box-recursive.png" height="150"/>
 
-##### Niche Optimization
+#### Niche Optimization
 Box, cannot be empty, so the pointer always valid and non-null. This allow compiler to optimize memory layout.
 ```rust
 #[derive(Debug)]
