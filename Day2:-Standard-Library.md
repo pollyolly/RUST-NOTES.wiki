@@ -126,3 +126,4 @@ fn main() {
     println!("five: {}", *five);
 }
 ```
+<img src="https://github.com/pollyolly/RUST-NOTES/blob/main/images/box-new.png" height="150" />
