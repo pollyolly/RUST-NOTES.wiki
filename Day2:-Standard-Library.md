@@ -141,7 +141,9 @@ enum List<T> {
     Nil,
 }
 fn main() {
-    let list: List<i32> = List::Cons(1, Box::new(List::Cons(2, Box::new(List::Nil))));
+    let list: List<i32> = List::Cons(1, Box::new(   //Problem: if List embeded in a List (List would be infinite size)
+    List::Cons(2, Box::new(List::Nil))));           //Solution: use Box, it points the next element of the List in the heap
+                                                                Box only has same size as a regular pointer
     println!("{list:?}");
 Output:
 Cons(1, Cons(2, Nil))
