@@ -152,7 +152,7 @@ Cons(1, Cons(2, Nil))
 
 ##### Niche Optimization
 Box, cannot be empty, so the pointer always valid and non-null. This allow compiler to optimize memory layout.
-```
+```rust
 #[derive(Debug)]
 enum List<T> {
     Cons(T, Box<List<T>>),
