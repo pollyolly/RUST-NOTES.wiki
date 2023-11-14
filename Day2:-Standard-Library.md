@@ -122,8 +122,13 @@ fn main() {
 Box, is an owned pointer to data on the heap.
 ```rust
 fn main() {
-    let five = Box::new(5);
+    let five = Box::new(5);      //Box implements Deref<Target = T>
+                                 //If you want to transfer ownership of large amount of data
+                                 //to avoid copying large data on Stack,
+                                 //instead store data on the heap in a Box (only the pointer is moved)
     println!("five: {}", *five);
+    //println!("five: {}", five); //We can remove (*), thanks to implements Deref
+    
 }
 ```
 <img src="https://github.com/pollyolly/RUST-NOTES/blob/main/images/box-new.png" height="150" />
