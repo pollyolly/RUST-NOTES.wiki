@@ -149,3 +149,20 @@ Output:
 Cons(1, Cons(2, Nil))
 ```
 <img src="https://github.com/pollyolly/RUST-NOTES/blob/main/images/box-recursive.png" height="150"/>
+
+##### Niche Optimization
+Box, cannot be empty, so the pointer always valid and non-null. This allow compiler to optimize memory layout.
+```
+#[derive(Debug)]
+enum List<T> {
+    Cons(T, Box<List<T>>),
+    Nil,
+}
+fn main() {
+    let list: List<i32> = List::Cons(1, Box::new(List::Cons(2, Box::new(List::Nil))));
+    println!("{list:?}");
+}
+Output:
+Cons(1, Cons(2, Nil))
+```
+<img src="https://github.com/pollyolly/RUST-NOTES/blob/main/images/niche-optimization.png" height="150"/>
