@@ -152,3 +152,40 @@ fn main() {
              if p1 == p2 { "yes" } else { "no" });                     //PartialEq trait (==)
 }
 ```
+#### Default Methods
+```rust
+trait Equals {
+    fn equals(&self, other: &Self) -> bool;
+    fn not_equals(&self, other: &Self) -> bool {
+        !self.equals(other)
+    }
+}
+#[derive(Debug)]
+struct Centimeter(i16);
+
+impl Equals for Centimeter {
+    fn equals(&self, other: &Centimeter) -> bool {
+        self.0 == other.0
+    }
+}
+fn main() {
+    let a = Centimeter(10);
+    let b = Centimeter(20);
+    println!("{a:?} equals {b:?}: {}", a.equals(&b));
+    println!("{a:?} not_equals {b:?}: {}", a.not_equals(&b));
+}
+Output:
+Centimeter(10) equals Centimeter(20): false
+Centimeter(10) not_equals Centimeter(20): true
+```
+```
+* Move method not_equals to a new trait NotEquals.
+
+* Make Equals a super trait for NotEquals.
+
+trait NotEquals: Equals {
+    fn not_equals(&self, other: &Self) -> bool {
+        !self.equals(other)
+    }
+}
+```
