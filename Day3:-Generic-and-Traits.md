@@ -265,7 +265,7 @@ struct Fibonacci {
     curr: u32,
     next: u32,
 }
-impl Iterator for Fibonacci {.                  //commonly implemented for (filter, reduce, map)
+impl Iterator for Fibonacci {.                  //Iterator, commonly implemented for (filter, reduce, map)
     type Item = u32;
 
     fn next(&mut self) -> Option<Self::Item> {
@@ -307,7 +307,7 @@ fn main() {
     println!("{s}, {addr}, {one}, {bigger}");
 }
 ```
-Into automatically implement when From is implemented.
+Into, automatically implement when From is implemented.
 ```rust
 fn main() {
     let s: String = "hello".into();
