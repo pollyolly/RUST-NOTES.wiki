@@ -258,3 +258,29 @@ Hello foo
 * [Add](https://doc.rust-lang.org/std/ops/trait.Add.html), [Mul](https://doc.rust-lang.org/std/ops/trait.Mul.html), … used for operator overloading, and
 * [Drop](https://doc.rust-lang.org/std/ops/trait.Drop.html) used for defining destructors.
 * [Default](https://doc.rust-lang.org/std/default/trait.Default.html) used to construct a default instance of a type.
+
+#### Iterator
+```rust
+struct Fibonacci {
+    curr: u32,
+    next: u32,
+}
+impl Iterator for Fibonacci {.                  //commonly implemented for (filter, reduce, map)
+    type Item = u32;
+
+    fn next(&mut self) -> Option<Self::Item> {
+        let new_next = self.curr + self.next;
+        self.curr = self.next;
+        self.next = new_next;
+        Some(self.curr)
+    }
+}
+fn main() {
+    let fib = Fibonacci { curr: 0, next: 1 };
+    for (i, n) in fib.enumerate().take(5) {    //IntoIterator trait makes loop work. //
+                                               //it implement Vec<T> and reference &Vec<T> and &[T]
+                                               //range also implement it, for i in some_vec { .. }
+        println!("fib({i}): {n}");
+    }
+}
+```
