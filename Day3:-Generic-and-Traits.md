@@ -446,7 +446,7 @@ Derived {
 }
 ```
 #### Add, Mul...
-```
+```rust
 #[derive(Debug, Copy, Clone)]
 struct Point { x: i32, y: i32 }
 
