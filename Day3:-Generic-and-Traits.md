@@ -51,3 +51,28 @@ Output:
 p.x = 5 k.x = 6
 p.y = 10.7
 ```
+### Monomorphization
+Generic code turned into non-generic code based on the call sites.
+```rust
+fn main() {
+    let integer = Some(5);
+    let float = Some(5.0);
+}
+```
+behave as if you wrote
+```rust
+enum Option_i32 {
+    Some(i32),
+    None,
+}
+enum Option_f64 {
+    Some(f64),
+    None,
+}
+fn main() {
+    let integer = Option_i32::Some(5);
+    let float = Option_f64::Some(5.0);
+}
+```
+This is a zero-cost abstraction: you get exactly the same result 
+as if you had hand-coded the data structures without the abstraction.
