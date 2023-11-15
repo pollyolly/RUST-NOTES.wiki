@@ -201,15 +201,15 @@ impl<T> NotEquals for T where T: Equals {
 * With the blanket implementation, you no longer need Equals as a super trait for NotEqual.
 
 #### Trait Bound
-When working with Generics you want the types to implement some Trait. To call this traid methods.
+When working with Generics you want the types to implement some Trait. To call this trait methods.
 
 You can do this with T: Trait or impl Trait:
 ```rust
-fn duplicate<T: Clone>(a: T) -> (T, T) {
+fn duplicate<T: Clone>(a: T) -> (T, T) {             //<T: Clone>, you can now call .clone() inside the function/method
     (a.clone(), a.clone())
 }
 // Syntactic sugar for:
-//   fn add_42_millions<T: Into<i32>>(x: T) -> i32 {
+//   fn add_42_millions<T: Into<i32>>(x: T) -> i32 { //x: impl Into<32>, you can now call .into() inside the function/method
 fn add_42_millions(x: impl Into<i32>) -> i32 {
     x.into() + 42_000_000
 }
