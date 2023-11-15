@@ -178,14 +178,24 @@ Output:
 Centimeter(10) equals Centimeter(20): false
 Centimeter(10) not_equals Centimeter(20): true
 ```
-```
 * Move method not_equals to a new trait NotEquals.
-
 * Make Equals a super trait for NotEquals.
-
+```rust
 trait NotEquals: Equals {
     fn not_equals(&self, other: &Self) -> bool {
         !self.equals(other)
     }
 }
 ```
+* Provide a blanket implementation of NotEquals for Equals.
+```
+trait NotEquals {
+    fn not_equals(&self, other: &Self) -> bool;
+}
+impl<T> NotEquals for T where T: Equals {
+    fn not_equals(&self, other: &Self) -> bool {
+        !self.equals(other)
+    }
+}
+```
+* With the blanket implementation, you no longer need Equals as a super trait for NotEqual.
