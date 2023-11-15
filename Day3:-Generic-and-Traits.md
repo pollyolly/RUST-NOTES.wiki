@@ -76,3 +76,33 @@ fn main() {
 ```
 This is a zero-cost abstraction: you get exactly the same result 
 as if you had hand-coded the data structures without the abstraction.
+
+### Traits
+Rust let you Abstract over Types using Traits. They are similar to interface.
+```rust
+struct Dog { name: String, age: i8 }
+struct Cat { lives: i8 } // No name needed, cats won't respond anyway.
+
+trait Pet {
+    fn talk(&self) -> String;
+}
+impl Pet for Dog {
+    fn talk(&self) -> String { format!("Woof, my name is {}!", self.name) }
+}
+impl Pet for Cat {
+    fn talk(&self) -> String { String::from("Miau!") }
+}
+fn greet<P: Pet>(pet: &P) {
+    println!("Oh you're a cutie! What's your name? {}", pet.talk());
+}
+fn main() {
+    let captain_floof = Cat { lives: 9 };
+    let fido = Dog { name: String::from("Fido"), age: 5 };
+
+    greet(&captain_floof);
+    greet(&fido);
+}
+Output:
+Oh you're a cutie! What's your name? Miau!
+Oh you're a cutie! What's your name? Woof, my name is Fido!
+```
