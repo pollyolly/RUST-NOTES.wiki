@@ -205,9 +205,13 @@ When working with Generics you want the types to implement some Trait. To call t
 
 You can do this with T: Trait or impl Trait:
 ```rust
-fn duplicate<T: Clone>(a: T) -> (T, T) {             //<T: Clone>, you can now call .clone() inside the function/method
+fn duplicate<T>(a: T) -> (T, T)
+where T: Clone, {                                  //Using where clause
     (a.clone(), a.clone())
 }
+//fn duplicate<T: Clone>(a: T) -> (T, T) {             //<T: Clone>, you can now call .clone() inside the function/method
+//    (a.clone(), a.clone())
+//}
 // Syntactic sugar for:
 //   fn add_42_millions<T: Into<i32>>(x: T) -> i32 { //x: impl Into<32>, you can now call .into() inside the function/method
 fn add_42_millions(x: impl Into<i32>) -> i32 {
@@ -224,4 +228,8 @@ fn main() {
     let many_more = add_42_millions(10_000_000);
     println!("{many_more}");
 }
+Output:
+("foo", "foo")
+42000042
+52000000
 ```
