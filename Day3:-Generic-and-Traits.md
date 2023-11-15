@@ -249,3 +249,12 @@ Output:
 Hello foo
 ```
 * impl Trait allows you to work with types which you cannot name.
+
+### Important Traits
+
+* [Iterator](https://doc.rust-lang.org/std/iter/trait.Iterator.html) and [IntoIterator](https://doc.rust-lang.org/std/iter/trait.IntoIterator.html) used in for loops,
+* [From](https://doc.rust-lang.org/std/convert/trait.From.html) and [Into](https://doc.rust-lang.org/std/convert/trait.Into.html) used to convert values,
+* [Read](https://doc.rust-lang.org/std/io/trait.Read.html) and [Write](https://doc.rust-lang.org/std/io/trait.Write.html) used for IO,
+* [Add](https://doc.rust-lang.org/std/ops/trait.Add.html), [Mul](https://doc.rust-lang.org/std/ops/trait.Mul.html), … used for operator overloading, and
+* [Drop](https://doc.rust-lang.org/std/ops/trait.Drop.html) used for defining destructors.
+* [Default](https://doc.rust-lang.org/std/default/trait.Default.html) used to construct a default instance of a type.
