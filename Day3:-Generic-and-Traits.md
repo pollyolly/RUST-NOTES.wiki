@@ -188,7 +188,7 @@ trait NotEquals: Equals {
 }
 ```
 * Provide a blanket implementation of NotEquals for Equals.
-```
+```rust
 trait NotEquals {
     fn not_equals(&self, other: &Self) -> bool;
 }
