@@ -296,3 +296,65 @@ fn main() {
     println!("prime_squares: {prime_squares:?}");
 }
 ```
+#### From and Into
+Types implement From and Into to facilitate conversions.
+```rust
+fn main() {
+    let s = String::from("hello");
+    let addr = std::net::Ipv4Addr::from([127, 0, 0, 1]);
+    let one = i16::from(true);
+    let bigger = i32::from(123i16);
+    println!("{s}, {addr}, {one}, {bigger}");
+}
+```
+Into automatically implement when From is implemented.
+```rust
+fn main() {
+    let s: String = "hello".into();
+    let addr: std::net::Ipv4Addr = [127, 0, 0, 1].into();
+    let one: i16 = true.into();
+    let bigger: i32 = 123i16.into();
+    println!("{s}, {addr}, {one}, {bigger}");
+}
+```
+#### Read and Write
+Read and BufRead, you can abstract over u8 sources.
+```rust
+use std::io::{BufRead, BufReader, Read, Result};
+
+fn count_lines<R: Read>(reader: R) -> usize {
+    let buf_reader = BufReader::new(reader);
+    buf_reader.lines().count()
+}
+
+fn main() -> Result<()> {
+    let slice: &[u8] = b"foo\nbar\nbaz\n";
+    println!("lines in slice: {}", count_lines(slice));
+
+    let file = std::fs::File::open(std::env::current_exe()?)?;
+    println!("lines in file: {}", count_lines(file));
+    Ok(())
+}
+Output:
+lines in slice: 3
+lines in file: 15337
+```
+Similarly, Write let you abstract u8 sinks.
+```rust
+use std::io::{Result, Write};
+
+fn log<W: Write>(writer: &mut W, msg: &str) -> Result<()> {
+    writer.write_all(msg.as_bytes())?;
+    writer.write_all("\n".as_bytes())
+}
+
+fn main() -> Result<()> {
+    let mut buffer = Vec::new();
+    log(&mut buffer, "Hello")?;
+    log(&mut buffer, "World")?;
+    println!("Logged: {:?}", buffer);
+    Ok(())
+}
+Output:
+Logged: [72, 101, 108, 108, 111, 10, 87, 111, 114, 108, 100, 10]
+```
