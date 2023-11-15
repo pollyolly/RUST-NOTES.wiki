@@ -360,7 +360,7 @@ Logged: [72, 101, 108, 108, 111, 10, 87, 111, 114, 108, 100, 10]
 ```
 #### Drop
 Values which implement [Drop](https://doc.rust-lang.org/std/ops/trait.Drop.html) can specify code to run when they go out of scope:
-```
+```rust
 struct Droppable {
     name: &'static str,
 }
@@ -370,17 +370,25 @@ impl Drop for Droppable {
     }
 }
 fn main() {
-    let a = Droppable { name: "a" };
+    let a = Droppable { name: "a" };            //executed
     {
-        let b = Droppable { name: "b" };
+        let b = Droppable { name: "b" };        //executed
         {
-            let c = Droppable { name: "c" };
-            let d = Droppable { name: "d" };
+            let c = Droppable { name: "c" };    //executed
+            let d = Droppable { name: "d" };    //executed
             println!("Exiting block B");
         }
         println!("Exiting block A");
     }
-    drop(a);
+    drop(a);                                   //executed
     println!("Exiting main");
 }
+Output:
+Exiting block B
+Dropping d
+Dropping c
+Exiting block A
+Dropping b
+Dropping a
+Exiting main
 ```
