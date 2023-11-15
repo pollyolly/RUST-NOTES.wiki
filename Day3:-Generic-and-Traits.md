@@ -80,6 +80,36 @@ as if you had hand-coded the data structures without the abstraction.
 ### Traits
 Rust let you Abstract over Types using Traits. They are similar to interface.
 ```rust
+struct Dog { name: String, age: i8 }                                          //Dog struct {...}
+struct Cat { lives: i8 } // No name needed, cats won't respond anyway.
+
+trait Pet {                                                                   //Trait Pet {...}
+    fn talk(&self) -> String;
+}
+impl Pet for Dog {                                                            //Implement Trait Pet {...} for struct Dog {...}
+    fn talk(&self) -> String { format!("Woof, my name is {}!", self.name) }   //Function to  
+}
+impl Pet for Cat {
+    fn talk(&self) -> String { String::from("Miau!") }
+}
+fn greet<P: Pet>(pet: &P) {                                                   //Generic method/function to call impl Pet for Dog {...}
+                                                                              //fn greet<P: Pet>, 
+                                                                              
+    println!("Oh you're a cutie! What's your name? {}", pet.talk());          //
+}
+fn main() {
+    let captain_floof = Cat { lives: 9 };
+    let fido = Dog { name: String::from("Fido"), age: 5 };
+
+    greet(&captain_floof);
+    greet(&fido);
+}
+Output:
+Oh you're a cutie! What's your name? Miau!
+Oh you're a cutie! What's your name? Woof, my name is Fido!
+```
+#### Trait Objects
+```rust
 struct Dog { name: String, age: i8 }
 struct Cat { lives: i8 } // No name needed, cats won't respond anyway.
 
@@ -92,17 +122,16 @@ impl Pet for Dog {
 impl Pet for Cat {
     fn talk(&self) -> String { String::from("Miau!") }
 }
-fn greet<P: Pet>(pet: &P) {
-    println!("Oh you're a cutie! What's your name? {}", pet.talk());
-}
 fn main() {
-    let captain_floof = Cat { lives: 9 };
-    let fido = Dog { name: String::from("Fido"), age: 5 };
-
-    greet(&captain_floof);
-    greet(&fido);
+    let pets: Vec<Box<dyn Pet>> = vec![.                 //dyn Pet tell the compiler about a dynamically sized type that implements Pet.
+        Box::new(Cat { lives: 9 }),
+        Box::new(Dog { name: String::from("Fido"), age: 5 }),
+    ];
+    for pet in pets {
+        println!("Hello, who are you? {}", pet.talk());
+    }
 }
 Output:
-Oh you're a cutie! What's your name? Miau!
-Oh you're a cutie! What's your name? Woof, my name is Fido!
+Hello, who are you? Miau!
+Hello, who are you? Woof, my name is Fido!
 ```
