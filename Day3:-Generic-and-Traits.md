@@ -22,19 +22,32 @@ SingleType { x: 5, y: 10 } and SingleType { x: 1.0, y: 4.0 } and MultipleType { 
 ```
 ### Generic Methods
 ```rust
+// #[derive(Debug)]
+// struct Point<T>(T, T);    //Only support single data type
+// impl<T> Point<T> {
+//     fn x(&self) -> &T {
+//         &self.0
+//     }
+// }
 #[derive(Debug)]
-struct Point<T>(T, T);
+struct Point<T, K>(T, K);   //Multiple Data type supported
 
-impl<T> Point<T> {
+impl<T, K> Point<T, K> {
     fn x(&self) -> &T {
         &self.0  // + 10
+    }
+    fn y(&self) -> &K {
+        &self.1
     }
     // fn set_x(&mut self, x: T)
 }
 fn main() {
-    let p = Point(5, 10);
-    println!("p.x = {}", p.x());
+    let k = Point(6, 10);      //same data type (integer and integer)
+    let p = Point(5, 10.7);    //different data type (integer and float)
+    println!("p.x = {} k.x = {}", p.x(), k.x());
+    println!("p.y = {}", p.y());
 }
 Output:
-p.x = 5
+p.x = 5 k.x = 6
+p.y = 10.7
 ```
