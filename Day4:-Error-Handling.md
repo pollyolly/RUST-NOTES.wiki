@@ -200,9 +200,9 @@ use std::io::Read;
 use thiserror::Error;
 use std::error::Error;
 
-#[derive(Clone, Debug, Eq, Error, PartialEq)]
-#[error("Found no username in {0}")]
-struct EmptyUsernameError(String);
+#[derive(Clone, Debug, Eq, Error, PartialEq)]                     //we need derive Error trait
+#[error("Found no username in {0}")]                              //thiserror attribute #[error()]
+struct EmptyUsernameError(String);                                //automatically implement Error 
 
 fn read_username(path: &str) -> Result<String, Box<dyn Error>> {
     let mut username = String::new();
