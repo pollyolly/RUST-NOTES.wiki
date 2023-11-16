@@ -100,3 +100,7 @@ fn main() {
     println!("username or error: {username:?}");
 }
 ```
+* function returning Result<T, Err> can apply (?) on returning Result<AnyT, Err>.
+* it cannot apply (?) on Option<AnyT>, Result<T, OtherErr> unless OhterErr implement From<Err>.
+* function returning Option<T> can apply (?) on returning Option<AnyT>.
+  * Convert incompatible types with Option and Result methods such as Option::ok_or, Result::ok, Result::err.
