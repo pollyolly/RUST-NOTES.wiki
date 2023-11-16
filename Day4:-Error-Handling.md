@@ -38,3 +38,27 @@ Err(Any { .. })
 ```
 * This can be useful in servers which should keep running even if a single request crashes.
 * This does not work if panic = 'abort' is set in your Cargo.toml.
+
+### Structured Error Handling
+We already use Result enum. This is used pervasively when errors are expected as part of normal operation:
+```rust
+use std::fs;
+use std::io::Read;
+
+fn main() {
+    let file = fs::File::open("diary.txt");
+    match file {
+        Ok(mut file) => {
+            let mut contents = String::new();
+            file.read_to_string(&mut contents);
+            println!("Dear diary: {contents}");
+        },
+        Err(err) => {
+            println!("The diary could not be opened: {err}");
+        }
+    }
+}
+```
+* Like Option trait, succesful value is inside of Result. This encourage developer to extract it. 
+* In cases error should not happen unwrap() and expect() can be called. This is a signal a developer intent too.
+* Result trait, documentation is recommended.
