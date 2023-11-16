@@ -204,7 +204,7 @@ use std::error::Error;
 #[error("Found no username in {0}")]                              //thiserror attribute #[error()]
 struct EmptyUsernameError(String);                                //automatically implement Error 
 
-fn read_username(path: &str) -> Result<String, Box<dyn Error>> {
+fn read_username(path: &str) -> Result<String, Box<dyn Error>> {  //Dynamic Error (Box<dyn Error>
     let mut username = String::new();
     fs::File::open(path)?.read_to_string(&mut username)?;
     if username.is_empty() {
