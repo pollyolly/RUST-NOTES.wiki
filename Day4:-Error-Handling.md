@@ -160,3 +160,35 @@ fn main() {
     println!("username or error: {username:?}");
 }
 ```
+#### Deriving Error Enums
+thiserror, popular way to create Error enum
+```rust
+use std::{fs, io};
+use std::io::Read;
+use thiserror::Error;                                     //thiserror, implementing Error trait
+
+#[derive(Debug, Error)]                                   //we also need derived Error trait
+enum ReadUsernameError {
+    #[error("Could not read: {0}")]
+    IoError(#[from] io::Error),                           //attributes #[from]
+    #[error("Found no username in {0}")].                 //attributes #[error()]
+    EmptyUsername(String),
+}
+
+fn read_username(path: &str) -> Result<String, ReadUsernameError> {
+    let mut username = String::new();
+    fs::File::open(path)?.read_to_string(&mut username)?;
+    if username.is_empty() {
+        return Err(ReadUsernameError::EmptyUsername(String::from(path)));
+    }
+    Ok(username)
+}
+
+fn main() {
+    //fs::write("config.dat", "").unwrap();
+    match read_username("config.dat") {
+        Ok(username) => println!("Username: {username}"),
+        Err(err)     => println!("Error: {err}"),
+    }
+}
+```
