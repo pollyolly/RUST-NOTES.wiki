@@ -104,3 +104,16 @@ fn main() {
 * it cannot apply (?) on Option<AnyT>, Result<T, OtherErr> unless OhterErr implement From<Err>.
 * function returning Option<T> can apply (?) on returning Option<AnyT>.
   * Convert incompatible types with Option and Result methods such as Option::ok_or, Result::ok, Result::err.
+
+#### Converting Error Types
+The effective expansion of ? is a little more complicated than previously indicated:
+```rust
+expression?
+```
+works the same as
+```rust
+match expression {
+    Ok(value) => value,
+    Err(err)  => return Err(From::from(err)), //From::from(err) //Converting error type to the type the function returning
+}
+```
