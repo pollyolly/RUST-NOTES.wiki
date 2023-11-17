@@ -40,7 +40,7 @@ Tokio
 * A multi-threaded runtime for executing asynchronous code.
 * An asynchronous version of the standard library.
 * A large ecosystem of libraries.
-```
+```rust
 use tokio::time;
 
 async fn count_to(count: i32) {
