@@ -297,7 +297,7 @@ fn main() {
     
     let jackie = Person {
         name: String::from("Jackie"),
-        ..peter
+        ..peter                                                //(..) means properties that are not yet defined
     };
     println!("{} is {} years old", jackie.name, jackie.age);
 }
@@ -341,7 +341,7 @@ impl Default for Person {              //Using Default trait for the struct.
 }
 fn main() {
     let tmp = Person {
-        ..Person::default().         //Expecting Person{} in default()
+        ..Person::default().         //Expecting Person{} in default() //(..) properties not yet defined
     };
     let peter = Person {
         name: "Peter".to_string(),
