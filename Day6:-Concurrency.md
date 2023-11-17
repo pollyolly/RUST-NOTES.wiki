@@ -65,7 +65,8 @@ async fn main() {
 ### Tasks
 Rust has a task system, which is a form of lightweight threading.
 ```rust
-/* 
+/*
+Cargo.toml 
 [dependencies]
 tokio = { version = "1", features = ["full"] }
 */
