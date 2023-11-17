@@ -219,3 +219,21 @@ fn main() {
 * Arc stands for “Atomic Reference Counted”, a thread safe version of Rc.
 * Arc<T> implements Clone whether or not T does. It implements Send and Sync if and only if T implements them both.
 * Arc::clone() has the cost of atomic operations that get executed, but after that the use of the T is free.
+
+#### Mutex
+Mutex<T> ensures mutual exclusion and allows mutable access to T behind a read-only interface:
+```rust
+use std::sync::Mutex;
+
+fn main() {
+    let v = Mutex::new(vec![10, 20, 30]);
+    println!("v: {:?}", v.lock().unwrap());
+
+    {
+        let mut guard = v.lock().unwrap();
+        guard.push(40);
+    }
+
+    println!("v: {:?}", v.lock().unwrap());
+}
+```
