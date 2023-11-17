@@ -125,3 +125,38 @@ Main: got Message 2
 Main: got Message 3
 Main: got Message 4
 ```
+#### Bounded Channels
+With bounded (synchronous) channels, send can block the current thread:
+```rust
+use std::sync::mpsc;
+use std::thread;
+use std::time::Duration;
+
+fn main() {
+    let (tx, rx) = mpsc::sync_channel(3);
+
+    thread::spawn(move || {
+        let thread_id = thread::current().id();
+        for i in 1..5 {
+            tx.send(format!("Message {i}")).unwrap();     //send can block current thread
+            println!("{thread_id:?}: Sent Message {i}");
+        }
+        println!("{thread_id:?}: done");
+    });
+    thread::sleep(Duration::from_millis(100));
+
+    for msg in rx.iter() {
+        println!("Main: Received {msg}");
+    }
+}
+Output:
+ThreadId(2): Sent Message 1
+ThreadId(2): Sent Message 2
+ThreadId(2): Sent Message 3
+Main: Received Message 1
+Main: Received Message 2
+Main: Received Message 3
+ThreadId(2): Sent Message 4
+ThreadId(2): done
+Main: Received Message 4
+```
