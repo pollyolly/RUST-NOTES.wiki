@@ -195,3 +195,27 @@ Send + !Sync
 * Rc<T>: each Rc<T> has a reference to an RcBox<T>, which contains a non-atomic reference count.
 * *const T, *mut T: Rust assumes raw pointers may have special concurrency considerations.
 ```
+### Shared State
+#### Arc
+Arc<T> allows shared read-only access via Arc::clone:
+```rust
+use std::thread;
+use std::sync::Arc;
+
+fn main() {
+    let v = Arc::new(vec![10, 20, 30]);
+    let mut handles = Vec::new();
+    for _ in 1..5 {
+        let v = Arc::clone(&v);
+        handles.push(thread::spawn(move || {
+            let thread_id = thread::current().id();
+            println!("{thread_id:?}: {v:?}");
+        }));
+    }
+    handles.into_iter().for_each(|h| h.join().unwrap());
+    println!("v: {v:?}");
+}
+```
+* Arc stands for “Atomic Reference Counted”, a thread safe version of Rc.
+* Arc<T> implements Clone whether or not T does. It implements Send and Sync if and only if T implements them both.
+* Arc::clone() has the cost of atomic operations that get executed, but after that the use of the T is free.
