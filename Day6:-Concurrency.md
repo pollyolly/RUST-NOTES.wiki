@@ -51,12 +51,14 @@ async fn count_to(count: i32) {
 }
 
 #[tokio::main]
-async fn main() {
-    tokio::spawn(count_to(10));
-
+async fn main() {                //tokio::main macro we can now make main async.
+    tokio::spawn(count_to(10));  //spawn function creates a new, concurrent “task”.
+    //count_to(10).await;        //spawn takes a Future, you don’t call .await on count_to.
     for i in 1..5 {
         println!("Main task: {i}");
         time::sleep(time::Duration::from_millis(5)).await;
     }
 }
+//Note: Why does count_to not (usually) get to 10? This is an example of async cancellation. 
+       //tokio::spawn returns a handle which can be awaited to wait until it finishes.
 ```
