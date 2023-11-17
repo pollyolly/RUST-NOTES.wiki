@@ -107,7 +107,7 @@ async fn main() -> io::Result<()> {
 }
 ```
 ### Async Channel
-```
+```rust
 use tokio::sync::mpsc::{self, Receiver};
 
 async fn ping_handler(mut input: Receiver<()>) {
