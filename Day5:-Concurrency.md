@@ -89,3 +89,38 @@ Received: Ok(30)
 ```
 * mpsc stands for Multi-Producer, Single-Consumer. Sender and SyncSender implement Clone (so you can make multiple producers) but Receiver does not.
 * send() and recv() return Result. If they return Err, it means the counterpart Sender or Receiver is dropped and the channel is closed.
+
+#### Unbounded Channel
+```
+use std::sync::mpsc;
+use std::thread;
+use std::time::Duration;
+
+fn main() {
+    let (tx, rx) = mpsc::channel();
+
+    thread::spawn(move || {
+        let thread_id = thread::current().id();
+        for i in 1..5 {
+            tx.send(format!("Message {i}")).unwrap();
+            println!("{thread_id:?}: sent Message {i}");
+        }
+        println!("{thread_id:?}: done");
+    });
+    thread::sleep(Duration::from_millis(100));
+
+    for msg in rx.iter() {
+        println!("Main: got {msg}");
+    }
+}
+Output:
+ThreadId(2): sent Message 1
+ThreadId(2): sent Message 2
+ThreadId(2): sent Message 3
+ThreadId(2): sent Message 4
+ThreadId(2): done
+Main: got Message 1
+Main: got Message 2
+Main: got Message 3
+Main: got Message 4
+```
