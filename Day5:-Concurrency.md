@@ -161,3 +161,12 @@ ThreadId(2): done
 Main: Received Message 4
 ```
 * send will abort with error returning Result trait
+
+### Send and Sync
+Rust know how to forbid access in thread using: 
+Send: a type T is Send if it is safe to move a T across a thread boundary.
+
+Sync: a type T is Sync if it is safe to move a &T across a thread boundary.
+```
+Send and Sync are unsafe traits.
+```
