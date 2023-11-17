@@ -131,7 +131,8 @@ async fn main() {
         println!("Sent {} pings so far.", i + 1);
     }
 
-    drop(sender);             //std::mem::drop
+    drop(sender);             //std::mem::drop //Removing will cause the error below: 
+                                               //Playground Communication: Cannot read properties of undefined (reading 'trim')
     ping_handler_task.await.expect("Something went wrong in ping handler task.");
 }
 ```
