@@ -253,3 +253,5 @@ Error: Failed to open config.dat
 Caused by:
     No such file or directory (os error 2)
 ```
+* anyhow::Result<V> is a type alias for Result<V, anyhow::Error>
+* anyhow::Error wrapper around Box<dyn Error>, dynamic error.
