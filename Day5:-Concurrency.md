@@ -91,7 +91,8 @@ Received: Ok(30)
 * send() and recv() return Result. If they return Err, it means the counterpart Sender or Receiver is dropped and the channel is closed.
 
 #### Unbounded Channel
-```
+You get an unbounded and asynchronous channel with mpsc::channel():
+```rust
 use std::sync::mpsc;
 use std::thread;
 use std::time::Duration;
