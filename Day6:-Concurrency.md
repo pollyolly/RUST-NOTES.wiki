@@ -137,7 +137,9 @@ async fn main() {
 }
 ```
 ### Future Control Flow
-join
+#### join
+Wait the set of future and return collection of result.
+This is similar to Promise.all in javascript.
 ```rust
 use anyhow::Result;
 use futures::future;
@@ -164,7 +166,9 @@ async fn main() {
     println!("{:?}", page_sizes_dict);
 }
 ```
-select
+#### select
+Wait any set of future is ready and respond to that future result.
+This is similar to Promise.race in javascript.
 ```rust
 use tokio::sync::mpsc::{self, Receiver};
 use tokio::time::{sleep, Duration};
