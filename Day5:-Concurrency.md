@@ -170,3 +170,28 @@ Sync: a type T is Sync if it is safe to move a &T across a thread boundary.
 ```
 Send and Sync are unsafe traits.
 ```
+Send + Sync
+```
+* i8, f32, bool, char, &str, …
+* (T1, T2), [T; N], &[T], struct { x: T }, …
+* String, Option<T>, Vec<T>, Box<T>, …
+* Arc<T>: Explicitly thread-safe via atomic reference count.
+* Mutex<T>: Explicitly thread-safe via internal locking.
+* AtomicBool, AtomicU8, …: Uses special atomic instructions.
+```
+Send + !Sync
+```
+* mpsc::Sender<T>
+* mpsc::Receiver<T>
+* Cell<T>
+* RefCell<T>
+```
+!Send + Sync 
+```
+* MutexGuard<T: Sync>: Uses OS level primitives which must be deallocated on the thread which created them.
+```
+!Send + !Sync
+```
+* Rc<T>: each Rc<T> has a reference to an RcBox<T>, which contains a non-atomic reference count.
+* *const T, *mut T: Rust assumes raw pointers may have special concurrency considerations.
+```
