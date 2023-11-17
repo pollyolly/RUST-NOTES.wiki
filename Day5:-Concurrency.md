@@ -160,3 +160,4 @@ ThreadId(2): Sent Message 4
 ThreadId(2): done
 Main: Received Message 4
 ```
+* send will abort with error returning Result trait
