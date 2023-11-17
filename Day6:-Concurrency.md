@@ -183,7 +183,7 @@ async fn first_animal_to_finish_race(
     mut cat_rcv: Receiver<String>,
     mut dog_rcv: Receiver<String>,
 ) -> Option<Animal> {
-    tokio::select! {
+    tokio::select! {.          //select! drops unmatched branches, which cancels their futures.
         cat_name = cat_rcv.recv() => Some(Animal::Cat { name: cat_name? }),
         dog_name = dog_rcv.recv() => Some(Animal::Dog { name: dog_name? })
     }
