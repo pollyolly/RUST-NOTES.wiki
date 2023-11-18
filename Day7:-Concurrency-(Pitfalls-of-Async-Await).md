@@ -125,16 +125,29 @@ use tokio::io::{AsyncReadExt, AsyncWriteExt, DuplexStream};
 
 struct LinesReader {
     stream: DuplexStream,
+    bytes: Vec<u8>,
+    buf: [u8; 1],
 }
+// struct LinesReader {
+//     stream: DuplexStream,
+// }
 
 impl LinesReader {
     fn new(stream: DuplexStream) -> Self {
-        Self { stream }
+        // Self { stream }
+        Self { stream, bytes: Vec::new(), buf: [0] }
     }
 
-    async fn next(&mut self) -> io::Result<Option<String>> {
+    // async fn next(&mut self) -> io::Result<Option<String>> {
+     async fn next(&mut self) -> io::Result<Option<String>> {
+        
+        
         let mut bytes = Vec::new();
         let mut buf = [0];
+        
+        let raw = std::mem::take(&mut self.bytes);
+        
+        
         while self.stream.read(&mut buf[..]).await? != 0 {
             bytes.push(buf[0]);
             if buf[0] == b'\n' {
@@ -144,7 +157,8 @@ impl LinesReader {
         if bytes.is_empty() {
             return Ok(None)
         }
-        let s = String::from_utf8(bytes)
+        // let s = String::from_utf8(bytes)
+        let s = String::from_utf8(raw)
             .map_err(|_| io::Error::new(ErrorKind::InvalidData, "not UTF-8"))?;
         Ok(Some(s))
     }
