@@ -193,3 +193,8 @@ async fn main() -> std::io::Result<()> {
     Ok(())
 }
 ```
+* Interval::tick, is cancellation-safe because it keeps track of whether a tick has been ‘delivered’.
+
+* AsyncReadExt::read, is cancellation-safe because it either returns or doesn’t read data.
+
+* AsyncBufReadExt::read_line, is similar to the example and isn’t cancellation-safe. See its documentation for details and alternatives.
