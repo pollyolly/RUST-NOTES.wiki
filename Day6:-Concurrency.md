@@ -123,7 +123,7 @@ async fn ping_handler(mut input: Receiver<()>) {
 
 #[tokio::main]
 async fn main() {
-    //let (sender, receiver) = mpsc::channel(3);   
+    //let (sender, receiver) = mpsc::channel(3);   //You can try changing the value of channel to see diff result.
     let (sender, receiver) = mpsc::channel(32);
     let ping_handler_task = tokio::spawn(ping_handler(receiver));
     for i in 0..10 {
