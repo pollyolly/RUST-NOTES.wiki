@@ -33,24 +33,25 @@ struct Work {
     input: u32,
     respond_on: oneshot::Sender<u32>,
 }
-
 // A worker which listens for work on a queue and performs it.
 async fn worker(mut work_queue: mpsc::Receiver<Work>) {
+    let mut timeout_fut = Box::pin(sleep(Duration::from_millis(20)));    //Future async function
+                                                                         //Box::pin(), guarantee addresses of future where it point using Pin
     let mut iterations = 0;
     loop {
         tokio::select! {
             Some(work) = work_queue.recv() => {
-                sleep(Duration::from_millis(10)).await; // Pretend to work.
+                //sleep(Duration::from_millis(10)).await; // Pretend to work.
                 work.respond_on
                     .send(work.input * 1000)
                     .expect("failed to send response");
                 iterations += 1;
-            }
+            },
+            _ = &mut timeout_fut => { println!("{:?}",..); },            //Used here Future async function
             // TODO: report number of iterations every 100ms
         }
     }
 }
-
 // A requester which requests work and waits for it to complete.
 async fn do_work(work_queue: &mpsc::Sender<Work>, input: u32) -> u32 {
     let (tx, rx) = oneshot::channel();
