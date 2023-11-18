@@ -4,13 +4,15 @@ use futures::future::join_all;
 use std::time::Instant;
 
 async fn sleep_ms(start: &Instant, id: u64, duration_ms: u64) {
-    std::thread::sleep(std::time::Duration::from_millis(duration_ms));
+    // std::thread::sleep(std::time::Duration::from_millis(duration_ms)); //std::thread::sleep, CPU blocking task block other task executor
+    tokio::time::sleep(std::time::Duration::from_millis(duration_ms));    //Fix to lower the performance by ms. //tokio::time::sleep
+                                                                          //solution is use async function any where if possible
+                  
     println!(
         "future {id} slept for {duration_ms}ms, finished after {}ms",
         start.elapsed().as_millis()
     );
 }
-
 #[tokio::main(flavor = "current_thread")]
 async fn main() {
     let start = Instant::now();
