@@ -1,13 +1,18 @@
 Welcome to the RUST-NOTES wiki!
 
 * Ownership
-* Types
-* Reference / Borrowing
-* Scope
+* Match (match)
+* Types (i.e. i32, u32)
+* Reference(&) / De-Reference(*)
+* Scope ({..})
 * Movement of function calls
 * Movement of values
 * Traits (Copy, Cloning, Debug etc.)
-* Struct, Enum, Mod
-* Generics
+* Struct
+* Enum (Some(type), None)
+* Mod (mod)
+* Generics (<T, U>)
+
+
 
 [Rust By Example](https://doc.rust-lang.org/rust-by-example/)
