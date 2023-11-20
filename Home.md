@@ -9,9 +9,10 @@ Welcome to the RUST-NOTES wiki!
 * Movement of values
 * Traits (Copy, Cloning, Debug etc.)
 * Struct
-* Enum (Some(type), None)
+* Enum variants (Some(type), None)
 * Mod (mod)
 * Generics (<T, U>)
+* Error Handling (.unwrap() etc)
 
 
 
