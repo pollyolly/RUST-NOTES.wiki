@@ -8,11 +8,11 @@ Welcome to the RUST-NOTES wiki!
 * Movement of function calls
 * Movement of values
 * Traits (Copy, Cloning, Debug etc.)
-* Struct
-* Enum variants (Some(type), None)
-* Mod (mod)
+* Struct                              -this is like Types in Typescript
+* Enum variants (Some(type), None)    -
+* Module (mod)                        -include rust file test.rs (mod test;)
 * Generics (<T, U>)
-* Error Handling (.unwrap() etc)
+* Error Handling (.unwrap(), .await? etc)
 
 
 
