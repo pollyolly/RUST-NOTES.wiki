@@ -14,7 +14,7 @@ Welcome to the RUST-NOTES wiki!
 ```
 * Enum variants (Some(type), None)
 ```
-- collection of values in one type. i.e enum Test { Exam } Exam()
+- collection of values in one type. i.e enum Test { Exam(x: i32, y:i32) } Exam(x, y)
 ```
 * Module (mod)
 ```
