@@ -20,7 +20,12 @@ Welcome to the RUST-NOTES wiki!
 ```
 - mod, include rust file test.rs ie. mod test;
 ```                        
-* Generics (<T, U>)
+* [Generics (<T, U>)](https://doc.rust-lang.org/rust-by-example/generics.html)
+```
+fn foo<T>(arg: T) { ... }
+struct SingleGen<T>(T)
+let _char: SingleGen<char> = SingleGen('a');
+```
 * Error Handling (.unwrap(), .await? etc)
 
 
