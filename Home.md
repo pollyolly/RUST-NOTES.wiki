@@ -10,15 +10,15 @@ Welcome to the RUST-NOTES wiki!
 * Traits (Copy, Cloning, Debug etc.)
 * Struct
 ```
-- this is like Types in Typescript
+- struct, this is like Types in Typescript
 ```
 * Enum variants (Some(type), None)
 ```
-- collection of values in one type. i.e enum Test { Exam(x: i32, y:i32) } Exam(x, y)
+- enum, collection of values in one type. i.e enum Test { Exam(x: i32, y:i32) } Exam(x, y)
 ```
 * Module (mod)
 ```
-- include rust file test.rs ie. mod test;
+- mod, include rust file test.rs ie. mod test;
 ```                        
 * Generics (<T, U>)
 * Error Handling (.unwrap(), .await? etc)
