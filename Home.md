@@ -8,22 +8,44 @@ Welcome to the RUST-NOTES wiki!
 * Movement of function calls
 * Movement of values
 * Traits (Copy, Cloning, Debug etc.)
-* Struct
+* Implements (impl)
+```vim
+- impl, this is like Class.
+  i.e:
+  impl Test {
+     fn Sample(){...}
+     fn Another(){...}
+  }
 ```
+* Struct
+```vim
 - struct, this is like Types in Typescript
+  i.e:
+  struct Test {
+      name: String,
+      age: i32,
+  }
 ```
 * Enum variants (Some(type), None)
-```
+```vim
 - enum, collection of values in one type. 
-      i.e enum Test { Exam(x: i32, y:i32) } Exam(x, y)
+  i.e:      
+   enum Test { 
+        Exam(x: i32, y:i32) 
+   } 
+   Exam(x, y)
 ```
 * Module (mod)
-```
+```vim
 - mod, include rust file test.rs 
-      ie. mod test;
+  i.e:
+  mod test;
+- call a function inside test.rs
+  i.e:
+  use test::{Sample, Another};
 ```                        
 * [Generics (<T, U>)](https://doc.rust-lang.org/rust-by-example/generics.html)
-```
+```vim
 fn foo<T>(arg: T) { ... }
 struct SingleGen<T>(T)
 let _char: SingleGen<char> = SingleGen('a');
