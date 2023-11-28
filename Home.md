@@ -14,11 +14,13 @@ Welcome to the RUST-NOTES wiki!
 ```
 * Enum variants (Some(type), None)
 ```
-- enum, collection of values in one type. i.e enum Test { Exam(x: i32, y:i32) } Exam(x, y)
+- enum, collection of values in one type. 
+      i.e enum Test { Exam(x: i32, y:i32) } Exam(x, y)
 ```
 * Module (mod)
 ```
-- mod, include rust file test.rs ie. mod test;
+- mod, include rust file test.rs 
+      ie. mod test;
 ```                        
 * [Generics (<T, U>)](https://doc.rust-lang.org/rust-by-example/generics.html)
 ```
