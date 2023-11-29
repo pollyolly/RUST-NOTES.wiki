@@ -33,7 +33,7 @@ Welcome to the RUST-NOTES wiki!
    enum Test { 
         Exam(x: i32, y:i32) 
    } 
-   Exam(x, y)
+   Test::Exam(x, y);
 ```
 * Module (mod)
 ```vim
