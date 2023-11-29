@@ -16,7 +16,7 @@ Welcome to the RUST-NOTES wiki!
   i.e:
   let mut a = 5;
   get_integer(&mut a);
-  get_integer(num: &mut i32) { *num = 3 }
+  fn get_integer(num: &mut i32) { *num = 3 }
 ```
 * Scope ({..})
 * Movement of function calls
