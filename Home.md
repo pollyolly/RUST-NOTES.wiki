@@ -70,13 +70,37 @@ Welcome to the RUST-NOTES wiki!
 Vector
 ```vim
 let num = vec![10, 45, 5, 8];
-num.contains(&5);  //check contains
+num.contains(&5);  //check if vec contains 5
 num.remove(3);     //remove index 3
 num.get(2);        //get value of index 2
 num.push(7);       //add value 7
 num[3];            //get value index 3
 ```
 Implement
+```vim
+struct GenVal<T> {
+    gen_val: T,
+}
+impl <T> GenVal <T> {
+ fn value(&self) -> &T {
+        &self.gen_val
+    }
+}
+let y = GenVal { gen_val: 3ikl2 };
+y.value();
+```
+```vim
+struct Val {
+    val: f64,
+}
+impl Val {
+    fn value(&self) -> &f64 {
+        &self.val
+    }
+}
+let x = Val { val: 3.0 };
+x.value();
+```
 ```vim
 fn foo<T>(arg: T) { ... }
 struct SingleGen<T>(T)
