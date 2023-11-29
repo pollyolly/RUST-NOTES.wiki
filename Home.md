@@ -35,7 +35,7 @@ fn out_scope_variable(){ let msg = "outscope"; }
 i.e:
 #[derive(Clone, Debug)]
 fn train_func(){
-  a.clone();         //We can use .clone() because of Cloning traits
+  a.clone();         //We can use .clone() because of derive Clone traits
 }
 ```
 * Traits (Interface)
