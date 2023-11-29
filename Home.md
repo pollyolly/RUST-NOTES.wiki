@@ -40,7 +40,40 @@ fn train_func(){
 ```
 * Traits (Interface)
 ```vim
-
+fn main() {
+    let computer = Computer {};
+    let laptop = Laptop {};
+    laptop.trackpad();
+    computer.keyboard();
+    computer.cpufan();
+}
+// structs
+struct Computer {}
+struct Laptop {}
+// trait
+trait Desktop {
+    fn keyboard(&self);
+}
+trait Portable {
+    fn trackpad(&self);
+}
+// implement traits for sparrow
+impl Desktop for Computer {
+    fn keyboard(&self) {
+        println!("Computer keyboard");
+    }
+}
+impl Portable for Laptop {
+    fn trackpad(&self) {
+        println!("Laptop trackpad");
+    }
+}
+// implement trait for plane
+impl Desktop for Computer {
+    fn cpufan(&self) {
+        println!("Computer cpufan");
+    }
+}
 ```
 * Implements (impl)
 ```vim
