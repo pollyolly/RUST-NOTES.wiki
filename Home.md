@@ -29,14 +29,18 @@ fn out_scope_variable(){ let msg = "outscope"; }
 ```
 * Movement of function calls
 * Movement of values
-* Traits (Copy, Cloning, Debug etc.)
+* Derive Traits (Copy, Clone, Debug, Default, Eq, PartialEq, Hash, Ord, PartialOrd)
 ```vim
-- traits are re-usable codes
+- Derive traits are re-usable codes
 i.e:
-#[derive(Cloning, Debug)]
+#[derive(Clone, Debug)]
 fn train_func(){
   a.clone();         //We can use .clone() because of Cloning traits
 }
+```
+* Traits (Interface)
+```vim
+
 ```
 * Implements (impl)
 ```vim
