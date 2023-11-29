@@ -66,10 +66,10 @@ let _char: SingleGen<char> = SingleGen('a');
 ```
 * [Error Handling (.unwrap(), ?, _ etc)](https://doc.rust-lang.org/rust-by-example/error/option_unwrap.html)
 ```vim
-- underscore(_), will ignore unused variable.
+- _ ,underscore will ignore unused variable.
   i.e: 
   fn api_calls(p:u32, _s:u32) {...}
-- unwrap(), will 
+- .unwrap(), will trigger panic("Sample Panic Message")
 ```
 
 
