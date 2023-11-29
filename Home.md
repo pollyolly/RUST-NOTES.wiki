@@ -58,18 +58,29 @@ Welcome to the RUST-NOTES wiki!
   i.e:
   use test::{Sample, Another};
 ```                        
-* [Generics (<T, U>)](https://doc.rust-lang.org/rust-by-example/generics.html)
-```vim
-fn foo<T>(arg: T) { ... }
-struct SingleGen<T>(T)
-let _char: SingleGen<char> = SingleGen('a');
-```
 * [Error Handling (.unwrap(), ?, _ etc)](https://doc.rust-lang.org/rust-by-example/error/option_unwrap.html)
 ```vim
 - _ ,underscore will ignore unused variable.
   i.e: 
   fn api_calls(p:u32, _s:u32) {...}
 - .unwrap(), will trigger panic("Sample Panic Message")
+```
+* [Generics (<T, U>)](https://doc.rust-lang.org/rust-by-example/generics.html)
+
+Vector
+```vim
+let num = vec![10, 45, 5, 8];
+num.contains(&5);  //check contains
+num.remove(3);     //remove index 3
+num.get(2);        //get value of index 2
+num.push(7);       //add value 7
+num[3];            //get value index 3
+```
+Implement
+```vim
+fn foo<T>(arg: T) { ... }
+struct SingleGen<T>(T)
+let _char: SingleGen<char> = SingleGen('a');
 ```
 
 
