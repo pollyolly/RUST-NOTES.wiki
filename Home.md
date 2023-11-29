@@ -50,8 +50,13 @@ fn foo<T>(arg: T) { ... }
 struct SingleGen<T>(T)
 let _char: SingleGen<char> = SingleGen('a');
 ```
-* Error Handling (.unwrap(), .await? etc)
-
+* Error Handling (.unwrap(), ?, _ etc)
+```
+- underscore(_), will ignore unused variable.
+  i.e: 
+  fn api_calls(p:u32, _s:u32) {...}
+- unwrap(), will 
+```
 
 
 [Rust By Example](https://doc.rust-lang.org/rust-by-example/)
