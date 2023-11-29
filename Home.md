@@ -1,14 +1,18 @@
 Welcome to the RUST-NOTES wiki!
 
 * Ownership
+
+Scope ({...})
+```
+```
 * Match (match)
 * Types (i.e. i32, u32)
 * Reference(&) / De-Reference(*)
 ```vim
 - Reference(&), used to borrow (pointer or reference or link) the value without transferring the ownership in the memory.
   i.e:
-  let a = String::from("demo");     //a is the owner of "demo"
-  get_string(&a);                   //a value "demo" is borrowed in get_string(&a) using (&).
+  let a = String::from("demo");     //a, is the owner of "demo"
+  get_string(&a);                   //a, value "demo" is borrowed in get_string(&a) using (&).
   fn get_string(str: &String) -> usize { str.len() }
 ```
 ```vim
@@ -18,7 +22,6 @@ Welcome to the RUST-NOTES wiki!
   get_integer(&mut a);
   fn get_integer(num: &mut i32) { *num = 3 }
 ```
-* Scope ({..})
 * Movement of function calls
 * Movement of values
 * Traits (Copy, Cloning, Debug etc.)
