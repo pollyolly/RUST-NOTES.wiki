@@ -3,7 +3,21 @@ Welcome to the RUST-NOTES wiki!
 * Ownership
 * Match (match)
 * Types (i.e. i32, u32)
-* Reference/Borrowing(&) / De-Reference(*)
+* Reference(&) / De-Reference(*)
+```vim
+- Reference(&), used to borrow (pointer or reference or link) the value without transferring the ownership.
+  i.e:
+  let a = String::from("demo");     //a is the owner of "demo"
+  get_string(&a);                   //a is borrowed in get_string(&a) using (&).
+  fn get_string(str: &String) -> usize { str.len() }
+```
+```vim
+- Dereference(*), used to find the actual value at the memory address.
+  i.e:
+  let mut a = 5;
+  get_integer(&mut a);
+  get_integer(num: &mut i32) { *num = 3 }
+```
 * Scope ({..})
 * Movement of function calls
 * Movement of values
@@ -51,7 +65,7 @@ struct SingleGen<T>(T)
 let _char: SingleGen<char> = SingleGen('a');
 ```
 * [Error Handling (.unwrap(), ?, _ etc)](https://doc.rust-lang.org/rust-by-example/error/option_unwrap.html)
-```
+```vim
 - underscore(_), will ignore unused variable.
   i.e: 
   fn api_calls(p:u32, _s:u32) {...}
