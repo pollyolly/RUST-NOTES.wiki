@@ -3,7 +3,7 @@ Welcome to the RUST-NOTES wiki!
 * Ownership
 * Match (match)
 * Types (i.e. i32, u32)
-* Reference(&) / De-Reference(*)
+* Reference/Borrowing(&) / De-Reference(*)
 * Scope ({..})
 * Movement of function calls
 * Movement of values
