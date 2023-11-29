@@ -3,7 +3,12 @@ Welcome to the RUST-NOTES wiki!
 * Ownership
 
 Scope ({...})
-```
+```vim
+fn main(){
+   out_scope_variable();
+   println!("This will not work {}", msg)
+}
+fn out_scope_variable(){ let msg = "outscope"; }
 ```
 * Match (match)
 * Types (i.e. i32, u32, f64 etc.)
