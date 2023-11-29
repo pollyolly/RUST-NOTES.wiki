@@ -6,7 +6,7 @@ Scope ({...})
 ```
 ```
 * Match (match)
-* Types (i.e. i32, u32)
+* Types (i.e. i32, u32, f64 etc.)
 * Reference(&) / De-Reference(*)
 ```vim
 - Reference(&), used to borrow (pointer or reference or link) the value without transferring the ownership in the memory.
@@ -25,6 +25,14 @@ Scope ({...})
 * Movement of function calls
 * Movement of values
 * Traits (Copy, Cloning, Debug etc.)
+```vim
+- traits are re-usable codes
+i.e:
+#[derive(Cloning, Debug)]
+fn train_func(){
+  a.clone();         //We can use .clone() because of Cloning traits
+}
+```
 * Implements (impl)
 ```vim
 - impl, this is like Class.
