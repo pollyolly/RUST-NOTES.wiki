@@ -163,17 +163,34 @@ let _char: SingleGen<char> = SingleGen('a');
 ```vim
 
 ```
+* Closure
+
+closure, in rust defined using pair of bars "||".
+```vim
+let add_one = |x| x + 1;     //In javascript (x) => x + 1;
+println!("{}", add_one(5));  // Output: 6
+```
 * Keywords
 
-move, capture any variable 
+move, capture a closure (anonymous function) environment variables. 
 ```vim
+//Usually used in a thread
 #![allow(unused)]
 fn main() {
     let data = vec![1, 2, 3];
     std::thread::spawn(move || {
-         println!("captured {data:?} by value")
+         println!("captured {data:?} by value") //
     }).join().unwrap();
 }
+```
+```vim
+let x = 7;
+let borrow = || println!("borrow: {}", x);           //capture by &T
+let borrow_mut = || println!("borrow_mut: {}", x);   //capture by &mut T
+let moves = move || println!("move: {}", x);         //capture by value x
+borrow();
+borrow_mut();
+moves();
 ```
 as, converting primitive types and pointer 
 ```vim
