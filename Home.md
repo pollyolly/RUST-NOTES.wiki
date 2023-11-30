@@ -179,7 +179,7 @@ move, capture a Closure (Anonymous Function) environment variables.
 fn main() {
     let data = vec![1, 2, 3];
     std::thread::spawn(move || {
-         println!("captured {data:?} by value") //
+         println!("captured {data:?} by value") //passing the value of {data} to std::thread
     }).join().unwrap();
 }
 ```
