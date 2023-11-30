@@ -27,8 +27,6 @@ fn out_scope_variable(){ let msg = "outscope"; }
   get_integer(&mut a);
   fn get_integer(num: &mut i32) { *num = 3 }
 ```
-* Movement of function calls
-* Movement of values
 * Derive Traits (Copy, Clone, Debug, Default, Eq, PartialEq, Hash, Ord, PartialOrd)
 ```vim
 - Derive traits are re-usable codes
