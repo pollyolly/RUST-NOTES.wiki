@@ -160,13 +160,13 @@ struct SingleGen<T>(T)
 let _char: SingleGen<char> = SingleGen('a');
 ```
 * Memory Management
-```
+```vim
 
 ```
 * Keywords
 
 move, capture any variable 
-```
+```vim
 #![allow(unused)]
 fn main() {
     let data = vec![1, 2, 3];
