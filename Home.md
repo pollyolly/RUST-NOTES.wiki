@@ -11,7 +11,7 @@ fn main(){
 fn out_scope_variable(){ let msg = "outscope"; }
 ```
 * Match (match)
-* Types (i.e. i32, u32, f64 etc.)
+* Primitives (i.e. i32, u32, f64 etc.)
 * Reference(&) / De-Reference(*)
 ```vim
 - Reference(&), used to borrow (pointer or reference or link) the value without transferring the ownership in the memory.
