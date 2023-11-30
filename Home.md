@@ -161,8 +161,10 @@ let _char: SingleGen<char> = SingleGen('a');
 ```
 * Memory Management
 ```
+
 ```
 * Keywords
+
 move, capture any variable 
 ```
 #![allow(unused)]
