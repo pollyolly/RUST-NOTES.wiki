@@ -163,16 +163,16 @@ let _char: SingleGen<char> = SingleGen('a');
 ```vim
 
 ```
-* Closure
+* Closure (Anonymous Function in Javascript)
 
-closure, in rust defined using pair of bars "||".
+Closure, in rust defined using pair of bars "| |".
 ```vim
 let add_one = |x| x + 1;     //In javascript (x) => x + 1;
 println!("{}", add_one(5));  // Output: 6
 ```
 * Keywords
 
-move, capture a closure (anonymous function) environment variables. 
+move, capture a Closure (Anonymous Function) environment variables. 
 ```vim
 //Usually used in a thread
 #![allow(unused)]
