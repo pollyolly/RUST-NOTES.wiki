@@ -14,18 +14,34 @@ fn out_scope_variable(){ let msg = "outscope"; }
 * Primitives (i.e. i32, u32, f64 etc.)
 * Reference(&) / De-Reference(*)
 ```vim
-- Reference(&), used to borrow (pointer or reference or link) the value without transferring the ownership in the memory.
+- Reference(&) - used to borrow (pointer or reference or link) the value without transferring the ownership in the memory.
+               - point/link to the address of the value in the memory.
   i.e:
-  let a = String::from("demo");     //a, is the owner of "demo"
-  get_string(&a);                   //a, value "demo" is borrowed in get_string(&a) using (&).
+  let a = String::from("demo");     //a, is the owner of "demo" (String "demo")
+  get_string(&a);                   //a, value "demo" (String "demo") is borrowed in get_string(&a) using (&).
   fn get_string(str: &String) -> usize { str.len() }
 ```
 ```vim
-- Dereference(*), used to find the actual value at the memory address.
+- Dereference(*) - used to find the actual value at the memory address.
+                 - give the same value of reference
   i.e:
   let mut a = 5;
   get_integer(&mut a);
   fn get_integer(num: &mut i32) { *num = 3 }
+```
+```vim
+fn main() {
+    let a = 5;
+    //let b = Box::new(a);
+    let b = &a;             //We can use Box::new(a), the difference we are pointing to the Data which is 5 
+                            //not the Value of a
+
+    if a == *b {            //We cannot use &b, since &a is an address to the actual value
+        println!("Equal");
+    } else {
+        println!("Not equal");
+    }
+}
 ```
 * Derive Traits (Copy, Clone, Debug, Default, Eq, PartialEq, Hash, Ord, PartialOrd)
 ```vim
@@ -158,8 +174,14 @@ struct SingleGen<T>(T)
 let _char: SingleGen<char> = SingleGen('a');
 ```
 * Memory Management
+```
+Stack - Faster than Heap. 
+      - Box::new() stored in stack
+Heap  - Slower than Stack. 
+      - Where the value of the Box::new(Value_Here_Stored_in_Heap) stored
+```
 ```vim
-
+Box::new(value_stored_on_heap);
 ```
 * Closure (Anonymous Function in Javascript)
 
