@@ -71,7 +71,7 @@ trait Desktop {
 trait Portable {
     fn trackpad(&self);
 }
-// implement traits for sparrow
+// implement traits for Computer
 impl Desktop for Computer {
     fn keyboard(&self) {
         println!("Computer keyboard");
