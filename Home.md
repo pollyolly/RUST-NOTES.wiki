@@ -82,7 +82,7 @@ impl Portable for Laptop {
         println!("Laptop trackpad");
     }
 }
-// implement trait for plane
+// implement trait for Computer
 impl Desktop for Computer {
     fn cpufan(&self) {
         println!("Computer cpufan");
