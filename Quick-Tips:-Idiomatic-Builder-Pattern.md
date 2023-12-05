@@ -1,5 +1,4 @@
 ```vim
-
 #[derive(Clone)]
 struct TLSCert {
     key: String,
@@ -15,8 +14,7 @@ struct Server {
     hot_reload: bool,
     timeout: ms,
 }
-/*
- *** Without Builder Pattern
+/*** Without Builder Pattern
 
 impl Server {
       fn new(host: String, port: u16) -> Self {
@@ -34,7 +32,7 @@ impl Server {
               Self { host, port, tls, hot_reload, timeout }
           }
  }
-*/
+***/
 
 //  With Builder Pattern
 impl Server {
@@ -85,8 +83,7 @@ fn main() {
         key: "...".to_owned(),
         cert: "...".to_owned()
     };
-/*
- *** Without Builder Pattern
+/**** Without Builder Pattern
 
    let basic_server = Server::new(host.clone(), port); //Basic Server
 
@@ -101,7 +98,7 @@ fn main() {
    true,
    5000
  );
-*/
+****/
 
 // With Builder Pattern
 // Basic Server
@@ -130,5 +127,4 @@ let server = Server::new(
     .timeout(5000)
     .build();
 }
-
 ```
