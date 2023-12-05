@@ -28,7 +28,7 @@ pub fn my_derive(annotated_item: TokenStream) -> TokenStream {
     TokenStream::new()
 }
 ```
-### Declarative Macros
+## Declarative Macros
 ```
 
 ```
