@@ -1,6 +1,6 @@
 ## Procedural Macros
 Cargo.toml
-```
+```vim
 //Setup proc-macro in Cargo.toml 
 
 [lib]
@@ -53,7 +53,7 @@ fn main(){
 }
 ```
 ## Declarative Macros
-```
+```vim
 macro_rules! times_five {
     ($e:expr) => { 5 * $e }
 }
