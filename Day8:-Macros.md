@@ -6,26 +6,50 @@ Cargo.toml
 [lib]
 proc-macro = true
 ```
-### Function Like
+lib.rs
 ```vim
+use proc_macro::TokenStream;
+
+/** Function Macro **/
+
 #[proc_macro]
-pub fn my_proc_macro(input: TokenStream) -> TokenStream {
-    TokenStream::new()
+pub fn subtract(_input: TokenStream) -> TokenStream {
+    "fn diff() -> u32 { 42 - 8 }".parse().unwrap()
 }
-```
-### Attribute
-```vim
+
+/** Derive Macro **/
+
+#[proc_macro_derive(Addition)]
+pub fn add(_input: TokenStream) -> TokenStream {
+    "fn sum() -> u32 { 30 + 5 }".parse().unwrap()
+}
+
+/** Attribute Macro **/
+
 #[proc_macro_attribute]
-pub fn my_attribute(input: TokenStream, annotated_item: TokenStream) -> TokenStream {
-    TokenStream::new()
+pub fn say_number(attr: TokenStream, item: TokenStream) -> TokenStream {
+    println!("attr: \"{}\"", attr.to_string());
+    println!("item: \"{}\"", item.to_string());
+    item
 }
 ```
-### Derive
-Usually used in Enums and Struct
+main.rs
 ```vim
-#[proc_macro_derive(MyDerive)]
-pub fn my_derive(annotated_item: TokenStream) -> TokenStream {
-    TokenStream::new()
+use rust_macros::subtract;  //package-name::function (src/lib.rs)
+use rust_macros::Addition;
+use rust_macros::say_number;
+
+#[derive(Addition)]                 //Derive Macro
+struct Struct;
+
+subtract!();   // ! , macro symbol  //Function Macro
+
+#[say_number(Four)]
+fn invoke_attr(){}
+
+fn main(){
+    println!("{}", diff());
+    println!("{}", sum());
 }
 ```
 ## Declarative Macros
