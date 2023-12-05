@@ -54,13 +54,17 @@ fn main(){
 ```
 ## Declarative Macros
 ```
+macro_rules! times_five {
+    ($e:expr) => { 5 * $e }
+}
 
+fn main(){
+    println!("{}", times_five!(5));
+}
 ```
 ### MetaVariables
 ```
-block -
-expr  -
-ident -
+expr  - expression
 ```
 ## References
 [Macros](https://veykril.github.io/tlborm/proc-macros/methodical.html)
