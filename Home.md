@@ -1,6 +1,6 @@
 Welcome to the RUST-NOTES wiki!
 
-* Ownership
+### Ownership
 
 Scope ({...})
 ```vim
@@ -43,7 +43,7 @@ fn main() {
     }
 }
 ```
-* Derive Traits (Copy, Clone, Debug, Default, Eq, PartialEq, Hash, Ord, PartialOrd)
+### Derive Traits (Copy, Clone, Debug, Default, Eq, PartialEq, Hash, Ord, PartialOrd)
 ```vim
 - Derive traits are re-usable codes
 i.e:
@@ -52,7 +52,7 @@ fn train_func(){
   a.clone();         //We can use .clone() because of derive Clone traits
 }
 ```
-* Traits (Interface)
+### Traits (Interface)
 ```vim
 fn main() {
     let computer = Computer {};
@@ -89,7 +89,7 @@ impl Desktop for Computer {
     }
 }
 ```
-* Implements (impl)
+### Implements (impl)
 ```vim
 - impl, this is like Class.
   i.e:
@@ -98,7 +98,7 @@ impl Desktop for Computer {
      fn Another(){...}
   }
 ```
-* Struct
+### Struct
 ```vim
 - struct, this is like Types in Typescript
   i.e:
@@ -107,7 +107,7 @@ impl Desktop for Computer {
       age: i32,
   }
 ```
-* Enum variants (Some(type), None)
+### Enum variants (Some(type), None)
 ```vim
 - enum, collection of values in one type. 
   i.e:      
@@ -116,7 +116,7 @@ impl Desktop for Computer {
    } 
    Test::Exam(x, y);
 ```
-* Module (mod)
+### Module (mod)
 ```vim
 - mod, include rust file test.rs 
   i.e:
@@ -125,14 +125,14 @@ impl Desktop for Computer {
   i.e:
   use test::{Sample, Another};
 ```                        
-* [Error Handling (.unwrap(), ?, _ etc)](https://doc.rust-lang.org/rust-by-example/error/option_unwrap.html)
+### [Error Handling (.unwrap(), ?, _ etc)](https://doc.rust-lang.org/rust-by-example/error/option_unwrap.html)
 ```vim
 - _ ,underscore will ignore unused variable.
   i.e: 
   fn api_calls(p:u32, _s:u32) {...}
 - .unwrap(), will trigger panic("Sample Panic Message")
 ```
-* [Generics (<T, U>)](https://doc.rust-lang.org/rust-by-example/generics.html)
+### [Generics (<T, U>)](https://doc.rust-lang.org/rust-by-example/generics.html)
 
 Vector
 ```vim
@@ -173,7 +173,7 @@ fn foo<T>(arg: T) { ... }
 struct SingleGen<T>(T)
 let _char: SingleGen<char> = SingleGen('a');
 ```
-* Memory Management
+### Memory Management
 ```
 Stack - Faster than Heap. 
       - Box::new() stored in stack
@@ -183,14 +183,14 @@ Heap  - Slower than Stack.
 ```vim
 Box::new(value_stored_on_heap);
 ```
-* Closure (Anonymous Function in Javascript)
+### Closure (Anonymous Function in Javascript)
 
 Closure, in rust defined using pair of bars "| |".
 ```vim
 let add_one = |x| x + 1;     //In javascript (x) => x + 1;
 println!("{}", add_one(5));  // Output: 6
 ```
-* Keywords
+### Keywords
 
 move, capture a Closure (Anonymous Function) environment variables. 
 ```vim
