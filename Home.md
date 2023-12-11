@@ -13,18 +13,18 @@ fn out_scope_variable(){ let msg = "outscope"; }
 * Match (match)
 * Primitives (i.e. i32, u32, f64 etc.)
 * Reference(&) / De-Reference(*)
-```vim
-- Reference(&) - used to borrow (pointer or reference or link) the value without transferring the ownership in the memory.
-               - point/link to the address of the value in the memory.
+```
+Reference(&) - used to borrow (pointer or reference or link) the value without transferring the ownership in the memory.
+             - point/link to the address of the value in the memory.
 ```
 ```vim
   let a = String::from("demo");     //a, is the owner of "demo" (String "demo")
   get_string(&a);                   //a, value "demo" (String "demo") is borrowed in get_string(&a) using (&).
   fn get_string(str: &String) -> usize { str.len() }
 ```
-```vim
-- Dereference(*) - used to find the actual value at the memory address.
-                 - give the same value of reference
+```
+Dereference(*) - used to find the actual value at the memory address.
+               - give the same value of reference
 ```
 ```vim
   let mut a = 5;
@@ -45,11 +45,27 @@ fn main() {
     }
 }
 ```
-Mutable Reference
+Mutable Reference (&mut)
+```
+We can Reference (in the memory) the value from Another Function and Change/Update it
+```
+```vim
+fn main() {
+    let mut x = &mut 5;   //&mut 5, is a mutable reference type
+
+    do_work(x);           //we can reference it in a function 
+
+    println!("{}", x);
+}
+fn do_work(n: &mut u32) { //we can Reference it in a function
+    *n += 5;              //and Dereference to access and update the value in the memory
+}
+//Output: 10
+```
 ```vim
 fn main() {
     let mut x = &mut 5;
-
+    *x += 6;            //We can update value by Dereferencing (*x)
     do_work(x);
 
     println!("{}", x);
@@ -57,13 +73,29 @@ fn main() {
 fn do_work(n: &mut u32) {
     *n += 5;
 }
-//Output: 10
+//Output: 16
 ```
-Mutable
+Mutable (mut)
+```
+We can Access the value Within the Function and Change/Update it
+```
+```vim
+fn main() {
+    let mut x = 5;        //5 is mutable only
+
+    do_work(x);           //we cannot pass it outside of the current function main()
+
+    println!("{}", x);
+}
+fn do_work(mut n: u32) { //we cannot access it into another function
+    n += 5;              //we cannot update the actual value in the memory
+}
+//Output: 5
+```
 ```vim
 fn main() {
     let mut x = 5;
-
+    x += 6;           //We can only update within the function
     do_work(x);
 
     println!("{}", x);
@@ -71,12 +103,13 @@ fn main() {
 fn do_work(mut n: u32) {
     n += 5;
 }
-//Output: 5
+//Output: 11
 ```
 ### Derive Traits (Copy, Clone, Debug, Default, Eq, PartialEq, Hash, Ord, PartialOrd)
-```vim
+```
 - Derive traits are re-usable codes
-i.e:
+```
+```vim
 #[derive(Clone, Debug)]
 fn train_func(){
   a.clone();         //We can use .clone() because of derive Clone traits
