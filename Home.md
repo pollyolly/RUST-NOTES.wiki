@@ -16,7 +16,8 @@ fn out_scope_variable(){ let msg = "outscope"; }
 ```vim
 - Reference(&) - used to borrow (pointer or reference or link) the value without transferring the ownership in the memory.
                - point/link to the address of the value in the memory.
-  i.e:
+```
+```vim
   let a = String::from("demo");     //a, is the owner of "demo" (String "demo")
   get_string(&a);                   //a, value "demo" (String "demo") is borrowed in get_string(&a) using (&).
   fn get_string(str: &String) -> usize { str.len() }
@@ -24,7 +25,8 @@ fn out_scope_variable(){ let msg = "outscope"; }
 ```vim
 - Dereference(*) - used to find the actual value at the memory address.
                  - give the same value of reference
-  i.e:
+```
+```vim
   let mut a = 5;
   get_integer(&mut a);
   fn get_integer(num: &mut i32) { *num = 3 }
@@ -42,6 +44,34 @@ fn main() {
         println!("Not equal");
     }
 }
+```
+Mutable Reference
+```vim
+fn main() {
+    let mut x = &mut 5;
+
+    do_work(x);
+
+    println!("{}", x);
+}
+fn do_work(n: &mut u32) {
+    *n += 5;
+}
+//Output: 10
+```
+Mutable
+```vim
+fn main() {
+    let mut x = 5;
+
+    do_work(x);
+
+    println!("{}", x);
+}
+fn do_work(mut n: u32) {
+    n += 5;
+}
+//Output: 5
 ```
 ### Derive Traits (Copy, Clone, Debug, Default, Eq, PartialEq, Hash, Ord, PartialOrd)
 ```vim
