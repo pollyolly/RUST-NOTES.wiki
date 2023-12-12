@@ -86,7 +86,7 @@ fn main() {
 ```
 Mutable (mut)
 ```
-We can Access the value Within the Function and Change/Update it
+We can Access the value Within the Function and Change or Update it
 ```
 ```vim
 fn main() {
@@ -114,6 +114,15 @@ fn do_work(mut n: u32) {
     n += 5;
 }
 //Output: 11
+```
+```vim
+fn main() {
+    let mut sample = 6;      //mutable value
+    let mut demo = sample;   //We can assign the actual value to a mutable variable
+    demo += 4;               //We can update it within the function
+    println!("{:?}", demo);
+}
+//Output: 10
 ```
 ### Derive Traits (Copy, Clone, Debug, Default, Eq, PartialEq, Hash, Ord, PartialOrd)
 ```
