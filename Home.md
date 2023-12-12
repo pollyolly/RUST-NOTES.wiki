@@ -138,15 +138,13 @@ std::mem::drop;
 #[derive(Clone, Debug)]
 struct Laptop(Box<i32>);
 
-impl Laptop { 
-  fn main(){
+fn main(){
     let a = Laptop ( Box::new(5) );
     let moved_a = a;
     let cloned_a = moved_a.clone();    //We can use .clone() because of derive Clone trait.     
     drop(moved_a);                     //We drop() moved_a the original value.
     //println!("{}", moved_a);         //moved_a, It is dropped and cannot be used this will produce an error.
     println!("{}", cloned_a);          //cloned_a, We can print the cloned value even moved_a was dropped.
-  }
 }
 ```
 ### Traits (Interface)
