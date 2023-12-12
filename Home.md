@@ -124,9 +124,13 @@ fn main() {
 }
 //Output: 10
 ```
-### Derive Traits (Copy, Clone, Debug, Default, Eq, PartialEq, Hash, Ord, PartialOrd)
+### Derive Traits
 ```
 - Derive traits are re-usable codes
+```
+```vim  
+#[derive(Copy, Clone, Debug, Default, Eq, PartialEq, Hash, Ord, PartialOrd)]
+struct Computer { ... }
 ```
 ```vim
 #[derive(Clone, Debug)]
