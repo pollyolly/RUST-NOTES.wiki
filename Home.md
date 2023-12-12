@@ -266,7 +266,7 @@ Heap  - Slower than Stack.
 Box::new(value_stored_on_heap);
 ```
 ```vim
-RC:new() //Shared ownership
+Rc::new() //Shared ownership
 ```
 ### Closure (Anonymous Function in Javascript)
 
