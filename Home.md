@@ -47,7 +47,7 @@ fn main() {
 ```
 Mutable Reference (&mut)
 ```
-We can Reference (in the memory) the value from Another Function and Change/Update it
+We can Reference (in memory) the value from Another Function or Variable and Change or Update it.
 ```
 ```vim
 fn main() {
@@ -75,6 +75,15 @@ fn do_work(n: &mut u32) {
 }
 //Output: 16
 ```
+```vim
+fn main() {
+    let mut sample = 6;
+    let demo = &mut sample;   //Mutable Reference, We can assign it to another variable
+    *demo += 4;               //Dereference to access the actual value
+    println!("{:?}", demo);
+}
+//Output: 10
+```
 Mutable (mut)
 ```
 We can Access the value Within the Function and Change/Update it
@@ -96,6 +105,7 @@ fn do_work(mut n: u32) { //we cannot access it into another function
 fn main() {
     let mut x = 5;
     x += 6;           //We can only update within the function
+                      //We do not need Dereference it is the actual value
     do_work(x);
 
     println!("{}", x);
