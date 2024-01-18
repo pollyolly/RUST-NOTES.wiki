@@ -281,6 +281,12 @@ Box::new(value_stored_on_heap);
 ```vim
 Rc::new() //Shared ownership
 ```
+```vim
+Arch::new()
+```
+```vim
+Mutex::new()
+```
 ### Closure (Anonymous Function in Javascript)
 
 Closure, in rust defined using pair of bars "| |".
