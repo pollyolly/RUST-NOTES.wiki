@@ -282,10 +282,12 @@ Box::new(value_stored_on_heap);
 Rc::new() //Shared ownership
 ```
 ```vim
-Arch::new()
+Arch::new() //shared ownership of data on the heap with atomic reference counting
 ```
 ```vim
-Mutex::new()
+Mutex::new() //protect shared data from concurrent access
+             //ensure only one thread can access particular resource 
+             //prevent race condition and data corruption
 ```
 ### Closure (Anonymous Function in Javascript)
 
