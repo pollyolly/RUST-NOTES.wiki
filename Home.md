@@ -10,9 +10,18 @@ fn main(){
 }
 fn out_scope_variable(){ let msg = "outscope"; }
 ```
-* Match (match)
+### Match (match)
+```vim
+fn main(){
+   let letter = "p";
+   match letter {
+       "p"=>println!("Letter: {}", p),
+       _=>println!("No Letter")
+   }
+}
+```
 * Primitives (i.e. i32, u32, f64 etc.)
-* Reference(&) / De-Reference(*)
+### Reference(&) / De-Reference(*)
 ```
 Reference(&) - used to borrow (pointer or reference or link) the value without transferring the ownership in the memory.
              - point/link to the address of the value in the memory.
