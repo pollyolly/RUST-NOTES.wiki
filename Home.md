@@ -13,6 +13,10 @@ For Decimal https://docs.rs/rust_decimal/latest/rust_decimal/
 ```
 let x = dec!(2.33);
 ```
+Array
+```
+let x:[i32; 3] = [1,2,3]; //[T; N] type and number of array
+```
 ### Using a Crate (Library or Module)
 Include a rust file
 
