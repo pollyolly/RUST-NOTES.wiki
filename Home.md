@@ -1,7 +1,15 @@
 Welcome to the RUST-NOTES wiki!
 
-### Rust Path
-```vim
+### Using a Crate (Library or Module)
+Include a rust file
+```rust
+mod hello //hello.rs; 
+fn main(){
+  hello::sayHello();
+}
+```
+Include a crate 
+```
 std::usize::BITS;
 
 crate -> "std"
