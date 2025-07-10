@@ -6,7 +6,7 @@ Include a rust file
 ```rust
 #[path = "./test_dir/test1.rs"] mod test1; //rust file inside test_dir
 //mod test1;
-mod test3; //test3 module
+mod test3; //test3.rs module
 fn main(){
     print_function();
 }
