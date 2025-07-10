@@ -1,5 +1,18 @@
 Welcome to the RUST-NOTES wiki!
-
+### Primitives
+Number of types built in to the language.
+```
+&str = ""
+char = ''
+i32 (i is signed) = - 43 to +43
+u32 (u is unsigned) = 0 to +34 
+f64  = 1.0
+bool = true or false
+```
+For Decimal https://docs.rs/rust_decimal/latest/rust_decimal/
+```
+let x = dec!(2.33);
+```
 ### Using a Crate (Library or Module)
 Include a rust file
 
