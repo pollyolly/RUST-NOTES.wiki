@@ -195,6 +195,24 @@ fn main(){
     println!("{}", cloned_a);          //cloned_a, We can print the cloned value even moved_a was dropped.
 }
 ```
+### Struct
+```vim
+- struct, this is like Types in Typescript
+  i.e:
+  struct Test {
+      name: String,
+      age: i32,
+  }
+```
+### Implements (impl)
+```vim
+- impl, this is like Class.
+  i.e:
+  impl Test {
+     fn Sample(){...}
+     fn Another(){...}
+  }
+```
 ### Traits (Interface)
 ```vim
 fn main() {
@@ -231,24 +249,6 @@ impl Desktop for Computer {
         println!("Computer cpufan");
     }
 }
-```
-### Implements (impl)
-```vim
-- impl, this is like Class.
-  i.e:
-  impl Test {
-     fn Sample(){...}
-     fn Another(){...}
-  }
-```
-### Struct
-```vim
-- struct, this is like Types in Typescript
-  i.e:
-  struct Test {
-      name: String,
-      age: i32,
-  }
 ```
 ### Enum variants (Some(type), None)
 ```vim
