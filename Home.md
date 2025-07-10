@@ -2,15 +2,22 @@ Welcome to the RUST-NOTES wiki!
 
 ### Using a Crate (Library or Module)
 Include a rust file
+
 ```rust
-mod hello //hello.rs; 
+#[path = "./test_dir/test1.rs"] mod test1; //rust file inside test_dir
+//mod test1;
+mod test3; //test3 module
 fn main(){
-  hello::sayHello();
+    print_function();
+}
+fn print_function(){
+    test1::function_testone(); //Public function: pub fn function_testone(){}
+    test3::test_function_three(); 
 }
 ```
 Include a crate 
-```
-std::usize::BITS;
+```rust
+use std::usize::BITS;
 
 crate -> "std"
 module -> "usize"
