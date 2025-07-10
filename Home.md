@@ -34,7 +34,7 @@ fn print_function(){
 ```
 Include a crate 
 ```rust
-use std::usize::BITS;
+std::usize::BITS;
 
 crate -> "std"
 module -> "usize"
@@ -60,7 +60,6 @@ fn main(){
    }
 }
 ```
-* Primitives (i.e. i32, u32, f64 etc.)
 ### Reference(&) / De-Reference(*)
 ```
 Reference(&) - used to borrow (pointer or reference or link) the value without transferring the ownership in the memory.
