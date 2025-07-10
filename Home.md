@@ -1,5 +1,13 @@
 Welcome to the RUST-NOTES wiki!
 
+### Rust Path
+```vim
+std::usize::BITS;
+
+crate -> "std"
+module -> "usize"
+specific item -> "constant BITS". 
+```
 ### Ownership
 
 Scope ({...})
