@@ -380,3 +380,5 @@ fn main() {
 [Rust By Example](https://doc.rust-lang.org/rust-by-example/)
 
 [Rust Quick Example](https://www.koderhq.com/tutorial/rust/function/)
+
+[Easy Rust](https://dhghomon.github.io/easy_rust/)
