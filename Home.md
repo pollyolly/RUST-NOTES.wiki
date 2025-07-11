@@ -261,15 +261,23 @@ impl Desktop for Computer {
 ```
 ### Lifetime
 Lifetime is how long the variable lives.
-```
-Does Not Work:
-fn returns_reference() -> &str {
+```vim
+//Do Not Work
+fn returns_reference() -> &'static str { //Adding Lifetime 'static will not work when returning a borrowed value
     let my_string = String::from("I am a string");
-    &my_string //Borrowed to let my_string. 
-               //&my_string only lives inside this function
+    &my_string //Borrowed from "let my_string". 
+               //&my_string only lives inside this function.
+               //We cannot return a borrowed value
 }
-fn main() {}
-
+//Working
+fn return_string() -> String {
+     let my_string = String::from("I am a string");
+     my_string
+}
+fn main() {
+   println!("{}",return_string());//I am a string
+   println!("{}",returns_reference()); //Will not work
+}
 ```
 ### Module (mod)
 ```vim
