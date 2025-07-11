@@ -259,6 +259,18 @@ impl Desktop for Computer {
    } 
    Test::Exam(x, y);
 ```
+### Lifetime
+Lifetime is how long the variable lives.
+```
+Does Not Work:
+fn returns_reference() -> &str {
+    let my_string = String::from("I am a string");
+    &my_string //Borrowed to let my_string. 
+               //&my_string only lives inside this function
+}
+fn main() {}
+
+```
 ### Module (mod)
 ```vim
 - mod, include rust file test.rs 
