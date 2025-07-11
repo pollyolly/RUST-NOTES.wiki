@@ -15,7 +15,7 @@ let x = dec!(2.33);
 ```
 Array
 ```
-let x:[i32; 3] = [1,2,3]; //[T; N] type and number of array
+let x:[i32; 3] = [1,2,3]; //[T; N] Type (i32) and Number (3) of array
 ```
 ### Using a Crate (Library or Module)
 Include a rust file
