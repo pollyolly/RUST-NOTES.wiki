@@ -213,6 +213,8 @@ fn main(){
      fn Another(){...}
   }
 ```
+* Chaining
+* Passing Objects
 ### Traits (Interface)
 ```vim
 fn main() {
@@ -279,6 +281,7 @@ fn main() {
    println!("{}",returns_reference()); //Will not work
 }
 ```
+### Arrays and Vector
 ### Module (mod)
 ```vim
 - mod, include rust file test.rs 
