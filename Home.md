@@ -328,6 +328,7 @@ fn main() {
 ```rust
 ```
 ### Result and Options
+Result<T, E> represents success with the value Ok(Value) and failure with an error Type Err(E).
 ```rust
 use std::error::Error;
 
@@ -337,15 +338,30 @@ fn main(){
     //Output: Count: 1111111115
 }
 fn foo() -> Result<i32, Box<dyn Error>> {
-    Ok(1111111111) //Ok() is a Result Enum thats why we use Result
+    Ok(1111111111) //Ok() is a Variant from enum Result
+                   //Result have two variant Ok() and Err()            
 }
-
 //fn bar() -> Result<i32, Error> { //Error: doesn't have a size known at compile-time
 fn bar() -> Result<i32, Box<dyn Error>> { //We use Box<T> to store data in the heap rather than stack
     let a = foo()?;
-    Ok(a + 4) //Ok() is a Result Enum that why we use Result
+    Ok(a + 4) //Ok() is a Variants from enum Result
 }
 ```
+Result<T, E> is equivalent to Result<Ok(Value), Err(Type)>
+```rust
+fn divide(numerator: i32, denominator: i32) -> Result<i32, String> {
+        if denominator == 0 {
+            Err(String::from("Cannot divide by zero")) //return a String type error
+        } else {
+            Ok(numerator / denominator) //return an i32 Value
+        }
+    }
+```
+If no value we can use an empty () in the Result 
+```
+Result<(), String>
+```
+Option<T> - generic enum that presents optional value. Using Some(Value) and None (meaning no value).
 ```rust
 fn main(){
     let bar_val = bar();
@@ -353,11 +369,11 @@ fn main(){
     //Output: Count: 1111111115
 }
 fn foo() -> Option<i32> {
-    Some(1111111111) //Some is a Option Enum thats why we use Option
+    Some(1111111111) //Some is a Variant from Option Enum thats why we use Option
 }
 fn bar() -> Option<i32> {
     let a = foo()?;
-    Some(a + 4) //Some is a Option Enum thats why we use Option
+    Some(a + 4) //Some is a Variant from Option Enum thats why we use Option
 }
 ```
 ### Module (mod)
