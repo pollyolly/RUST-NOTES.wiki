@@ -205,16 +205,34 @@ fn main(){
   }
 ```
 ### Implements (impl)
-```vim
-- impl, this is like Class.
-  i.e:
-  impl Test {
-     fn Sample(){...}
-     fn Another(){...}
-  }
+impl - is like a Class in Typescript
+```rust
+/**** 
+struct Adventurer {
+   name: &'static str, //We can also use Lifetime 'static
+   damage: i32
+}
+impl Adventurer{ }
+****/
+struct Adventurer<'a> {
+   name: &'a str,
+   damage: i32
+}
+impl Adventurer<'_> {
+   fn take_damage(&mut self){
+       println!("Name: {} Damage: {}",self.name, self.damage);
+   }
+}
+fn main(){
+    let mut adv = Adventurer { name: "John Doe", damage: 45 };
+    adv.take_damage(); 
+   //Output: Name: John Doe Damage: 45
+}
 ```
-* Chaining
-* Passing Objects
+Chaining
+```
+```
+Passing Objects
 ### Traits (Interface)
 ```vim
 fn main() {
