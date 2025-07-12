@@ -282,6 +282,11 @@ fn main() {
 }
 ```
 ### Arrays and Vector
+```
+```
+### Result and Options
+```
+```
 ### Module (mod)
 ```vim
 - mod, include rust file test.rs 
