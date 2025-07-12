@@ -358,8 +358,18 @@ fn divide(numerator: i32, denominator: i32) -> Result<i32, String> {
     }
 ```
 If no value we can use an empty () in the Result 
-```
-Result<(), String>
+```rust
+fn test_function() -> Result<(), String> {
+    if true {
+        Err("Error".to_string())
+    } else {
+        Ok(())
+    }
+}
+fn main(){
+    let test = test_function();
+    println!("{}",test.unwrap_err()); //Output: Error
+}
 ```
 Option<T> - generic enum that presents optional value. Using Some(Value) and None (meaning no value).
 ```rust
