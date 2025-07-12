@@ -215,7 +215,7 @@ struct Adventurer {
 impl Adventurer{ }
 ****/
 struct Adventurer<'a> {
-   name: &'a str,
+   name: &'a str, //We use 'a as Lifetime
    damage: i32
 }
 impl Adventurer<'_> {
