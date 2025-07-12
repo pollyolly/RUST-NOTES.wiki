@@ -238,16 +238,16 @@ impl Counter {
     fn new() -> Self {
         Counter { count: 0 }
     }
-   fn increment(&mut self) -> &mut Self{ //makesure return capital Self
+   fn increment(&mut self) -> &mut Self { //makesure return capital Self
        self.count += 1;
-       self
+       self       //We return self
    }
    fn decrement(&mut self) -> &mut Self { 
         self.count -=1;
         self
    }
    fn get(&self) -> i32 {
-       self.count
+       self.count //We return i32
    }
 }
 fn main(){
