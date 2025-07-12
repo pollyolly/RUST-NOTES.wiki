@@ -337,13 +337,27 @@ fn main(){
     //Output: Count: 1111111115
 }
 fn foo() -> Result<i32, Box<dyn Error>> {
-    Ok(1111111111)
+    Ok(1111111111) //Ok() is a Result Enum thats why we use Result
 }
 
 //fn bar() -> Result<i32, Error> { //Error: doesn't have a size known at compile-time
 fn bar() -> Result<i32, Box<dyn Error>> { //We use Box<T> to store data in the heap rather than stack
     let a = foo()?;
-    Ok(a + 4)
+    Ok(a + 4) //Ok() is a Result Enum that why we use Result
+}
+```
+```rust
+fn main(){
+    let bar_val = bar();
+    println!("Count: {}", bar_val.unwrap()); //We use unwrap to extract the value
+    //Output: Count: 1111111115
+}
+fn foo() -> Option<i32> {
+    Some(1111111111) //Some is a Option Enum thats why we use Option
+}
+fn bar() -> Option<i32> {
+    let a = foo()?;
+    Some(a + 4) //Some is a Option Enum thats why we use Option
 }
 ```
 ### Module (mod)
