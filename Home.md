@@ -230,7 +230,32 @@ fn main(){
 }
 ```
 Chaining
-```
+```rust
+struct Counter {
+   count: i32
+}
+impl Counter {
+    fn new() -> Self {
+        Counter { count: 0 }
+    }
+   fn increment(&mut self) -> &mut Self{ //makesure return capital Self
+       self.count += 1;
+       self
+   }
+   fn decrement(&mut self) -> &mut Self { 
+        self.count -=1;
+        self
+   }
+   fn get(&self) -> i32 {
+       self.count
+   }
+}
+fn main(){
+    let mut count = Counter::new(); //Call function
+    count.increment().increment().decrement();
+    println!("Count: {}", count.get()); 
+    //Output: Count: 1
+}
 ```
 Passing Objects
 ### Traits (Interface)
@@ -300,10 +325,26 @@ fn main() {
 }
 ```
 ### Arrays and Vector
-```
+```rust
 ```
 ### Result and Options
-```
+```rust
+use std::error::Error;
+
+fn main(){
+    let bar_val = bar();
+    println!("Count: {}", bar_val.unwrap()); //We use unwrap to extract the value
+    //Output: Count: 1111111115
+}
+fn foo() -> Result<i32, Box<dyn Error>> {
+    Ok(1111111111)
+}
+
+//fn bar() -> Result<i32, Error> { //Error: doesn't have a size known at compile-time
+fn bar() -> Result<i32, Box<dyn Error>> { //We use Box<T> to store data in the heap rather than stack
+    let a = foo()?;
+    Ok(a + 4)
+}
 ```
 ### Module (mod)
 ```vim
