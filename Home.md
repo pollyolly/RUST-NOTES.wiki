@@ -349,13 +349,19 @@ fn bar() -> Result<i32, Box<dyn Error>> { //We use Box<T> to store data in the h
 ```
 Result<T, E> is equivalent to Result<Ok(Value), Err(Type)>
 ```rust
-fn divide(numerator: i32, denominator: i32) -> Result<i32, String> {
-        if denominator == 0 {
-            Err(String::from("Cannot divide by zero")) //return a String type error
-        } else {
-            Ok(numerator / denominator) //return an i32 Value
-        }
+fn addition(val1: i32, val2: i32) -> Result<i32, String>{
+    let result: i32 = val1 + val2;
+    if result != 0 {
+        Ok(result) //return i32 value
+    } else {
+        Err("No result".to_string()) //return String value
     }
+}
+fn main() {
+    let print_val = addition(34, 65);
+    println!("Result: {}",print_val.unwrap()); //.unwrap() to get the value inside Ok()
+    //Output: Result: 99
+}
 ```
 If no value we can use an empty () in the Result 
 ```rust
