@@ -374,7 +374,8 @@ fn test_function() -> Result<(), String> {
 }
 fn main(){
     let test = test_function();
-    println!("{}",test.unwrap_err()); //Output: Error
+    println!("{}",test.unwrap_err()); //.unwrap_err() to get value inside Err()
+    //Output: Error
 }
 ```
 Option<T> - generic enum that presents optional value. Using Some(Value) and None (meaning no value).
