@@ -61,19 +61,17 @@ fn main(){
 }
 ```
 ### Reference(&) / De-Reference(*)
-```
-Reference(&) - used to borrow (pointer or reference or link) the value without transferring the ownership in the memory.
-             - point/link to the address of the value in the memory.
-```
+Reference(&) 
+- used to borrow (pointer or reference or link) the value without transferring the ownership in the memory.
+- point/link to the address of the value in the memory.
 ```vim
   let a = String::from("demo");     //a, is the owner of "demo" (String "demo")
   get_string(&a);                   //a, value "demo" (String "demo") is borrowed in get_string(&a) using (&).
   fn get_string(str: &String) -> usize { str.len() }
 ```
-```
-Dereference(*) - used to find the actual value at the memory address.
-               - give the same value of reference
-```
+Dereference(*) 
+- used to find the actual value at the memory address.
+- give the same value of reference
 ```vim
   let mut a = 5;
   get_integer(&mut a);
@@ -94,9 +92,7 @@ fn main() {
 }
 ```
 Mutable Reference (&mut)
-```
-We can Reference (in memory) the value from Another Function or Variable and Change or Update it.
-```
+- We can Reference (in memory) the value from Another Function or Variable and Change or Update it.
 ```vim
 fn main() {
     let mut x = &mut 5;   //&mut 5, is a mutable reference type
@@ -133,9 +129,7 @@ fn main() {
 //Output: 10
 ```
 Mutable (mut)
-```
-We can Access the value Within the Function and Change or Update it
-```
+- We can Access the value Within the Function and Change or Update it
 ```vim
 fn main() {
     let mut x = 5;        //5 is mutable only
@@ -173,9 +167,7 @@ fn main() {
 //Output: 10
 ```
 ### Derive Traits
-```
 - Derive traits are re-usable codes
-```
 ```vim  
 #[derive(Copy, Clone, Debug, Default, Eq, PartialEq, Hash, Ord, PartialOrd)]
 struct Computer { ... }
@@ -196,16 +188,16 @@ fn main(){
 }
 ```
 ### Struct
-```vim
+
 - struct, this is like Types in Typescript
-  i.e:
+```rust
   struct Test {
       name: String,
       age: i32,
   }
 ```
 ### Implements (impl)
-impl - is like a Class in Typescript
+- impl - is like a Class in Typescript
 ```rust
 /**** 
 struct Adventurer {
@@ -305,7 +297,9 @@ impl Desktop for Computer {
    Test::Exam(x, y);
 ```
 ### Lifetime
-Lifetime is how long the variable lives.
+- Lifetime is how long the variable lives. 
+- It is mainly use for references, to ensure they are valid to the duration of their use.
+- Commonly used in function and struct
 ```vim
 //Do Not Work
 fn returns_reference() -> &'static str { //Adding Lifetime 'static will not work when returning a borrowed value
