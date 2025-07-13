@@ -2,7 +2,8 @@ Welcome to the RUST-NOTES wiki!
 ### Primitives
 Number of types built in to the language.
 ```
-&str = ""
+&str = "" or string
+String = "" or String
 char = ''
 i32 (i is signed) = - 43 to +43
 u32 (u is unsigned) = 0 to +34 
