@@ -222,6 +222,26 @@ fn main(){
    //Output: Name: John Doe Damage: 45
 }
 ```
+```rust
+struct City {
+    name: String,
+    date_founded: i32
+}
+impl City {
+    fn test(self){  //It is required to have (self) parameter to be called like this -> info.test();
+        println!("Test function");
+    }
+}
+fn main() {
+    let city = vec!["Quezon".to_string(), "Caloocan".to_string()];
+    let info = City {
+        name: city[0].clone(),
+        date_founded: 1987
+    };
+    println!("Name: {} Founded: {}",info.name, info.date_founded);
+    info.test(); //To be call the function here
+}
+```
 Chaining
 ```rust
 struct Counter {
