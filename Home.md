@@ -1,7 +1,7 @@
 Welcome to the RUST-NOTES wiki!
 ### Primitives
 Number of types built in to the language.
-```
+```rust
 &str = "" or string
 String = "".to_string()
 char = ''
@@ -11,11 +11,11 @@ f64  = 1.0
 bool = true or false
 ```
 For Decimal https://docs.rs/rust_decimal/latest/rust_decimal/
-```
+```rust
 let x = dec!(2.33);
 ```
 Array
-```
+```rust
 let x:[i32; 3] = [1,2,3]; //[T; N] Type (i32) and Number (3) of array
 ```
 ### Using a Crate (Library or Module)
@@ -131,15 +131,13 @@ Mutable (mut)
 ```rust
 fn main() {
     let mut x = 5;        //5 is mutable only
-
     do_work(x);           //we cannot pass it outside of the current function main()
-
     println!("{}", x);
+    //Output: 5
 }
 fn do_work(mut n: u32) { //we cannot access it into another function
     n += 5;              //we cannot update the actual value in the memory
 }
-//Output: 5
 ```
 ```vim
 fn main() {
@@ -147,13 +145,12 @@ fn main() {
     x += 6;           //We can only update within the function
                       //We do not need Dereference it is the actual value
     do_work(x);
-
     println!("{}", x);
+    //Output: 11
 }
 fn do_work(mut n: u32) {
     n += 5;
 }
-//Output: 11
 ```
 ```vim
 fn main() {
