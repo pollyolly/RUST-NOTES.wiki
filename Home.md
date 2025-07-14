@@ -44,7 +44,7 @@ specific item -> "constant BITS".
 ### Ownership
 
 Scope ({...})
-```vim
+```rust
 fn main(){
    out_scope_variable();
    println!("This will not work {}", msg)
@@ -52,7 +52,7 @@ fn main(){
 fn out_scope_variable(){ let msg = "outscope"; }
 ```
 ### Match (match)
-```vim
+```rust
 fn main(){
    let letter = "p";
    match letter {
@@ -152,7 +152,7 @@ fn do_work(n:mut u32) { //we cannot access it into another function
     n += 5;              //we cannot update the actual value in the memory
 }
 ```
-```vim
+```rust
 fn main() {
     let mut x = 5;
     x += 6;           //We can only update within the function
@@ -165,7 +165,7 @@ fn do_work(n:mut u32) {
     n += 5;
 }
 ```
-```vim
+```rust
 fn main() {
     let mut sample = 6;      //mutable value
     let mut demo = sample;   //We can assign the actual value to a mutable variable
@@ -176,11 +176,11 @@ fn main() {
 ```
 ### Derive Traits
 - Derive traits are re-usable codes
-```vim  
+```rust  
 #[derive(Copy, Clone, Debug, Default, Eq, PartialEq, Hash, Ord, PartialOrd)]
 struct Computer { ... }
 ```
-```vim
+```rust
 std::mem::drop;
 
 #[derive(Clone, Debug)]
@@ -279,7 +279,7 @@ fn main(){
 ```
 Passing Objects
 ### Traits (Interface)
-```vim
+```rust
 fn main() {
     let computer = Computer {};
     let laptop = Laptop {};
@@ -316,7 +316,7 @@ impl Desktop for Computer {
 }
 ```
 ### Enum variants (Some(type), None)
-```vim
+```rust
 - enum, collection of values in one type. 
   i.e:      
    enum Test { 
@@ -416,7 +416,7 @@ fn bar() -> Option<i32> {
 }
 ```
 ### Module (mod)
-```vim
+```rust
 - mod, include rust file test.rs 
   i.e:
   mod test;
@@ -425,7 +425,7 @@ fn bar() -> Option<i32> {
   use test::{Sample, Another};
 ```                        
 ### [Error Handling (.unwrap(), ?, _ etc)](https://doc.rust-lang.org/rust-by-example/error/option_unwrap.html)
-```vim
+```rust
 - _ ,underscore will ignore unused variable.
   i.e: 
   fn api_calls(p:u32, _s:u32) {...}
@@ -434,7 +434,7 @@ fn bar() -> Option<i32> {
 ### [Generics (<T, U>)](https://doc.rust-lang.org/rust-by-example/generics.html)
 
 Vector
-```vim
+```rust
 let num = vec![10, 45, 5, 8];
 num.contains(&5);  //check if vec contains 5
 num.remove(3);     //remove index 3
@@ -443,7 +443,7 @@ num.push(7);       //add value 7
 num[3];            //get value index 3
 ```
 Implement
-```vim
+```rust
 struct GenVal<T> {
     gen_val: T,
 }
@@ -455,7 +455,7 @@ impl <T> GenVal <T> {
 let y = GenVal { gen_val: 3ikl2 };
 y.value();
 ```
-```vim
+```rust
 struct Val {
     val: f64,
 }
@@ -467,7 +467,7 @@ impl Val {
 let x = Val { val: 3.0 };
 x.value();
 ```
-```vim
+```rust
 fn foo<T>(arg: T) { ... }
 struct SingleGen<T>(T)
 let _char: SingleGen<char> = SingleGen('a');
@@ -479,16 +479,16 @@ Stack - Faster than Heap.
 Heap  - Slower than Stack. 
       - Where the value of the Box::new(Value_Here_Stored_in_Heap) stored
 ```
-```vim
+```rust
 Box::new(value_stored_on_heap);
 ```
-```vim
+```rust
 Rc::new() //Shared ownership
 ```
-```vim
+```rust
 Arch::new() //shared ownership of data on the heap with atomic reference counting
 ```
-```vim
+```rust
 Mutex::new() //protect shared data from concurrent access
              //ensure only one thread can access particular resource 
              //prevent race condition and data corruption
@@ -496,14 +496,14 @@ Mutex::new() //protect shared data from concurrent access
 ### Closure (Anonymous Function in Javascript)
 
 Closure, in rust defined using pair of bars "| |".
-```vim
+```rust
 let add_one = |x| x + 1;     //In javascript (x) => x + 1;
 println!("{}", add_one(5));  // Output: 6
 ```
 ### Keywords
 
 move, capture a Closure (Anonymous Function) environment variables. 
-```vim
+```rust
 //Usually used in a thread
 #![allow(unused)]
 fn main() {
@@ -513,7 +513,7 @@ fn main() {
     }).join().unwrap();
 }
 ```
-```vim
+```rust
 let x = 7;
 let borrow = || println!("borrow: {}", x);           //capture by &T
 let borrow_mut = || println!("borrow_mut: {}", x);   //capture by &mut T
@@ -523,7 +523,7 @@ borrow_mut();
 moves();
 ```
 as, converting primitive types and pointer 
-```vim
+```rust
 #![allow(unused)]
 fn main() {
     let thing1: u8 = 89.0 as u8;
