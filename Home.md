@@ -63,7 +63,7 @@ fn main(){
 ```
 ### Reference(&) / De-Reference(*)
 Reference(&) 
-- used to borrow (pointer or reference or link) the value without transferring the ownership in the memory.
+- Borrowing (pointer or reference or link) the value without transferring the ownership in the memory.
 - point/link to the address of the value in the memory.
 ```rust
   let a = String::from("demo");     //a, is the owner of "demo" (String "demo")
@@ -72,11 +72,15 @@ Reference(&)
 ```
 Dereference(*) 
 - used to find the actual value at the memory address.
-- give the same value of reference
 ```rust
   let mut a = 5;
   get_integer(&mut a);
-  fn get_integer(num: &mut i32) { *num = 3 }
+  println!("{}", a);
+  //Output: 3
+  fn get_integer(num: &mut i32) { 
+    *num = 3 //*num, Dereference to access the Location or Address of value in the memory
+             //Then update it to be equal to 3
+  }
 ```
 ```rust
 fn main() {
