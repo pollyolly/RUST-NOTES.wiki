@@ -148,7 +148,7 @@ fn main() {
     println!("{}", x);
     //Output: 5
 }
-fn do_work(mut n: u32) { //we cannot access it into another function
+fn do_work(n:mut u32) { //we cannot access it into another function
     n += 5;              //we cannot update the actual value in the memory
 }
 ```
@@ -161,7 +161,7 @@ fn main() {
     println!("{}", x);
     //Output: 11
 }
-fn do_work(mut n: u32) {
+fn do_work(n:mut u32) {
     n += 5;
 }
 ```
