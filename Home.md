@@ -419,12 +419,29 @@ fn bar() -> Option<i32> {
 ```rust
 fn main(){
     let tuple_val = (true, 34);
-    let (bool_param, inte_param) = test_tuple(tuple_val);
+    let (bool_param, inte_param) = get_tuple(tuple_val); //get tuple and destruct
     println!("{:?}",bool_param);
 }
-fn test_tuple(p: (bool, i32)) -> (bool, i32){
-    let (bol, inte) = p;
-    (bol, inte)
+fn get_tuple(p: (bool, i32)) -> (bool, i32){
+    let (bol, inte) = p; //destruct tuple
+    (bol, inte) //Return tuple
+}
+```
+### Advanced Function and Closure
+```rust
+fn main(){
+    let answer:i32 = do_twice(add_one, 5); //call the function add_one and set the 5 argument
+    println!("Answer: {}", answer);
+}
+fn add_one(x: i32) -> i32{
+    x + 1
+}
+/* fn do_twice(f: fn(i32) -> i32, arg: i32) -> i32 {
+     f(arg) + f(arg) //Call fn add_one() two times
+ } */
+//Using Generic to define Function
+fn do_twice<T>(f: T, arg: i32) ->i32 where T: Fn(i32) -> i32{
+    f(arg) + f(arg) //Call fn add_one() two times
 }
 ```
 ### Module (mod)
