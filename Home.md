@@ -415,6 +415,18 @@ fn bar() -> Option<i32> {
     Some(a + 4) //Some is a Variant from Option Enum thats why we use Option
 }
 ```
+### Tuple
+```rust
+fn main(){
+    let tuple_val = (true, 34);
+    let (bool_param, inte_param) = test_tuple(tuple_val);
+    println!("{:?}",bool_param);
+}
+fn test_tuple(p: (bool, i32)) -> (bool, i32){
+    let (bol, inte) = p;
+    (bol, inte)
+}
+```
 ### Module (mod)
 ```rust
 - mod, include rust file test.rs 
