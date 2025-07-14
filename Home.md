@@ -66,9 +66,18 @@ Reference(&)
 - Borrowing (pointer or reference or link) the value without transferring the ownership in the memory.
 - point/link to the address of the value in the memory.
 ```rust
-  let a = String::from("demo");     //a, is the owner of "demo" (String "demo")
-  get_string(&a);                   //a, value "demo" (String "demo") is borrowed in get_string(&a) using (&).
-  fn get_string(str: &String) -> usize { str.len() }
+let k = 10;
+let p = &k; //&k, Immutable Reference allow reading without modifying data.
+
+let mut x = 5;
+let y = &mut x; //&mut x, Mutable Reference allow reading and modifying data.
+```
+```rust
+  let a = String::from("demo");     //a, is the owner of String "demo"
+  get_string(&a);                   //a, value String "demo" is borrowed in get_string(&a) using (&).
+  fn get_string(str: &String) -> usize { 
+    str.len() //We only read the value and did not modify it
+  }
 ```
 Dereference(*) 
 - used to find the actual value at the memory address.
