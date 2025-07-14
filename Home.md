@@ -65,7 +65,7 @@ fn main(){
 Reference(&) 
 - used to borrow (pointer or reference or link) the value without transferring the ownership in the memory.
 - point/link to the address of the value in the memory.
-```vim
+```rust
   let a = String::from("demo");     //a, is the owner of "demo" (String "demo")
   get_string(&a);                   //a, value "demo" (String "demo") is borrowed in get_string(&a) using (&).
   fn get_string(str: &String) -> usize { str.len() }
@@ -73,12 +73,12 @@ Reference(&)
 Dereference(*) 
 - used to find the actual value at the memory address.
 - give the same value of reference
-```vim
+```rust
   let mut a = 5;
   get_integer(&mut a);
   fn get_integer(num: &mut i32) { *num = 3 }
 ```
-```vim
+```rust
 fn main() {
     let a = 5;
     //let b = Box::new(a);
@@ -94,44 +94,41 @@ fn main() {
 ```
 Mutable Reference (&mut)
 - We can Reference (in memory) the value from Another Function or Variable and Change or Update it.
-```vim
+```rust
 fn main() {
-    let mut x = &mut 5;   //&mut 5, is a mutable reference type
-
+    let x = &mut 5;   //&mut 5, is a mutable reference type
     do_work(x);           //we can reference it in a function 
-
     println!("{}", x);
+    //Output: 10
 }
 fn do_work(n: &mut u32) { //we can Reference it in a function
     *n += 5;              //and Dereference to access and update the value in the memory
 }
-//Output: 10
 ```
-```vim
+```rust
 fn main() {
-    let mut x = &mut 5;
+    let x = &mut 5;
     *x += 6;            //We can update value by Dereferencing (*x)
     do_work(x);
-
     println!("{}", x);
+    //Output: 16
 }
 fn do_work(n: &mut u32) {
     *n += 5;
 }
-//Output: 16
 ```
-```vim
+```rust
 fn main() {
     let mut sample = 6;
     let demo = &mut sample;   //Mutable Reference, We can assign it to another variable
     *demo += 4;               //Dereference to access the actual value
     println!("{:?}", demo);
+    //Output: 10
 }
-//Output: 10
 ```
 Mutable (mut)
 - We can Access the value Within the Function and Change or Update it
-```vim
+```rust
 fn main() {
     let mut x = 5;        //5 is mutable only
 
