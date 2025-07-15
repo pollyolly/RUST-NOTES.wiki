@@ -204,7 +204,7 @@ fn main(){
       age: i32,
   }
 ```
-### Implements (impl)
+### Implemenentation (impl)
 - impl - is like a Class in Typescript
 ```rust
 /**** 
@@ -278,7 +278,8 @@ fn main(){
 }
 ```
 Passing Objects
-### Traits (Interface)
+### Traits (Inheritance and Interface)
+Traits - is like Inheritance and Interface
 ```rust
 fn main() {
     let computer = Computer {};
