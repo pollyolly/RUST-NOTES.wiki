@@ -437,10 +437,11 @@ fn main(){
 fn add_one(x: i32) -> i32{
     x + 1
 }
+//Using function parameter to define function
 /* fn do_twice(f: fn(i32) -> i32, arg: i32) -> i32 {
      f(arg) + f(arg) //Call fn add_one() two times
  } */
-//Using Generic to define Function
+//Using Generic to define function
 fn do_twice<T>(f: T, arg: i32) ->i32 where T: Fn(i32) -> i32{
     f(arg) + f(arg) //Call fn add_one() two times
 }
@@ -448,16 +449,31 @@ fn do_twice<T>(f: T, arg: i32) ->i32 where T: Fn(i32) -> i32{
 ### Module (mod)
 - mod use to include rust codes in a rust.rs file.
 ```rust
-mod my_module {
-   
+//my_module.rs
+mod my_module { //We can name the module
+    pub struct MyStruct { //Publicly accessible struct
+        pub field: i32
+    }
+    pub trait MyTrait {  //Publicly accessible trait
+        fn my_function(&self);
+    }
+    impl MyTrait for MyStruct {
+        fn my_function(&self) {
+            println!("My struct function: {}", self.field);
+        }
+    }
 }
-- mod, include rust file test.rs 
-  i.e:
-  mod test;
-- call a function inside test.rs
-  i.e:
-  use test::{Sample, Another};
-```                        
+//main.rs
+mod my_module; //Include the my_module.rs
+use my_module::{MyStruct, MyTrait}; //Access the struct and trait
+
+fn main() {
+    let my_struct = MyStruct { field: 10 };
+    my_struct.my_method();
+}
+//Run the rust file
+//$rustc main.rs --crate-name my_module
+```                       
 ### [Error Handling (.unwrap(), ?, _ etc)](https://doc.rust-lang.org/rust-by-example/error/option_unwrap.html)
 ```rust
 - _ ,underscore will ignore unused variable.
