@@ -316,14 +316,34 @@ impl Desktop for Computer {
     }
 }
 ```
-### Enum variants (Some(type), None)
+### Enum (Enumerations) 
+- enum is collection of value in one type.
+- Allow to define type that can be one in possible values called Variants.
 ```rust
-- enum, collection of values in one type. 
-  i.e:      
-   enum Test { 
-        Exam(x: i32, y:i32) 
-   } 
-   Test::Exam(x, y);
+enum Message {
+    Quit,
+    Move {x: i32, y:i32},
+    Write(String)
+}
+fn process_message(msg: Message) {
+    match msg {
+        Message::Quit => {
+            println!("Quit message received");
+        }
+        Message::Move { x, y } => {
+            println!("Move message: x = {}, y = {}", x, y);
+        }
+        Message::Write(text) => {
+            println!("Write message: {}", text);
+        }
+    }
+}
+fn main() {
+    let message1 = Message::Move { x: 10, y: 20 };
+    let message2 = Message::Write(String::from("Hello, world!"));
+    process_message(message1); //Output: Move message: x = 10, y = 20
+    process_message(message2); //Output: Write message: Hello, world!
+}
 ```
 ### Lifetime
 - Lifetime is how long the variable lives. 
