@@ -431,7 +431,8 @@ fn get_tuple(p: (bool, i32)) -> (bool, i32){
 ### Advanced Function and Closure
 ```rust
 fn main(){
-    let answer:i32 = do_twice(add_one, 5); //call the function add_one and set the 5 argument
+    let answer:i32 = do_twice(add_one, 5); //call the ( fn add_one ) and set the 5 argument
+                                           //This work like a Callback in javascript
     println!("Answer: {}", answer);
 }
 fn add_one(x: i32) -> i32{
