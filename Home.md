@@ -419,7 +419,23 @@ fn main() {
 ```
 HashMap
 ```rust
+use std::collections::HashMap;
 
+fn main() {
+  let mut numbers = HashMap::new();
+  let num: &str = "3";
+ 
+  numbers.insert("One", "1");
+  numbers.insert("Two", "Two Val");
+  numbers.insert("Three", num);
+  numbers.insert("Four", "4");
+  println!("{:?}", numbers);  //Output: {"Four": "4", "One": "1", "Three": "3", "Two": "Two Val"}
+  if let Some(numbers) = numbers.get("Three") {
+    println!("The Number: {}", numbers);  //Output: The Number: 3
+  } else {
+    println!("Number not exist.");
+  }
+}
 ```
 ### Result and Options
 Result<T, E> represents success with the value Ok(Value) and failure with an error Type Err(E).
