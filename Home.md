@@ -399,17 +399,17 @@ Vector
 fn main() {
   let mut fruits = vec!["one", "two", "three"];
   fruits[0] = "four";
-  println!("Vector: {}", fruits[0]); //Vector: four
+  println!("Get index 0: {}", fruits[0]); //Get index 0: four
   fruits.push("five");
-  println!("Vector: {:?}", fruits); //Vector: ["four", "two", "three", "five"]
+  println!("Add five: {:?}", fruits); //Add five: ["four", "two", "three", "five"]
   fruits.pop();
-  println!("Vector: {:?}", fruits); //Vector: ["four", "two", "three"]
+  println!("Remove last: {:?}", fruits); //Remove last: ["four", "two", "three"]
   fruits.insert(1, "five");
-  println!("Vector: {:?}", fruits); //Vector: ["four", "five", "two", "three"]
+  println!("Update index 1: {:?}", fruits); //Update index 1: ["four", "five", "two", "three"]
   fruits.remove(3);
-  println!("Vector: {:?}", fruits); //Vector: ["four", "five", "two"]
+  println!("Remove index 3: {:?}", fruits); //Remove index 3: ["four", "five", "two"]
   let length = fruits.len();
-  println!("Vector: {}", length); //Vector: 3
+  println!("Length: {}", length); //Length: 3
   for fr in &fruits {
       println!("{}",fr); //four 
                          //five 
