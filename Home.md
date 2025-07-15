@@ -349,13 +349,14 @@ fn main() {
 - Lifetime is how long the variable lives. 
 - It is mainly use for references, to ensure they are valid to the duration of their use.
 - Commonly used in function and struct
-```vim
+```rust
 //Do Not Work
-fn returns_reference() -> &'static str { //Adding Lifetime 'static will not work when returning a borrowed value
+//fn returns_reference(msg: &'static str) -> &'static str { //Returning a borrowed value will not work
+fn returns_reference<'a>(msg: &'a str) -> &'a str {         //Returning a borrowed value will not work
     let my_string = String::from("I am a string");
-    &my_string //Borrowed from "let my_string". 
+    &my_string //Borrowed from local variable ( let my_string = ""). 
                //&my_string only lives inside this function.
-               //We cannot return a borrowed value
+               //We cannot return a reference/borrowed to a local variable.
 }
 //Working
 fn return_string() -> String {
@@ -363,8 +364,8 @@ fn return_string() -> String {
      my_string
 }
 fn main() {
-   println!("{}",return_string());//I am a string
-   println!("{}",returns_reference()); //Will not work
+   println!("{}",return_string());//Output: I am a string
+   println!("{}",returns_reference("Testing")); //Will not work
 }
 ```
 ### Arrays and Vector
