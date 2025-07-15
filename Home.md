@@ -2,8 +2,8 @@ Welcome to the RUST-NOTES wiki!
 ### Primitives
 Number of types built in to the language.
 ```rust
-&str = "" or string
-String = "".to_string()
+&str or string = ""
+String = "".to_string() or String::from("") or format!("{}", variable)
 char = ''
 i32 (i is signed) = - 43 to +43
 u32 (u is unsigned) = 0 to +34 
