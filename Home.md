@@ -383,8 +383,43 @@ fn main() {
    println!("{}",returns_reference("Testing")); //Will not work
 }
 ```
-### Arrays and Vector
+### Array, Vector and HashMap
+Array
 ```rust
+fn main() {
+    let numbersOne: [i32; 5] = [1, 2, 3, 4, 5]; //let numbersOne: [Data Type; Array Size] = [];
+    println!("{:?}", numbersOne); //Output: [1, 2, 3, 4, 5]
+    let mut numbersTwo: [i32; 5] = [1, 2, 3, 4, 5];
+    numbersTwo[2] = 8;  //Updating the Value in index 2
+    println!("{:?}", numbersTwo); //Output: [1, 2, 8, 4, 5]
+}
+```
+Vector
+```rust
+fn main() {
+  let mut fruits = vec!["one", "two", "three"];
+  fruits[0] = "four";
+  println!("Vector: {}", fruits[0]); //Vector: four
+  fruits.push("five");
+  println!("Vector: {:?}", fruits); //Vector: ["four", "two", "three", "five"]
+  fruits.pop();
+  println!("Vector: {:?}", fruits); //Vector: ["four", "two", "three"]
+  fruits.insert(1, "five");
+  println!("Vector: {:?}", fruits); //Vector: ["four", "five", "two", "three"]
+  fruits.remove(3);
+  println!("Vector: {:?}", fruits); //Vector: ["four", "five", "two"]
+  let length = fruits.len();
+  println!("Vector: {}", length); //Vector: 3
+  for fr in &fruits {
+      println!("{}",fr); //four 
+                         //five 
+                         //two
+  }
+}
+```
+HashMap
+```rust
+
 ```
 ### Result and Options
 Result<T, E> represents success with the value Ok(Value) and failure with an error Type Err(E).
