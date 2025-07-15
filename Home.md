@@ -471,7 +471,12 @@ fn do_twice<T>(f: T, arg: i32) ->i32 where T: Fn(i32) -> i32{
 - mod use to include rust codes in a rust.rs file.
 ```rust
 //my_module.rs
-mod my_module { //We can name the module
+mod my_module { //We can name the module to my_module
+    #[derive(Debug)] //Allow us to use "{:?}" debugging on Enum
+    pub enum MyEnum {
+        VariantA{x: i32, y: i32},
+        VariantB(String)
+    }
     pub struct MyStruct { //Publicly accessible struct
         pub field: i32
     }
@@ -483,17 +488,27 @@ mod my_module { //We can name the module
             println!("My struct function: {}", self.field);
         }
     }
+    pub fn MyFunction(){
+      println!("This is my function.");
+    }
 }
 //main.rs
 mod my_module; //Include the my_module.rs
-use my_module::{MyStruct, MyTrait}; //Access the struct and trait
+use my_module::{MyStruct, MyTrait, MyEnum}; //Access the struct, trait and enum
 
 fn main() {
     let my_struct = MyStruct { field: 10 };
+    let resa = MyEnum::VariantA {x:4, y:5};
     my_struct.my_method();
+    println!("{:?}", resa);
+    my_module::MyFunction(); //Calling here the function
+    //Output: MyStruct's method: 10
+    //Output: VariantA { x: 4, y: 5 }
+    //Output: This is my function.
 }
-//Run the rust file
-//$rustc main.rs --crate-name my_module
+//Run the rust and Create a crate name
+//$rustc main.rs --crate-name run_module
+//./run_module
 ```                       
 ### [Error Handling (.unwrap(), ?, _ etc)](https://doc.rust-lang.org/rust-by-example/error/option_unwrap.html)
 ```rust
