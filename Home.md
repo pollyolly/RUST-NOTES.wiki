@@ -77,6 +77,17 @@ fn main() {
   //Output: b = Testing
 } 
 ```
+```rust
+fn main() {
+  let mut string = String::from("Testing"); 
+  change_string(&mut string);
+  
+  println!("{}",string); //Output: Not testing
+}
+fn change_string(str: &mut String){ 
+   *str = "Not testing".to_string();
+}
+```
 Reference(&) 
 - Borrowing (pointer or reference or link) the value without transferring the ownership in the memory.
 - point/link to the Address or Location of the value in the Memory.
