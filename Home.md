@@ -504,9 +504,6 @@ fn main() {
     println!("{:?}", resa);  //Output: VariantA { x: 4, y: 5 }
     my_module::MyFunction(); //Calling here the function. //Output: This is my function.
     println!("Max score: {}", my_module::MAX_SCORE); //Output: Max score: 90
-    
-    
-    
 }
 //Run the rust and Create a crate name
 //$rustc main.rs --crate-name run_module
