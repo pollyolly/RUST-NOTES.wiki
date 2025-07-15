@@ -400,7 +400,7 @@ fn main(){
     //Output: Error
 }
 ```
-Option<T> - generic enum that presents optional value. Using Some(Value) and None (meaning no value).
+Option<T> - generic enum that presents optional value. Presence of value Some(Value) and absence None - No value.
 ```rust
 fn main(){
     let bar_val = bar();
