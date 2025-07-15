@@ -62,9 +62,24 @@ fn main(){
 }
 ```
 ### Reference(&) / De-Reference(*)
+```rust
+//Reference, Dereference, Mutable Reference and Mutable
+fn main() {
+  let mut a = String::from("Hello"); //a is mutable so we are allowed to modify it
+  let b = &mut a;  //b has Mutable Reference value that we are allowed to modify
+  *b = "Testing".to_string(); /* b is a Mutable Reference so we need 
+                                 to Dereference to access the Location and update the Value */
+  /* We cannot print both at the same time because 
+    a is immutable borrow and b is mutable borrow below */
+  println!("a = {}", a); //The Original Value of a is also modified.
+  //Output: a = Testing  
+  //println!("b = {}", b);
+  //Output: b = Testing
+} 
+```
 Reference(&) 
 - Borrowing (pointer or reference or link) the value without transferring the ownership in the memory.
-- point/link to the address of the value in the memory.
+- point/link to the Address or Location of the value in the Memory.
 ```rust
 let k = 10;
 let p = &k; //&k, Immutable Reference allow reading without modifying data.
@@ -74,13 +89,13 @@ let y = &mut x; //&mut x, Mutable Reference allow reading and modifying data.
 ```
 ```rust
   let a = String::from("demo");     //a, is the owner of String "demo"
-  get_string(&a);                   //a, value String "demo" is borrowed in get_string(&a) using (&).
+  get_string(&a);                   //a, String "demo" is borrowed in get_string(&a) using ( & ).
   fn get_string(str: &String) -> usize { 
-    str.len() //We only read the value and did not modify it
+    str.len() //We can only read the value and cannot modify it.
   }
 ```
 Dereference(*) 
-- used to find the actual value at the memory address.
+- use to find the actual value at the Memory Address or Location.
 ```rust
   let mut a = 5;
   get_integer(&mut a);
@@ -95,10 +110,10 @@ Dereference(*)
 fn main() {
     let a = 5;
     //let b = Box::new(a);
-    let b = &a;             //We can use Box::new(a), the difference we are pointing to the Data which is 5 
-                            //not the Value of a
-
-    if a == *b {            //We cannot use &b, since &a is an address to the actual value
+    let b = &a;           //We can use Box::new(a), the difference is we are pointing to the Data which is 5 
+                          //not the Value of a
+    if a == *b {          /* We cannot use Reference to b ( &b), because Reference to a ( &a ) 
+                             is an Address to the actual value. Meaning is ( b = &a ) and ( a = 5 ). */
         println!("Equal");
     } else {
         println!("Not equal");
@@ -106,22 +121,22 @@ fn main() {
 }
 ```
 Mutable Reference (&mut)
-- We can Reference (in memory) the value from Another Function or Variable and Change or Update it.
+- We can Reference (in memory) the value from Another Function or Variable and Modify or Update it.
 ```rust
 fn main() {
-    let x = &mut 5;   //&mut 5, is a mutable reference type
-    do_work(x);           //we can reference it in a function 
+    let x = &mut 5;   //&mut 5, is a Mutable Reference type
+    do_work(x);       //we can reference it in a function 
     println!("{}", x);
     //Output: 10
 }
-fn do_work(n: &mut u32) { //we can Reference it in a function
-    *n += 5;              //and Dereference to access and update the value in the memory
+fn do_work(n: &mut i32) { //We can Reference it in a function
+    *n += 5;              //and Dereference to access and Modify the value in the memory Address or Location.
 }
 ```
 ```rust
 fn main() {
     let x = &mut 5;
-    *x += 6;            //We can update value by Dereferencing (*x)
+    *x += 6;       //We can Modify the Mutable Reference of 5 ( &mut 5) by Dereferencing (*x).
     do_work(x);
     println!("{}", x);
     //Output: 16
@@ -133,8 +148,9 @@ fn do_work(n: &mut u32) {
 ```rust
 fn main() {
     let mut sample = 6;
-    let demo = &mut sample;   //Mutable Reference, We can assign it to another variable
-    *demo += 4;               //Dereference to access the actual value
+    let demo = &mut sample; //Mutable Reference can be assign to another variable
+    *demo += 4;             /* Dereference the Mutable Reference to access 
+                               the actual value in the Memory Address or Location. */
     println!("{:?}", demo);
     //Output: 10
 }
@@ -142,32 +158,31 @@ fn main() {
 Mutable (mut)
 - We can Access the value Within the Function and Change or Update it
 ```rust
+//Not Working
 fn main() {
-    let mut x = 5;        //5 is mutable only
-    do_work(x);           //we cannot pass it outside of the current function main()
-    println!("{}", x);
-    //Output: 5
+    let mut x = 5;        //5 is Mutable
+    do_work(x);           //We cannot pass it outside of the Current function main()
+    println!("{}", x); //Output: 5
 }
-fn do_work(n:mut u32) { //we cannot access it into another function
-    n += 5;              //we cannot update the actual value in the memory
+fn do_work(n:mut u32) { //We cannot access it into another function
+    n += 5;             //We cannot Modify the actual value in the memory
 }
 ```
 ```rust
 fn main() {
-    let mut x = 5;
-    x += 6;           //We can only update within the function
-                      //We do not need Dereference it is the actual value
+    let mut x = 5;    //5 is Mutable
+    x += 6;           //We can only update Mutable value within the function
+                      //We do not need Dereference because it is the actual value
     do_work(x);
-    println!("{}", x);
-    //Output: 11
+    println!("{}", x); //Output: 11
 }
-fn do_work(n:mut u32) {
-    n += 5;
+fn do_work(n:mut u32) { 
+    n += 5; //Cannot access the Mutable value of x here
 }
 ```
 ```rust
 fn main() {
-    let mut sample = 6;      //mutable value
+    let mut sample = 6;      //6 is Mutable value
     let mut demo = sample;   //We can assign the actual value to a mutable variable
     demo += 4;               //We can update it within the function
     println!("{:?}", demo);
