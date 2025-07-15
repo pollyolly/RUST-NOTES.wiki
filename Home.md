@@ -446,7 +446,11 @@ fn do_twice<T>(f: T, arg: i32) ->i32 where T: Fn(i32) -> i32{
 }
 ```
 ### Module (mod)
+- mod use to include rust codes in a rust.rs file.
 ```rust
+mod my_module {
+   
+}
 - mod, include rust file test.rs 
   i.e:
   mod test;
