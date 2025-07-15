@@ -472,6 +472,7 @@ fn do_twice<T>(f: T, arg: i32) ->i32 where T: Fn(i32) -> i32{
 ```rust
 //my_module.rs
 mod my_module { //We can name the module to my_module
+    pub const MAX_SCORE: i32 = 90;
     #[derive(Debug)] //Allow us to use "{:?}" debugging on Enum
     pub enum MyEnum {
         VariantA{x: i32, y: i32},
@@ -502,6 +503,7 @@ fn main() {
     my_struct.my_method();
     println!("{:?}", resa);
     my_module::MyFunction(); //Calling here the function
+    println!("Max score: {}", my_module::MAX_SCORE);
     //Output: MyStruct's method: 10
     //Output: VariantA { x: 4, y: 5 }
     //Output: This is my function.
