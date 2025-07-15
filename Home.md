@@ -6,7 +6,7 @@ Number of types built in to the language.
 String = "".to_string() or String::from("") or format!("{}", variable) //String
 char   = '' //Char
 i32    = - 43 to +43 //( i )signed integer
-u32    = 0 to +34 //( u )unsigned integer 
+u32    = 0 to 34 //( u )unsigned integer 
 f64    = 1.88 //float
 bool   = true or false //boolean
 ```
