@@ -527,6 +527,7 @@ fn get_tuple(p: (bool, i32)) -> (bool, i32){
 }
 ```
 ### Advanced Function and Closure
+Advanced Function
 ```rust
 fn main(){
     let answer:i32 = do_twice(add_one, 5); //call the ( fn add_one ) and set the 5 argument
@@ -544,6 +545,34 @@ fn add_one(x: i32) -> i32{
 fn do_twice<T>(f: T, arg: i32) ->i32 where T: Fn(i32) -> i32{
     f(arg) + f(arg) //Call fn add_one() two times
 }
+```
+Closure
+```rust
+fn main() {
+ let data = "Testing";
+ let closure = move || println!("Data: {}", data); //move 
+ closure(); //Output: Data: Testing
+}
+```
+```rust
+fn main() {
+    //fn create_fn() -> impl FnMut() {
+    fn create_fn() -> impl Fn() {
+        let text = "Fn".to_owned();
+        move || println!("This is a: {text}") //Capture the text by value
+    }
+    //let mut fn_plain = create_fn();
+    let fn_plain = create_fn();
+    fn_plain();
+}
+```
+```rust
+//Usually Closure use in thread
+let data = vec![1, 2, 3];
+
+std::thread::spawn(move || {
+    println!("captured {data:?} by value") //Capture the data by value
+}).join().unwrap();
 ```
 ### Module (mod)
 - mod use to include rust codes in a rust.rs file.
