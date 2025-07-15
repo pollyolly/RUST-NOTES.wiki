@@ -500,13 +500,13 @@ use my_module::{MyStruct, MyTrait, MyEnum}; //Access the struct, trait and enum
 fn main() {
     let my_struct = MyStruct { field: 10 };
     let resa = MyEnum::VariantA {x:4, y:5};
-    my_struct.my_method();
-    println!("{:?}", resa);
-    my_module::MyFunction(); //Calling here the function
-    println!("Max score: {}", my_module::MAX_SCORE);
-    //Output: MyStruct's method: 10
-    //Output: VariantA { x: 4, y: 5 }
-    //Output: This is my function.
+    my_struct.my_method();   //Output: MyStruct's method: 10
+    println!("{:?}", resa);  //Output: VariantA { x: 4, y: 5 }
+    my_module::MyFunction(); //Calling here the function. //Output: This is my function.
+    println!("Max score: {}", my_module::MAX_SCORE); //Output: Max score: 90
+    
+    
+    
 }
 //Run the rust and Create a crate name
 //$rustc main.rs --crate-name run_module
