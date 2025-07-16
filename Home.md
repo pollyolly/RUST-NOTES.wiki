@@ -550,7 +550,7 @@ Closure
 ```rust
 fn main() {
  let data = "Testing";
- let closure = move || println!("Data: {}", data); //move 
+ let closure = move || println!("Data: {}", data); //The ( move ) keyword capture the data variable by value
  closure(); //Output: Data: Testing
 }
 ```
@@ -559,7 +559,7 @@ fn main() {
     //fn create_fn() -> impl FnMut() {
     fn create_fn() -> impl Fn() {
         let text = "Fn".to_owned();
-        move || println!("This is a: {text}") //Capture the text by value
+        move || println!("This is a: {text}") //The ( move ) keyword capture the text variable by value
     }
     //let mut fn_plain = create_fn();
     let fn_plain = create_fn();
@@ -571,7 +571,7 @@ fn main() {
 let data = vec![1, 2, 3];
 
 std::thread::spawn(move || {
-    println!("captured {data:?} by value") //Capture the data by value
+    println!("captured {data:?} by value") //The ( move ) keyword capture the data variable by value
 }).join().unwrap();
 ```
 ### Module (mod)
