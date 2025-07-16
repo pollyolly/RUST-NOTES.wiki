@@ -2,13 +2,15 @@ Welcome to the RUST-NOTES wiki!
 ### Primitives
 Number of types built in to the language.
 ```rust
-&str or string = "" //string
-String = "".to_string() or String::from("") or format!("{}", variable) //String
-char   = '' //Char
-i32    = - 43 to +43 //( i )signed integer
-u32    = 0 to 34 //( u )unsigned integer 
-f64    = 1.88 //float
-bool   = true or false //boolean
+&str or string    = "" //string
+String            = "".to_string() or String::from("") or format!("{}", variable) //String
+char              = '' //char
+i8-i32-i64-i128   = - 43 to +43 //( i ) signed integer
+u8-u32-u64-u128   = 0 to 34 //( u ) unsigned integer 
+f32-f64           = 1.88 //float
+bool              = true or false //boolean
+usize             = 34      //( u ) unsigned integer size based on architecture (32 or 64 bit). Portable integer data type.
+isize             = +34 -34 //( i ) unsigned integer size based on architecture (32 or 64 bit). Portable integer data type.
 ```
 For Decimal https://docs.rs/rust_decimal/latest/rust_decimal/
 ```rust
