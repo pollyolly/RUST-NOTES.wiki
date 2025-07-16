@@ -548,7 +548,8 @@ fn do_twice<T>(f: T, arg: i32) ->i32 where T: Fn(i32) -> i32{
 ```
 Closure (Like anonymous function in javascript)
 - capture variables in the surrounding scope. 
-- closure access variables and use variables outside of its body without needing to pass it as arguments. 
+- Closure access variables and use variables outside of its body without needing to pass it as arguments. 
+- Closure in rust defined using pair of bars "| |".
 ```rust
 fn main() {
    let add_one = |x| x + 1;     //In javascript (x) => x + 1;
@@ -692,13 +693,6 @@ Arch::new() //shared ownership of data on the heap with atomic reference countin
 Mutex::new() //protect shared data from concurrent access
              //ensure only one thread can access particular resource 
              //prevent race condition and data corruption
-```
-### Closure (Anonymous Function in Javascript)
-
-Closure, in rust defined using pair of bars "| |".
-```rust
-let add_one = |x| x + 1;     //In javascript (x) => x + 1;
-println!("{}", add_one(5));  // Output: 6
 ```
 ### Keywords
 
