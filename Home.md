@@ -547,6 +547,8 @@ fn do_twice<T>(f: T, arg: i32) ->i32 where T: Fn(i32) -> i32{
 }
 ```
 Closure
+- capture variables in the surrounding scope. 
+- closure access variables and use variables outside of its body without needing to pass it as arguments. 
 ```rust
 fn main() {
  let data = "Testing";
