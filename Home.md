@@ -527,7 +527,7 @@ fn get_tuple(p: (bool, i32)) -> (bool, i32){
 }
 ```
 ### Advanced Function and Closure
-Advanced Function
+Advanced Function (Like callback in javascript)
 ```rust
 fn main(){
     let answer:i32 = do_twice(add_one, 5); //call the ( fn add_one ) and set the 5 argument
@@ -546,9 +546,15 @@ fn do_twice<T>(f: T, arg: i32) ->i32 where T: Fn(i32) -> i32{
     f(arg) + f(arg) //Call fn add_one() two times
 }
 ```
-Closure
+Closure (Like anonymous function in javascript)
 - capture variables in the surrounding scope. 
 - closure access variables and use variables outside of its body without needing to pass it as arguments. 
+```rust
+fn main() {
+   let add_one = |x| x + 1;     //In javascript (x) => x + 1;
+   println!("{}", add_one(5));  // Output: 6
+}
+```
 ```rust
 fn main() {
  let data = "Testing";
