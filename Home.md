@@ -694,32 +694,15 @@ Mutex::new() //protect shared data from concurrent access
              //ensure only one thread can access particular resource 
              //prevent race condition and data corruption
 ```
-### Keywords
-
-move, capture a Closure (Anonymous Function) environment variables. 
-```rust
-//Usually used in a thread
-#![allow(unused)]
-fn main() {
-    let data = vec![1, 2, 3];
-    std::thread::spawn(move || {
-         println!("captured {data:?} by value") //passing the value of {data} to std::thread
-    }).join().unwrap();
-}
-```
-```rust
-let x = 7;
-let borrow = || println!("borrow: {}", x);           //capture by &T
-let borrow_mut = || println!("borrow_mut: {}", x);   //capture by &mut T
-let moves = move || println!("move: {}", x);         //capture by value x
-borrow();
-borrow_mut();
-moves();
-```
-as, converting primitive types and pointer 
+### Converting Primitive Types
+- as use to convert primitive types and pointer 
 ```rust
 #![allow(unused)]
-fn main() {
+fn main() { 
+    let testOneString = String::from("Testing");
+    //let testOneString = "Testing" as String; //Not Working required to use String::from()
+    let testTwoString = "Testing".to_string();
+    assert_eq!(testOneString, testTwoString);
     let thing1: u8 = 89.0 as u8;
     assert_eq!('B' as u32, 66);
     assert_eq!(thing1 as char, 'Y');
