@@ -629,11 +629,15 @@ fn main() {
 //./run_module
 ```                       
 ### Error Handling (.unwrap(), ?, underscore ( _ ), Result<Ok(), Err(), .panic() > )
+- match
+- if let
 - ( _ ) underscore will ignore unused variable.
-- ?
+- ? - propagate error upto call stack.
 - .unwrap()
+- .unwrap_or() or .unwrap_or_else() - provide default value if Option or Result result is None or Err.
 - .panic()
 - Result<Ok(), Err()>
+- Option(Some() or None) 
 ```rust
   fn api_calls(p:u32, _s:u32) { }
 - .unwrap(), will trigger panic("Sample Panic Message")
