@@ -627,11 +627,14 @@ fn main() {
 //$rustc main.rs --crate-name run_module
 //./run_module
 ```                       
-### [Error Handling (.unwrap(), ?, _ etc)](https://doc.rust-lang.org/rust-by-example/error/option_unwrap.html)
+### Error Handling (.unwrap(), ?, underscore ( _ ), Result<Ok(), Err(), .panic() > )
+- ( _ ) underscore will ignore unused variable.
+- ?
+- .unwrap()
+- .panic()
+- Result<Ok(), Err()>
 ```rust
-- _ ,underscore will ignore unused variable.
-  i.e: 
-  fn api_calls(p:u32, _s:u32) {...}
+  fn api_calls(p:u32, _s:u32) { }
 - .unwrap(), will trigger panic("Sample Panic Message")
 ```
 ### [Generics (<T, U>)](https://doc.rust-lang.org/rust-by-example/generics.html)
