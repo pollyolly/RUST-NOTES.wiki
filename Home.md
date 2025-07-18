@@ -630,6 +630,15 @@ fn main() {
 ```                       
 ### Error Handling
 - match - handle different cases of success and and error.
+```rust
+fn main() {
+   let result: Result<i32, String> = Ok(34);
+   match result {
+      Ok(result)=>println!("Number found:{} ", result),
+      Err(_)=> println!("Number not found")
+    }
+}
+```
 - if let - provide concise way to handle specific variant or an enum.
 ```rust
 fn main() {
@@ -654,7 +663,25 @@ fn api_calls(p:u32, _s:u32) { //We use underscore to ignore unused variable s
    println!("{}", p);
 }
 ```
-- ? - propagate error up to call stack.
+- ? propagate error up to call stack. This is like debugging "{:?}" in println!("{:?}", result);
+```rust
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let result = some_operation()?;
+    println!("Result: {}", result); //Using "{:?}" will have same result
+    Ok(())
+}
+fn some_operation() -> Result<i32, Box<dyn std::error::Error>> {
+    let value = some_other_operation()?;
+    Ok(value + 1)
+}
+fn some_other_operation() -> Result<i32, Box<dyn std::error::Error>> {
+    // Simulate an operation that might fail
+    Err(Box::new(std::io::Error::new(
+        std::io::ErrorKind::Other,
+        "Something went wrong",
+    )))
+}
+```
 - .unwrap()
 - .unwrap_or() or .unwrap_or_else() - provide default value if Option or Result result is None or Err.
 - .panic()
