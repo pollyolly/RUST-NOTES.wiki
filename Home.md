@@ -451,7 +451,8 @@ fn main() {
 }
 ```
 ### Result and Options
-Result<T, E> represents success with the value Ok(Value) and failure with an error Type Err(E).
+- Result<T, E> represents success with the value Ok(Value) and failure with an error Type Err(E).
+- We use .unwrap() to extract value from Option (Some() and None) and Result (Ok() or Err()).
 ```rust
 use std::error::Error;
 
