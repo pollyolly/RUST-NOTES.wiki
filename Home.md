@@ -628,19 +628,39 @@ fn main() {
 //$rustc main.rs --crate-name run_module
 //./run_module
 ```                       
-### Error Handling (.unwrap(), ?, underscore ( _ ), Result<Ok(), Err(), .panic() > )
-- match
-- if let
+### Error Handling
+- match - handle different cases of success and and error.
+- if let - provide concise way to handle specific variant or an enum.
+```rust
+fn main() {
+   let test: Option<i32> = Some(32);
+   if let Some(result) = test {
+      println!("{}", result);  //Output: 32
+   } else {
+       //We cannot access the result variable here.
+       //println!("Not working: {}", result);// Not working
+       println!("Doesn't match!");
+   }
+}
+```
 - ( _ ) underscore will ignore unused variable.
-- ? - propagate error upto call stack.
+```rust
+fn main() {
+   let y: u32 = 34;
+   let x: u32 = 35;
+   api_calls(y, x);
+}
+fn api_calls(p:u32, _s:u32) { //We use underscore to ignore unused variable s
+   println!("{}", p);
+}
+```
+- ? - propagate error up to call stack.
 - .unwrap()
 - .unwrap_or() or .unwrap_or_else() - provide default value if Option or Result result is None or Err.
 - .panic()
 - Result<Ok(), Err()>
 - Option(Some() or None) 
 ```rust
-  fn api_calls(p:u32, _s:u32) { }
-- .unwrap(), will trigger panic("Sample Panic Message")
 ```
 ### [Generics (<T, U>)](https://doc.rust-lang.org/rust-by-example/generics.html)
 
