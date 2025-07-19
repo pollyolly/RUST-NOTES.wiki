@@ -560,6 +560,13 @@ fn main() {
 }
 ```
 ```rust
+fn main(){
+   let x: i32 = 34;
+   let add_one = || x + 1; //In javascript () => x + 1;
+   println!("{}", add_one());  // Output: 35
+}
+```
+```rust
 fn main() {
  let data = "Testing";
  let closure = move || println!("Data: {}", data); //The ( move ) keyword capture the data variable by value
