@@ -683,12 +683,83 @@ fn some_other_operation() -> Result<i32, Box<dyn std::error::Error>> {
 }
 ```
 - .unwrap()
-- .unwrap_or() or .unwrap_or_else() - provide default value if Option or Result result is None or Err.
-- .panic()
+```rust
+let some_value: Option<i32> = Some(5);
+let unwrapped_value = some_value.unwrap(); // Returns 5
+
+let none_value: Option<i32> = None;
+// let unwrapped_none = none_value.unwrap(); // This would panic
+
+let result_ok: Result<i32, &str> = Ok(10);
+let unwrapped_ok = result_ok.unwrap(); // Returns 10
+
+let result_err: Result<i32, &str> = Err("Something went wrong");
+// let unwrapped_err = result_err.unwrap(); // This would panic
+```
+- .unwrap_or() - provide default value if Option or Result result is None or Err.
+```rust
+fn main() {
+    // Option Example
+    let some_number: Option<i32> = Some(5);
+    let x = some_number.unwrap_or(10); // x is 5
+    println!("x is: {}", x);
+
+    let none_number: Option<i32> = None;
+    let y = none_number.unwrap_or(10); // y is 10
+    println!("y is: {}", y);
+
+    // Result Example
+    let res_ok: Result<i32, &str> = Ok(15);
+    let a = res_ok.unwrap_or(20); // a is 15
+    println!("a is: {}", a);
+
+    let res_err: Result<i32, &str> = Err("Error occurred");
+    let b = res_err.unwrap_or(20); // b is 20
+    println!("b is: {}", b);
+}
+```
+- .unwrap_or_else() - provide default value if Option or Result result is None or Err.
+```rust
+fn main(){
+   let value1: Option<i32> = Some(89);
+   let result_value1 = value1.unwrap_or_else(|| 56); //Print 56 if value_one is None
+   println!("{}", result_value1); //Output: 89
+
+   let value2: Option<i32> = None;
+   let result_value2 = value2.unwrap_or_else(|| {
+       println!("Value is None, returning 0"); //Print if value2 is None 
+       0 //Return when value2 is None
+   });
+   println!("{}", result_value2); //Output: 0
+
+   let value3: Result<i32, &str> = Ok(10);
+   let result_value3 = value3.unwrap_or_else(|err| {
+        println!("Error: {}", err); //Print if value is Err
+        0 //Return 0 if value3 is Err
+    });
+    println!("Output: {}", result_value3); // Output: 10
+
+    let value4: Result<i32, &str> = Err("An error occurred");
+    let result_value4 = value4.unwrap_or_else(|err| {
+        println!("Error: {}", err);//Print "An error occured" if value is Err 
+        0  //Return 0 if value is Err
+    });
+    println!("Value: {}", result_value4); // Output: 0
+}
+```
+- .panic!() - use in test and unrecoverable error. panic!() macro is used to signal unrecoverable errors. When panic! is called, the program unwinds the stack, cleans up resources, and exits.
+```rust
+fn main(){
+  //let result = "56".parse::<i32>();
+  let result = "asdfasdf".parse::<i32>();
+  let _number = result.expect("Failed to parse number"); 
+  //Output: Failed to parse number
+  panic!("Signal for error"); 
+  //Output: Signal for error
+}
+```
 - Result<Ok(), Err()>
 - Option(Some() or None) 
-```rust
-```
 ### [Generics (<T, U>)](https://doc.rust-lang.org/rust-by-example/generics.html)
 
 Vector
