@@ -9,8 +9,10 @@ i8-i32-i64-i128   = - 43 or +43 //( i ) signed integer
 u8-u32-u64-u128   = 0 to 34 //( u ) unsigned integer 
 f32-f64           = 1.88 //float
 bool              = true or false //boolean
-usize             = 34      //( u ) unsigned integer size based on architecture (32 or 64 bit). Portable integer data type.
-isize             = +34 or -34 //( i ) unsigned integer size based on architecture (32 or 64 bit). Portable integer data type.
+usize             = 34      //( u ) unsigned integer size is based on architecture (32 or 64 bit). 
+                            //Portable integer data type.
+isize             = +34 or -34 //( i ) signed integer size is based on architecture (32 or 64 bit). 
+                               //Portable integer data type.
 ```
 For Decimal https://docs.rs/rust_decimal/latest/rust_decimal/
 ```rust
