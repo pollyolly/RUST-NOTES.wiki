@@ -866,13 +866,52 @@ fn main() {
     // When data and data_clone go out of scope, the string is deallocated
 }
 ```
+Arch::new()
+- Enable shared ownership of data between multiple threads. Ensuring data is safely access and dropped when no longer needed.
+- It achieve by wrapping a value on the heap and managing a reference count atomically.
 ```rust
-Arch::new() //shared ownership of data on the heap with atomic reference counting
+use std::thread;
+use std::sync::Arc;
+
+fn main(){
+let data = Arc::new(5); //Creates an Arc containing the integer 5
+let data_clone = Arc::clone(&data); //Creates a new Arc pointing to the same data
+let handle = thread::spawn(move || {
+    println!("Thread: {:?}", *data_clone); //Access the data within the thread
+});
+handle.join().unwrap();
+//Output: Thread: 5
+}
 ```
+- Arc with a Mutex to safely increment a shared counter from multiple threads.
+- Each thread acquires the lock on the Mutex before accessing and modifying the counter, ensuring that only one thread can modify the value at a time
 ```rust
+use std::sync::{Arc, Mutex};
+use std::thread;
+fn main() {
+    let data = Arc::new(Mutex::new(0));
+    let mut handles = vec![];
+
+    for _ in 0..5 {
+        let data_clone = Arc::clone(&data);
+        let handle = thread::spawn(move || {
+            let mut num = data_clone.lock().unwrap();
+            *num += 1;
+            println!("Thread: {}", *num);
+        });
+        handles.push(handle);
+    }
+    for handle in handles {
+        handle.join().unwrap();
+    }
+    println!("Final value: {}", *data.lock().unwrap());
+}
+```
 Mutex::new() //protect shared data from concurrent access
              //ensure only one thread can access particular resource 
              //prevent race condition and data corruption
+```rust
+
 ```
 ### Converting Primitive Types
 - as use to convert primitive types and pointer 
