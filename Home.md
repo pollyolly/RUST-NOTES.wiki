@@ -817,8 +817,36 @@ Stack - Faster than Heap.
 Heap  - Slower than Stack. 
       - Where the value of the Box::new(Value_Here_Stored_in_Heap) stored
 ```
-```rust
 Box::new(value_stored_on_heap);
+- We can use Box if we experience an error about Unknown Size
+- We can transfer ownership of large data without copying for performance improvement.
+```rust
+//We get Unknown Size so we use Box<>
+fn main() -> Result<(), Box<dyn std::error::Error>> { }
+
+//Accessing the value of Box
+fn main() {
+    let my_number = 5;
+    let my_box = Box::new(my_number); // Box stores 5 on the heap
+    let number_from_box = *my_box;   // Dereference to get the value
+
+    println!("Original number: {}", my_number);
+    println!("Number from box: {}", number_from_box);
+}
+
+//Transfer data without copying
+// Example: Passing ownership of a boxed vector
+fn process_data(data: Box<[i32]>) {
+    // Process the data (without copying)
+    for value in data.iter() {
+        println!("{}", value);
+    }
+}
+fn main() {
+    let large_data: Vec<i32> = (0..1000000).collect();
+    let boxed_data: Box<[i32]> = large_data.into_boxed_slice();
+    process_data(boxed_data); // Ownership is transferred
+}
 ```
 ```rust
 Rc::new() //Shared ownership
