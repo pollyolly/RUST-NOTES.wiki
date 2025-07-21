@@ -848,8 +848,23 @@ fn main() {
     process_data(boxed_data); // Ownership is transferred
 }
 ```
+Rc::new()
+- Shared ownership
+- Rust by default does not allow multiple ownership. Rc help you to bypass this restriction.
 ```rust
-Rc::new() //Shared ownership
+use std::rc::Rc;
+fn main() {
+    let data = Rc::new(String::from("Hello")); // Create an Rc with a string
+    let data_clone1 = Rc::clone(&data); // Clone 1 the Rc
+    let data_clone2 = Rc::clone(&data); // Clone 2 the Rc
+    let data_clone3 = Rc::clone(&data); // Clone 3 the Rc
+    println!("Original: {}, Cloned 1: {} Clone 2: {} Clone 3: {}", 
+    data, 
+    data_clone1, 
+    data_clone2,
+    data_clone3); // Both pointers point to the same string
+    // When data and data_clone go out of scope, the string is deallocated
+}
 ```
 ```rust
 Arch::new() //shared ownership of data on the heap with atomic reference counting
