@@ -907,11 +907,54 @@ fn main() {
     println!("Final value: {}", *data.lock().unwrap());
 }
 ```
-Mutex::new() //protect shared data from concurrent access
-             //ensure only one thread can access particular resource 
-             //prevent race condition and data corruption
+Mutex::new()
+- Short for Mutual Exclusion
+- protect shared data from concurrent access
+- ensure only one thread can access particular resource 
+- prevent race condition and data corruption
 ```rust
-
+  use std::sync::Mutex;
+    struct MyData {
+        value: i32,
+    }
+    fn process_data(mutex: &Mutex<MyData>) {
+        if let Ok(guard) = mutex.lock() { //
+            if guard.value > 10 {
+                println!("Guard Value: {}", guard.value);
+                println!("Value is greater than 10");
+            }
+            // `guard` is dropped here at the end of the `if` block
+            // .lock() is automatically released when out of scope
+            // We can also use drop(guard) to release the lock(). We need this when we need to release the guard before out of scope.
+            //drop(guard);
+        }
+    }
+    fn main() {
+        let mutex = Mutex::new(MyData { value: 15 });
+        process_data(&mutex);
+    }
+```
+```rust
+use std::sync::{Arc, Mutex};
+use std::thread;
+fn main() {
+    let counter = Arc::new(Mutex::new(0)); // Shared counter
+    let mut handles = vec![];
+    for _ in 0..10 {
+        let counter_clone = Arc::clone(&counter);
+        let handle = thread::spawn(move || {
+            let mut num = counter_clone.lock().unwrap(); //.lock() this aquire Mutex. 
+                                                         //.lock() Block current thread until the lock is available.
+                                                         //.lock() return MutexGuard w/c provide access to protected data.
+            *num += 1;
+        });
+        handles.push(handle);
+    }
+    for handle in handles {
+        handle.join().unwrap();
+    }
+    println!("Result: {}", *counter.lock().unwrap()); //Result: 10
+}
 ```
 ### Converting Primitive Types
 - as use to convert primitive types and pointer 
