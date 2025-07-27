@@ -1,7 +1,7 @@
 Welcome to the RUST-NOTES wiki!
 ### Ownership
 - Ownership is one at a time
-- We can use .clone() to get the same instance and value from s1
+- We can use .clone() to get the same instance and value from x
 ```rust
 fn main() {
     let x = String::from("hello");
