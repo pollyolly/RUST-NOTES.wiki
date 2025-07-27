@@ -1,4 +1,25 @@
 Welcome to the RUST-NOTES wiki!
+### Ownership
+- Ownership is one at a time
+- We can use .clone() to get the same instance and value from s1
+```rust
+fn main() {
+    let x = String::from("hello");
+    //let y = x;
+    let y = x.clone();
+    // print y
+    println!("{}, ", y);
+    // print x
+    println!("{}, ", x);
+}
+```
+```rust
+fn main(){
+   out_scope_variable();
+   println!("This will not work {}", msg)
+}
+fn out_scope_variable(){ let msg = "outscope"; }
+```
 ### Primitives
 Number of types built in to the language.
 ```rust
@@ -45,16 +66,7 @@ crate -> "std"
 module -> "usize"
 specific item -> "constant BITS". 
 ```
-### Ownership
 
-Scope ({...})
-```rust
-fn main(){
-   out_scope_variable();
-   println!("This will not work {}", msg)
-}
-fn out_scope_variable(){ let msg = "outscope"; }
-```
 ### Match (match)
 ```rust
 fn main(){
