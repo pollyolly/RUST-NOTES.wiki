@@ -984,6 +984,35 @@ fn main() {
     assert_eq!(true as u8 + thing2 as u8, 100);
 }
 ```
+### Notes
+```
+* Vector are changeable value while Array are fixed values
+* By default Rust is immutable
+* Data type for double quote string “” is &str (string)
+* Data type for “”.to_string() is String while single quote is for char ‘ ’
+* Use underscore for ( _ ) unused variable. i.e. let _a = “”;
+* Use .clone() or .to_owned() to take ownership of value
+* To call function inside module or crate use ::
+    * crate::module::functions etc.  
+* To call chaining use dot .
+* Lifetime means how long the value will live. This is used for References ( & ).
+* Using ( ‘ ) for Lifetime i.e. ( &‘a str ) or ( &‘static str ) and <‘a>
+* println!(“:?”) is print debug in rust.
+* ( ! ) use to identify the macro in rust. i.e. println!(“”) or json!()
+* We do not need ( ; ) when we return the value in a function.
+* ( ? ) is an analog of try! macro use for 
+* Result<Ok(Value Type), Err(String Type)>  have variants Ok() and Err()
+* Option<Value Type> have variants Some() and None
+* We use .unwrap() to extract the value from Result variant Ok() and Option variant Some()
+* .unwrap_err() extract value from Result variant Err()
+    * fn test()-> Option<i32> { Some(43) } fn main( println!(“{}”,test().unwrap()); )
+* Reference or Borrowing ( & ) use to read the value of the variable.
+* Dereference ( * ) access the actual value in the memory of the variable. We can use this to update the Reference value.
+* Mutable Reference ( &mut ), allow to read the value and modify the value.
+* Mutable ( mut ), allow to modify the value.
+* Calling a function in impl City {} like: let test = City {}; test.testFunction(); need a parameter self in fn testFunction(self) {}
+
+```
 [Rust By Example](https://doc.rust-lang.org/rust-by-example/)
 
 [Rust Quick Example](https://www.koderhq.com/tutorial/rust/function/)
