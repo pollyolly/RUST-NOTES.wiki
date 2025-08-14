@@ -984,6 +984,10 @@ fn main() {
     assert_eq!(true as u8 + thing2 as u8, 100);
 }
 ```
+### Send and Sync
+
+[day10-read-rust-atomics-and-locks-trait-send-and-sync-ec8691a41bee](https://chengr4.medium.com/day10-read-rust-atomics-and-locks-trait-send-and-sync-ec8691a41bee)
+
 ### Notes
 ```
 * Vector are changeable value while Array are fixed values
