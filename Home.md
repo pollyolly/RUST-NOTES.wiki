@@ -1081,3 +1081,5 @@ fn main() {
 [Rust Quick Example](https://www.koderhq.com/tutorial/rust/function/)
 
 [Easy Rust](https://dhghomon.github.io/easy_rust/)
+
+[Rust Blog Tutorial](https://www.djamware.com/post-sub-category/674bc15a5127914b1112d911/Rust)
