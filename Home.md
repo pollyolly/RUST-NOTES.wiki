@@ -839,7 +839,10 @@ fn main(){
 }
 ```
 - Result<Ok(), Err()>
-- Option(Some() or None) 
+- Option(Some() or None)
+
+- [rust-try-catch-and-map-err](https://medium.com/@TechSavvyScribe/rust-try-catch-and-map-err-simplifying-error-handling-82c704a83c2d)
+ 
 ### [Generics (<T, U>)](https://doc.rust-lang.org/rust-by-example/generics.html)
 
 Vector
