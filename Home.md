@@ -1079,6 +1079,8 @@ fn main() {
 * Calling a function in impl City {} like: let test = City {}; test.testFunction(); need a parameter self in fn testFunction(self) {}
 
 ```
+[Programiz Rust](https://www.programiz.com/rust/getting-started)
+
 [Rust By Example](https://doc.rust-lang.org/rust-by-example/)
 
 [Rust Quick Example](https://www.koderhq.com/tutorial/rust/function/)
