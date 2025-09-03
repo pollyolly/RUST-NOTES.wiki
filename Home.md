@@ -67,7 +67,8 @@ module -> "usize"
 specific item -> "constant BITS". 
 ```
 
-### Match (match)
+### Conditional 
+Match (Switch Case)
 ```rust
 fn main(){
    let letter = "p";
