@@ -843,7 +843,43 @@ fn main(){
 - Option(Some() or None)
 
 - [rust-try-catch-and-map-err](https://medium.com/@TechSavvyScribe/rust-try-catch-and-map-err-simplifying-error-handling-82c704a83c2d)
- 
+try - use to propagate error and can be used to any expression that return a Result.
+```rust
+use std::fs::File;
+use std::io::Read;
+
+fn read_file() -> Result<String, std::io::Error> {
+    let mut file = File::open("sample.txt")?;
+    let mut mycontents = String::new();
+    file.read_to_string(&mut mycontents)?;
+    Ok(mycontents)
+}
+```
+catch! - allow to handle and recover from error.
+```rust
+fn do_division(x: i32, y: i32) -> Result<i32, String> {
+    catch! {
+        let result = x / y;
+        if y == 0 {
+            Err("Can't divide by zero".into())
+        } else {
+            Ok(result)
+        }
+    }
+}
+```
+map_err - Transform error types into different types. It is use to provide custom error.
+```rust
+use std::fs::File;
+use std::io::Read;
+
+fn read_file() -> Result<String, String> {
+    let mut file = File::open("sample.txt").map_err(|err| format!("Error opening file: {}", err))?;
+    let mut contents = String::new();
+    file.read_to_string(&mut contents).map_err(|err| format!("Error reading file: {}", err))?;
+    Ok(contents)
+}
+```
 ### [Generics (<T, U>)](https://doc.rust-lang.org/rust-by-example/generics.html)
 
 Vector
